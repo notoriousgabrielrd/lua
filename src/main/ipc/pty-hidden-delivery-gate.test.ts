@@ -2,12 +2,14 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import {
   _resetHiddenRendererPtyDeliveryGateForTest,
   clearHiddenRendererPtyDeliveryState,
+  consumeHiddenRendererPtyDropLatch,
   getHiddenRendererPtyDeliveryDebug,
   isHiddenPtyDeliveryGateEnabled,
   markHiddenRendererPty,
   recordHiddenRendererPtyDataDrop,
   resetRendererScopedHiddenPtyDeliveryState,
   setRendererPtyDeliveryInterest,
+  setRendererPtyViewedResolver,
   shouldDropHiddenRendererPtyData,
   unmarkHiddenRendererPty
 } from './pty-hidden-delivery-gate'
@@ -39,6 +41,34 @@ describe('pty hidden delivery gate', () => {
     expect(shouldDropHiddenRendererPtyData(PTY_ID, {})).toBe(false)
     setRendererPtyDeliveryInterest(PTY_ID, false)
     expect(shouldDropHiddenRendererPtyData(PTY_ID, {})).toBe(true)
+  })
+
+  it('never drops for a PTY a live view reports itself showing', () => {
+    // The field wedge: a mark taken by one host outlives the view (the same tab
+    // mounted by the docked global terminal and the floating panel), so the pane
+    // the user is looking at paints nothing and echoes no keystroke.
+    const viewedPtys = new Set<string>()
+    setRendererPtyViewedResolver((id) => viewedPtys.has(id))
+
+    markHiddenRendererPty(PTY_ID)
+    expect(shouldDropHiddenRendererPtyData(PTY_ID, {})).toBe(true)
+
+    viewedPtys.add(PTY_ID)
+    expect(shouldDropHiddenRendererPtyData(PTY_ID, {})).toBe(false)
+
+    viewedPtys.delete(PTY_ID)
+    expect(shouldDropHiddenRendererPtyData(PTY_ID, {})).toBe(true)
+  })
+
+  it('hands the returning view the drop latch so it repaints from the model', () => {
+    markHiddenRendererPty(PTY_ID)
+    recordHiddenRendererPtyDataDrop(PTY_ID, 10)
+
+    // Why the latch and not the mark: the mark is stale, so nothing will unmark
+    // it — the view claim is the only signal left that a restore is owed.
+    expect(consumeHiddenRendererPtyDropLatch(PTY_ID)).toBe(true)
+    expect(consumeHiddenRendererPtyDropLatch(PTY_ID)).toBe(false)
+    expect(unmarkHiddenRendererPty(PTY_ID).droppedWhileHidden).toBe(false)
   })
 
   it('requests the restore marker exactly once per drop episode, re-armed by unmark', () => {

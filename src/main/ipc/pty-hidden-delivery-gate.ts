@@ -28,6 +28,18 @@ const deliveryInterestRendererPtys = new Set<string>()
 // hidden remounts and renderer reloads.
 const droppedSinceHiddenPtys = new Set<string>()
 
+// Why: the hidden mark is a claim about views, and it can outlive the view that
+// took it — one tab mounted by two hosts, or a park claim released after its
+// pane came back. Main then drops every byte of a pane the user is looking at:
+// blank pane, no keystroke echo, nothing to click. A view that reports itself
+// showing a PTY therefore outranks the mark; pty.ts supplies the resolver over
+// its renderer visible/active registries so this module never mirrors them.
+let isRendererPtyViewed: (id: string) => boolean = () => false
+
+export function setRendererPtyViewedResolver(resolver: (id: string) => boolean): void {
+  isRendererPtyViewed = resolver
+}
+
 let droppedHiddenDeliveryChars = 0
 let droppedHiddenDeliveryChunks = 0
 
@@ -84,7 +96,8 @@ export function shouldDropHiddenRendererPtyData(
   return (
     isHiddenPtyDeliveryGateEnabled(settings) &&
     hiddenRendererPtys.has(id) &&
-    !deliveryInterestRendererPtys.has(id)
+    !deliveryInterestRendererPtys.has(id) &&
+    !isRendererPtyViewed(id)
   )
 }
 
@@ -101,6 +114,13 @@ export function recordHiddenRendererPtyDataDrop(
   }
   droppedSinceHiddenPtys.add(id)
   return { shouldEmitRestoreMarker: true }
+}
+
+/** Consumes the drop latch for a PTY whose mark never cleared but whose view
+ *  came back — the visible-side twin of `unmarkHiddenRendererPty`, so the pane
+ *  still gets the one restore marker it needs to repaint from the model. */
+export function consumeHiddenRendererPtyDropLatch(id: string): boolean {
+  return droppedSinceHiddenPtys.delete(id)
 }
 
 /** Renderer process replaced (reload / crash): its ref-counted interest
@@ -148,5 +168,6 @@ export function _resetHiddenRendererPtyDeliveryGateForTest(): void {
   hiddenRendererPtys.clear()
   deliveryInterestRendererPtys.clear()
   droppedSinceHiddenPtys.clear()
+  isRendererPtyViewed = () => false
   resetHiddenRendererPtyDeliveryDebugCounters()
 }

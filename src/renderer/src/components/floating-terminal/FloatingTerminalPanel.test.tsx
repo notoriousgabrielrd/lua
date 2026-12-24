@@ -666,6 +666,21 @@ async function renderPanel(
   return FloatingTerminalPanel({ open, onOpenChange, tourInteractionSnapshot })
 }
 
+// Why three passes: cwd and the settled viewport land on the first effect flush,
+// and the pane-host ownership grant (one host per global-terminal tab) on the second.
+async function renderPanelWithTerminals(
+  open: boolean,
+  onOpenChange?: Parameters<typeof renderPanel>[1]
+): Promise<unknown> {
+  await renderPanel(open, onOpenChange)
+  runEffects()
+  await Promise.resolve()
+  await renderPanel(open, onOpenChange)
+  runEffects()
+  await Promise.resolve()
+  return renderPanel(open, onOpenChange)
+}
+
 function getPanelStyleBounds(element: unknown): FloatingTerminalPanelBounds {
   const panel = findByProp(element, 'data-floating-terminal-panel')
   const style = panel.props.style as Record<string, number>
@@ -1532,10 +1547,7 @@ describe('FloatingTerminalPanel close behavior', () => {
     // Why: the closed panel stays mounted but CSS-hidden; gating isVisible on
     // `open` routes the terminal through the standard hidden-terminal WebGL
     // suspend/resume path so no live glyph atlas can corrupt while hidden.
-    await renderPanel(false)
-    runEffects()
-    await Promise.resolve()
-    const closedElement = await renderPanel(false)
+    const closedElement = await renderPanelWithTerminals(false)
     const closedPane = findByTypeName(closedElement, 'TerminalPane')
     expect(closedPane.props.isActive).toBe(true)
     expect(closedPane.props.isVisible).toBe(false)
@@ -1549,10 +1561,7 @@ describe('FloatingTerminalPanel close behavior', () => {
     setFloatingTabs([makeTab({ id: 'tab-1' }), makeTab({ id: 'tab-2' })])
     parkingBox.parkedTabIds = new Set(['tab-2'])
 
-    await renderPanel(true)
-    runEffects()
-    await Promise.resolve()
-    const element = await renderPanel(true)
+    const element = await renderPanelWithTerminals(true)
 
     expect(findAllByTypeName(element, 'TerminalPane').map((pane) => pane.props.tabId)).toEqual([
       'tab-1'
@@ -2229,11 +2238,7 @@ describe('FloatingTerminalPanel close behavior', () => {
       addEventListener: vi.fn(),
       removeEventListener: vi.fn()
     })
-    // A second render pass is needed before the active terminal pane mounts.
-    await renderPanel(true)
-    runEffects()
-    await Promise.resolve()
-    const element = await renderPanel(true)
+    const element = await renderPanelWithTerminals(true)
     attachRef(findByProp(element, 'data-floating-terminal-panel').props.ref, panelElement)
     runEffects()
 
@@ -2569,10 +2574,7 @@ describe('FloatingTerminalPanel close behavior', () => {
     const onOpenChange = vi.fn()
     setFloatingTabs([makeTab({ id: 'tab-1' })])
 
-    await renderPanel(true, onOpenChange)
-    runEffects()
-    await Promise.resolve()
-    const element = await renderPanel(true, onOpenChange)
+    const element = await renderPanelWithTerminals(true, onOpenChange)
     const terminalPane = findByTypeName(element, 'TerminalPane')
 
     ;(terminalPane.props.onPtyExit as (ptyId: string) => void)('pty-1')
@@ -2599,10 +2601,7 @@ describe('FloatingTerminalPanel close behavior', () => {
     setFloatingTabs([makeTab({ id: 'tab-1' })])
     mocks.shouldDeferParkedPtyExitTabClose.mockReturnValueOnce(true)
 
-    await renderPanel(true)
-    runEffects()
-    await Promise.resolve()
-    const element = await renderPanel(true)
+    const element = await renderPanelWithTerminals(true)
     const terminalPane = findByTypeName(element, 'TerminalPane')
 
     ;(terminalPane.props.onPtyExit as (ptyId: string) => void)('split-pty')

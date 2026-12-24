@@ -164,6 +164,7 @@ import { PtyProducerFlowController } from './pty-producer-flow-control'
 import { beginTerminalInstall } from './watcher-removal-gate'
 import {
   clearHiddenRendererPtyDeliveryState,
+  consumeHiddenRendererPtyDropLatch,
   getHiddenRendererPtyDeliveryDebug,
   getHiddenRendererPtyIds,
   isHiddenPtyDeliveryGateEnabled,
@@ -173,6 +174,7 @@ import {
   resetHiddenRendererPtyDeliveryDebugCounters,
   resetRendererScopedHiddenPtyDeliveryState,
   setRendererPtyDeliveryInterest,
+  setRendererPtyViewedResolver,
   shouldDropHiddenRendererPtyData,
   unmarkHiddenRendererPty
 } from './pty-hidden-delivery-gate'
@@ -275,6 +277,8 @@ const interactiveOutputCharsByPty = new Map<string, number>()
 const activeRendererPtys = new Set<string>()
 const visibleRendererPtys = new Set<string>()
 const rendererVisibilityKnownPtys = new Set<string>()
+// Why: a live view outranks a stale hidden mark — see the resolver's declaration.
+setRendererPtyViewedResolver((id) => visibleRendererPtys.has(id) || activeRendererPtys.has(id))
 let invalidatePendingPtyDrainPriority = (_id?: string, _schedule?: boolean): void => {}
 let invalidatePendingPtyDrainPolicy = (_id?: string, _schedule?: boolean): void => {}
 const pendingHiddenRendererResizeOutputPtys = new Set<string>()
@@ -7384,11 +7388,33 @@ export function registerPtyHandlers(
     schedulePendingDataFlush(0)
   })
 
+  // Why: the hidden mark says "no view needs these bytes", and it can outlive the
+  // view that took it (one tab mounted by two hosts, a park claim released late).
+  // A view reporting itself live therefore reopens delivery here, and — like the
+  // gate-unmark path — hands the pane the restore marker it repaints from.
+  function settleHiddenGateAfterViewChange(id: string, wasDroppable: boolean): void {
+    const droppable = shouldDropHiddenRendererPtyData(id, getSettings?.())
+    if (droppable === wasDroppable) {
+      return
+    }
+    invalidatePendingPtyDrainPolicy(id)
+    if (droppable) {
+      return
+    }
+    mainDeliveryBreadcrumbs.record('gate-view-override', {
+      id: redactPtyIdForDiagnostics(id)
+    })
+    if (consumeHiddenRendererPtyDropLatch(id)) {
+      sendModelRestoreNeededMarker(id, 'unhide', runtime?.getPtyOutputSequence(id))
+    }
+  }
+
   ipcMain.removeAllListeners('pty:setActiveRendererPty')
   ipcMain.on('pty:setActiveRendererPty', (_event, args: { id: string; active: boolean }) => {
     if (typeof args.id !== 'string' || !args.id) {
       return
     }
+    const wasDroppable = shouldDropHiddenRendererPtyData(args.id, getSettings?.())
     // Why: renderer scheduling hint only — active panes just get first chance at the bounded output reserve; reads/state/notifications continue for inactive terminals.
     if (args.active) {
       if (activeRendererPtys.has(args.id)) {
@@ -7398,6 +7424,7 @@ export function registerPtyHandlers(
     } else if (!activeRendererPtys.delete(args.id)) {
       return
     }
+    settleHiddenGateAfterViewChange(args.id, wasDroppable)
     invalidatePendingPtyDrainPriority(args.id)
   })
 
@@ -7408,12 +7435,14 @@ export function registerPtyHandlers(
     }
     // Why: data produced while no renderer can see this PTY must keep that origin through batching, even if the user switches back before the flush lands.
     rendererVisibilityKnownPtys.add(args.id)
+    const wasDroppable = shouldDropHiddenRendererPtyData(args.id, getSettings?.())
     if (args.visible) {
       visibleRendererPtys.add(args.id)
       closeStartupQueryAuthorityForPty(args.id)
     } else {
       visibleRendererPtys.delete(args.id)
     }
+    settleHiddenGateAfterViewChange(args.id, wasDroppable)
     syncPtyBackgroundedDelivery(args.id, 'visibility-report')
   })
 
