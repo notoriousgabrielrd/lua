@@ -4,18 +4,18 @@ import { join } from 'node:path'
 import { app } from 'electron'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { WorkspaceSessionState } from '../../shared/types'
-import { PROJECT_ROSTER_FILENAME } from '../argus/agent-roster-loader'
-import { clearProjectAgentCache, PROJECT_AGENTS_DIR } from '../argus/project-agent-definitions'
+import { PROJECT_ROSTER_FILENAME } from '../lua/agent-roster-loader'
+import { clearProjectAgentCache, PROJECT_AGENTS_DIR } from '../lua/project-agent-definitions'
 import { OrcaRuntimeService } from './orca-runtime'
 
 vi.mock('electron', () => ({
   BrowserWindow: { fromId: vi.fn(() => null) },
   webContents: { fromId: vi.fn(() => null) },
   ipcMain: { on: vi.fn(), removeListener: vi.fn() },
-  // Why an app path with no resources/argus/agents: these cases are about what the
-  // *workspace* defines, and the baseline Argus ships would otherwise seat six roles
+  // Why an app path with no resources/lua/agents: these cases are about what the
+  // *workspace* defines, and the baseline Lua ships would otherwise seat six roles
   // into every assertion. Layer precedence has its own suite.
-  app: { getPath: vi.fn(() => '/tmp'), getAppPath: vi.fn(() => '/tmp/argus-no-bundle') }
+  app: { getPath: vi.fn(() => '/tmp'), getAppPath: vi.fn(() => '/tmp/lua-no-bundle') }
 }))
 
 const WORKTREE_ID = 'repo::/w'
@@ -56,8 +56,8 @@ describe('OrcaRuntimeService project-agent seats', () => {
     clearProjectAgentCache()
     // Reassert per test: a nested block that points this at the checkout must not leak the
     // shipped baseline into the cases that are about what the workspace itself defines.
-    vi.mocked(app.getAppPath).mockReturnValue('/tmp/argus-no-bundle')
-    workspace = await mkdtemp(join(tmpdir(), 'argus-runtime-seats-'))
+    vi.mocked(app.getAppPath).mockReturnValue('/tmp/lua-no-bundle')
+    workspace = await mkdtemp(join(tmpdir(), 'lua-runtime-seats-'))
     const agentsDir = join(workspace, PROJECT_AGENTS_DIR)
     await mkdir(agentsDir, { recursive: true })
     await writeFile(join(agentsDir, 'auditor.md'), '---\nname: AUDITOR\ndescription: a\n---\n')
@@ -173,7 +173,7 @@ describe('OrcaRuntimeService project-agent seats', () => {
   })
 
   it('points at the project directory when the workspace defines no agents', async () => {
-    const bare = await mkdtemp(join(tmpdir(), 'argus-bare-'))
+    const bare = await mkdtemp(join(tmpdir(), 'lua-bare-'))
     try {
       const internals = runtime as unknown as SeatInternals
       vi.spyOn(internals, 'getResolvedWorktreeMap').mockResolvedValue(
@@ -354,9 +354,9 @@ describe('OrcaRuntimeService project-agent seats', () => {
     })
   })
 
-  describe('with the baseline Argus ships', () => {
+  describe('with the baseline Lua ships', () => {
     beforeEach(() => {
-      // Point the app path at this checkout so resources/argus/agents resolves. The rest of
+      // Point the app path at this checkout so resources/lua/agents resolves. The rest of
       // the suite deliberately points it at nothing, to isolate what the workspace defines.
       vi.mocked(app.getAppPath).mockReturnValue(process.cwd())
       clearProjectAgentCache()
@@ -378,7 +378,7 @@ describe('OrcaRuntimeService project-agent seats', () => {
       expect(bySeat.get('AUDITOR')?.source).toBe('project')
       expect(bySeat.get('ENGINEER')?.source).toBe('project')
       expect(bySeat.get('DESIGNER')?.source).toBe('bundled')
-      expect(bySeat.get('DESIGNER')?.definitionPath).toContain(join('resources', 'argus', 'agents'))
+      expect(bySeat.get('DESIGNER')?.definitionPath).toContain(join('resources', 'lua', 'agents'))
     })
 
     it('seats a terminal on a role that only the baseline defines', async () => {
@@ -389,7 +389,7 @@ describe('OrcaRuntimeService project-agent seats', () => {
       })
     })
 
-    it('drops a baseline role the project turned off in argus.agents.json', async () => {
+    it('drops a baseline role the project turned off in lua.agents.json', async () => {
       await writeFile(
         join(workspace, PROJECT_ROSTER_FILENAME),
         JSON.stringify({

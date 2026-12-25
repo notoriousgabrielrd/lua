@@ -151,11 +151,11 @@ export function LinkRoutingPreferenceDialogProvider({
                   {openLinksInAppDefault
                     ? translate(
                         'auto.components.link.routing.preference.dialog.keep.title',
-                        "Keep terminal links in Argus's browser?"
+                        "Keep terminal links in Lua's browser?"
                       )
                     : translate(
                         'auto.components.link.routing.preference.dialog.title',
-                        "Open terminal links in Argus's browser?"
+                        "Open terminal links in Lua's browser?"
                       )}
                 </DialogTitle>
                 <DialogDescription className="text-sm leading-relaxed">
@@ -166,7 +166,7 @@ export function LinkRoutingPreferenceDialogProvider({
                       )
                     : translate(
                         'auto.components.link.routing.preference.dialog.description',
-                        "Use Argus's browser for terminal links, or keep your system browser."
+                        "Use Lua's browser for terminal links, or keep your system browser."
                       )}
                 </DialogDescription>
               </div>
@@ -191,7 +191,7 @@ export function LinkRoutingPreferenceDialogProvider({
                 <p>
                   {translate(
                     'auto.components.link.routing.preference.dialog.orca.note',
-                    'Argus can use imported cookies for logged-in sites.'
+                    'Lua can use imported cookies for logged-in sites.'
                   )}
                 </p>
                 <p>
@@ -204,7 +204,7 @@ export function LinkRoutingPreferenceDialogProvider({
                   <span>
                     {translate(
                       'auto.components.link.routing.preference.dialog.shortcut.note.prefix',
-                      'When links open in Argus,'
+                      'When links open in Lua,'
                     )}
                   </span>
                   <ShortcutKeyCombo
@@ -235,11 +235,11 @@ export function LinkRoutingPreferenceDialogProvider({
               {openLinksInAppDefault
                 ? translate(
                     'auto.components.link.routing.preference.dialog.keep.orca.button',
-                    'Keep Argus'
+                    'Keep Lua'
                   )
                 : translate(
                     'auto.components.link.routing.preference.dialog.orca.button',
-                    'Open in Argus'
+                    'Open in Lua'
                   )}
             </Button>
           </DialogFooter>

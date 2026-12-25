@@ -20,7 +20,7 @@ import {
   VaultRequired
 } from './obsidian-schemas'
 
-// Why: the vault lives on the host that runs Argus, so every note read and
+// Why: the vault lives on the host that runs Lua, so every note read and
 // write is a host RPC — a CLI pane on an SSH worktree reaches the same vault.
 export const OBSIDIAN_METHODS: readonly RpcAnyMethod[] = [
   defineMethod({

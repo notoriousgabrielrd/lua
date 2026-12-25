@@ -18,7 +18,7 @@ const { verifySkillsCliRuntime } = require('./scripts/verify-skills-cli-runtime.
 
 // Why: dev-channel builds must carry the *release* identity — same bundle id,
 // Developer ID signature, and notarization ticket — or Squirrel.Mac refuses to
-// swap them over an installed Argus and macOS treats each build as a new app.
+// swap them over an installed Lua and macOS treats each build as a new app.
 const isMacHourly = process.env.ORCA_MAC_HOURLY === '1'
 const isMacDaily = process.env.ORCA_MAC_DAILY === '1'
 const isMacAdhoc = process.env.ORCA_MAC_ADHOC === '1'
@@ -40,13 +40,13 @@ const devChannelBuildVersion = isMacHourly
 // or a once-a-day cut cannot be picked up by someone who only meant to ride
 // main's hourlies.
 const devChannelRepo = isMacHourly
-  ? 'argus-hourly'
+  ? 'lua-hourly'
   : isMacDaily
-    ? 'argus-daily'
+    ? 'lua-daily'
     : isMacAdhoc
-      ? 'argus-adhoc'
+      ? 'lua-adhoc'
       : null
-const appId = 'dev.argus.desktop'
+const appId = 'dev.lua.desktop'
 const featureWallResources = {
   from: 'resources/onboarding/feature-wall',
   to: 'onboarding/feature-wall'
@@ -91,7 +91,7 @@ const winSpeechNativeResource = {
 /** @type {import('electron-builder').Configuration} */
 module.exports = {
   appId,
-  productName: 'Argus',
+  productName: 'Lua',
   ...(devChannelBuildVersion
     ? { extraMetadata: { version: devChannelBuildVersion } }
     : localBuildVersion
@@ -283,7 +283,7 @@ module.exports = {
       chmodSync(join(resourcesDir, filename), 0o755)
     }
     if (context.electronPlatformName === 'darwin') {
-      await signMacComputerUseHelper(join(resourcesDir, 'Argus Computer Use.app'), context.packager)
+      await signMacComputerUseHelper(join(resourcesDir, 'Lua Computer Use.app'), context.packager)
       await signMacNotificationStatusHelper(
         join(resourcesDir, '..', 'MacOS', 'orca-notification-status'),
         context.packager
@@ -291,7 +291,7 @@ module.exports = {
     }
   },
   win: {
-    executableName: 'Argus',
+    executableName: 'Lua',
     // Why: Windows installers are signed after electron-builder packaging by
     // SignPath, so the packager cannot infer the updater publisherName.
     signtoolOptions: {
@@ -302,12 +302,12 @@ module.exports = {
       ...createPackagedRuntimeNodeModuleResources('win32'),
       winSpeechNativeResource,
       {
-        from: 'resources/win32/bin/argus.cmd',
-        to: 'bin/argus.cmd'
+        from: 'resources/win32/bin/luactl.cmd',
+        to: 'bin/luactl.cmd'
       },
       {
-        from: 'native/windows-cli-launcher/.build/argus.exe',
-        to: 'bin/argus.exe'
+        from: 'native/windows-cli-launcher/.build/luactl.exe',
+        to: 'bin/luactl.exe'
       },
       {
         from: 'node_modules/agent-browser/bin/agent-browser-win32-x64.exe',
@@ -321,7 +321,7 @@ module.exports = {
     ]
   },
   nsis: {
-    artifactName: 'argus-windows-setup.${ext}',
+    artifactName: 'lua-windows-setup.${ext}',
     shortcutName: '${productName}',
     uninstallDisplayName: '${productName}',
     createDesktopShortcut: 'always',
@@ -336,19 +336,19 @@ module.exports = {
     entitlementsInherit: 'resources/build/entitlements.mac.plist',
     extendInfo: {
       NSAppleEventsUsageDescription:
-        'Argus allows terminal-launched developer tools to automate local apps when you request it.',
+        'Lua allows terminal-launched developer tools to automate local apps when you request it.',
       NSBluetoothAlwaysUsageDescription:
-        'Argus allows terminal-launched developer tools to access Bluetooth devices when you request it.',
+        'Lua allows terminal-launched developer tools to access Bluetooth devices when you request it.',
       NSBluetoothPeripheralUsageDescription:
-        'Argus allows terminal-launched developer tools to access Bluetooth devices when you request it.',
+        'Lua allows terminal-launched developer tools to access Bluetooth devices when you request it.',
       NSCameraUsageDescription: "Application requests access to the device's camera.",
       NSLocationUsageDescription:
-        'Argus allows terminal-launched developer tools to access location when you request it.',
+        'Lua allows terminal-launched developer tools to access location when you request it.',
       NSLocalNetworkUsageDescription:
-        'Argus allows terminal-launched developer tools to discover and connect to local development servers when you request it.',
+        'Lua allows terminal-launched developer tools to discover and connect to local development servers when you request it.',
       NSMicrophoneUsageDescription: "Application requests access to the device's microphone.",
       NSAudioCaptureUsageDescription:
-        'Argus allows terminal-launched developer tools to capture desktop audio when you request it.',
+        'Lua allows terminal-launched developer tools to capture desktop audio when you request it.',
       NSBonjourServices: ['_http._tcp', '_https._tcp'],
       NSDocumentsFolderUsageDescription:
         "Application requests access to the user's Documents folder.",
@@ -373,8 +373,8 @@ module.exports = {
       ...createPackagedRuntimeNodeModuleResources('darwin'),
       macSpeechNativeResource,
       {
-        from: 'resources/darwin/bin/argus',
-        to: 'bin/argus'
+        from: 'resources/darwin/bin/luactl',
+        to: 'bin/luactl'
       },
       {
         from: 'node_modules/agent-browser/bin/agent-browser-darwin-${arch}',
@@ -387,8 +387,8 @@ module.exports = {
         to: 'serve-sim'
       },
       {
-        from: 'native/computer-use-macos/.build/release/Argus Computer Use.app',
-        to: 'Argus Computer Use.app'
+        from: 'native/computer-use-macos/.build/release/Lua Computer Use.app',
+        to: 'Lua Computer Use.app'
       },
       featureWallResources
     ],
@@ -416,20 +416,20 @@ module.exports = {
   // silently downgrading to ad-hoc artifacts that look shippable in CI logs.
   forceCodeSigning: isMacRelease,
   dmg: {
-    artifactName: 'argus-macos-${arch}.${ext}'
+    artifactName: 'lua-macos-${arch}.${ext}'
   },
   linux: {
-    // Why: Ubuntu desktop ships GNOME Argus as the `orca` package and /usr/bin/orca.
+    // Why: distros ship the Lua language as the `lua` package and /usr/bin/lua.
     // The Linux installer should not claim those system package/file names.
-    executableName: 'argus',
+    executableName: 'lua-desktop',
     // Why: the icns source lets electron-builder emit standard hicolor PNG
     // sizes; a single 1024px PNG is ignored by some Linux docks/launchers.
     icon: 'resources/build/icon.icns',
     desktop: {
       entry: {
-        // Why: Electron reports WM_CLASS=orca for the visible Linux window;
-        // GNOME docks need an exact match to group it with orca-ide.desktop.
-        StartupWMClass: 'argus'
+        // Why: Electron reports WM_CLASS=lua-desktop for the visible Linux window;
+        // GNOME docks need an exact match to group it with lua-desktop.desktop.
+        StartupWMClass: 'lua-desktop'
       }
     },
     extraResources: [
@@ -437,8 +437,8 @@ module.exports = {
       ...createPackagedRuntimeNodeModuleResources('linux'),
       linuxSpeechNativeResource,
       {
-        from: 'resources/linux/bin/argus',
-        to: 'bin/argus'
+        from: 'resources/linux/bin/luactl',
+        to: 'bin/luactl'
       },
       {
         from: 'node_modules/agent-browser/bin/agent-browser-linux-${arch}',
@@ -455,12 +455,12 @@ module.exports = {
     category: 'Utility'
   },
   appImage: {
-    artifactName: isLinuxArm64Release ? 'argus-linux-arm64.${ext}' : 'argus-linux.${ext}'
+    artifactName: isLinuxArm64Release ? 'lua-linux-arm64.${ext}' : 'lua-linux.${ext}'
   },
   deb: {
-    packageName: 'argus',
-    artifactName: 'argus_${version}_${arch}.${ext}',
-    // Why: xvfb lets the bundled `argus serve` CLI run browser panes on a headless
+    packageName: 'lua-desktop',
+    artifactName: 'lua-desktop_${version}_${arch}.${ext}',
+    // Why: xvfb lets the bundled `luactl serve` CLI run browser panes on a headless
     // Linux host — Chromium needs a display server even for offscreen rendering,
     // and serve starts Xvfb itself when present (see ensure-virtual-display.ts).
     depends: [
@@ -472,7 +472,7 @@ module.exports = {
       'xclip',
       'xvfb'
     ],
-    // Why: symlink the bundled CLI onto PATH at install time so `argus serve`
+    // Why: symlink the bundled CLI onto PATH at install time so `luactl serve`
     // works on a headless host. The in-app CLI registration (CliInstaller) is
     // GUI-triggered and can never run on a server, so without this the CLI is
     // unreachable from the shell on exactly the hosts that need it.
@@ -480,8 +480,8 @@ module.exports = {
     afterRemove: 'resources/linux/packaging/after-remove.sh'
   },
   rpm: {
-    packageName: 'argus',
-    artifactName: 'argus-${version}.${arch}.${ext}',
+    packageName: 'lua-desktop',
+    artifactName: 'lua-desktop-${version}.${arch}.${ext}',
     // Why: see deb depends. RPM distros ship Xvfb as xorg-x11-server-Xvfb (there
     // is no `xvfb` package), so the name differs from the deb here.
     depends: [
@@ -501,13 +501,13 @@ module.exports = {
   // (node-pty) for each target architecture when producing dual-arch macOS
   // builds (x64 + arm64). With npmRebuild disabled, CI on an arm64 runner
   // packages arm64 binaries into the x64 DMG, causing "posix_spawnp failed"
-  // on Intel Macs. The beforeBuild hook performs Argus's targeted rebuild and
+  // on Intel Macs. The beforeBuild hook performs Lua's targeted rebuild and
   // returns false so electron-builder does not rebuild optional cpu-features.
   npmRebuild: true,
   publish: {
     provider: 'github',
     owner: 'notoriousgabrielrd',
-    repo: devChannelRepo ?? 'argus',
+    repo: devChannelRepo ?? 'lua',
     releaseType: devChannelRepo ? 'prerelease' : 'release'
   }
 }
@@ -516,7 +516,7 @@ function chmodUnixCliLaunchers(resourcesDir, electronPlatformName) {
   if (electronPlatformName === 'win32') {
     return
   }
-  for (const launcherName of ['argus']) {
+  for (const launcherName of ['luactl']) {
     const launcherPath = join(resourcesDir, 'bin', launcherName)
     if (!existsSync(launcherPath)) {
       continue
@@ -547,7 +547,7 @@ function chmodMacServeSimHelpers(resourcesDir, electronPlatformName) {
 async function signMacComputerUseHelper(helperAppPath, packager) {
   if (!existsSync(helperAppPath)) {
     if (isMacRelease) {
-      throw new Error(`Missing Argus Computer Use helper app at ${helperAppPath}`)
+      throw new Error(`Missing Lua Computer Use helper app at ${helperAppPath}`)
     }
     return
   }
@@ -561,10 +561,10 @@ async function signMacComputerUseHelper(helperAppPath, packager) {
     findInstalledMacSigningIdentity(codeSigningInfo?.keychainFile) ??
     (isMacRelease ? null : '-')
   if (!identity) {
-    throw new Error('Missing signing identity for Argus Computer Use helper app')
+    throw new Error('Missing signing identity for Lua Computer Use helper app')
   }
   // Why: TCC grants attach to this nested app's code identity. Sign it before
-  // the outer Argus.app is sealed so production builds preserve that identity.
+  // the outer Lua.app is sealed so production builds preserve that identity.
   execFileSync('codesign', codesignArgs(identity, helperAppPath), { stdio: 'inherit' })
   execFileSync('codesign', ['--verify', '--deep', '--strict', helperAppPath], {
     stdio: 'inherit'
@@ -592,7 +592,7 @@ async function signMacNotificationStatusHelper(helperPath, packager) {
   // Why: macOS keys notification records to the code-signing identifier; the
   // binary embeds the app's CFBundleIdentifier in __TEXT,__info_plist so this
   // (and any later) `codesign --force` derives the correct identifier. Sign
-  // before the outer Argus.app is sealed, like the computer-use helper.
+  // before the outer Lua.app is sealed, like the computer-use helper.
   const args = ['--force', '--sign', identity]
   if (isMacRelease) {
     args.push('--options', 'runtime', '--timestamp')

@@ -20,7 +20,7 @@ export type SystemTrayOptions = {
   onOpenSettings: () => void
   /** Run the existing user-initiated update check. */
   onCheckForUpdates: () => void
-  /** Quit Argus for real (caller must set the quitting latch before quitting). */
+  /** Quit Lua for real (caller must set the quitting latch before quitting). */
   onQuit: () => void
 }
 
@@ -47,9 +47,9 @@ let nativeThemeUpdatedListener: (() => void) | null = null
 // tooltip carries the worktree/branch label so hovering tells them apart.
 function baseTooltip(): string {
   if (!devIndicator) {
-    return 'Argus'
+    return 'Lua'
   }
-  return devIndicator.label ? `Argus DEV (${devIndicator.label})` : 'Argus DEV'
+  return devIndicator.label ? `Lua DEV (${devIndicator.label})` : 'Lua DEV'
 }
 
 // Why: on Windows the notification area expects a 16px icon; the app icon PNG
@@ -88,7 +88,7 @@ function applyTrayImage(): void {
         tray.setToolTip(
           devIndicator
             ? `${baseTooltip()} - ${translateMain('tray.activityWaitingSuffix', 'activity waiting')}`
-            : translateMain('tray.activityWaiting', 'Argus - activity waiting')
+            : translateMain('tray.activityWaiting', 'Lua - activity waiting')
         )
         return
       } catch (error) {
@@ -261,7 +261,7 @@ export function createSystemTray(opts: SystemTrayOptions): Tray | null {
         ] as Electron.MenuItemConstructorOptions[])
       : []),
     {
-      label: translateMain('tray.openOrca', 'Open Argus'),
+      label: translateMain('tray.openOrca', 'Open Lua'),
       click: safeMenuAction(() => opts.onOpen())
     },
     { type: 'separator' },

@@ -26,17 +26,17 @@ function skill(name: string): DiscoveredSkill {
 describe('getLinearAgentSkillUpdateTarget', () => {
   it('targets the canonical skill for missing, canonical, and dual-name installs', () => {
     expect(getLinearAgentSkillUpdateTarget([], false)).toEqual({
-      skillName: 'argus-linear',
+      skillName: 'luactl-linear',
       command: ORCA_LINEAR_SKILL_UPDATE_COMMAND
     })
-    expect(getLinearAgentSkillUpdateTarget([skill('argus-linear')], true)).toEqual({
-      skillName: 'argus-linear',
+    expect(getLinearAgentSkillUpdateTarget([skill('luactl-linear')], true)).toEqual({
+      skillName: 'luactl-linear',
       command: ORCA_LINEAR_SKILL_UPDATE_COMMAND
     })
     expect(
-      getLinearAgentSkillUpdateTarget([skill('argus-linear'), skill('linear-tickets')], true)
+      getLinearAgentSkillUpdateTarget([skill('luactl-linear'), skill('linear-tickets')], true)
     ).toEqual({
-      skillName: 'argus-linear',
+      skillName: 'luactl-linear',
       command: ORCA_LINEAR_SKILL_UPDATE_COMMAND
     })
   })

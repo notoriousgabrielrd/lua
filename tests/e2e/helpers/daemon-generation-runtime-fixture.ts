@@ -45,14 +45,14 @@ function isEqualToOrInside(candidate: string, parent: string): boolean {
 function knownOrcaUserDataDirs(): string[] {
   if (process.platform === 'darwin') {
     const appSupport = path.join(homedir(), 'Library', 'Application Support')
-    return [path.join(appSupport, 'orca'), path.join(appSupport, 'argus-dev')]
+    return [path.join(appSupport, 'lua'), path.join(appSupport, 'lua-dev')]
   }
   if (process.platform === 'win32') {
     const roaming = process.env.APPDATA ?? path.join(homedir(), 'AppData', 'Roaming')
-    return [path.join(roaming, 'orca'), path.join(roaming, 'argus-dev')]
+    return [path.join(roaming, 'lua'), path.join(roaming, 'lua-dev')]
   }
   const config = process.env.XDG_CONFIG_HOME ?? path.join(homedir(), '.config')
-  return [path.join(config, 'orca'), path.join(config, 'argus-dev')]
+  return [path.join(config, 'lua'), path.join(config, 'lua-dev')]
 }
 
 function assertDisposableRoot(rootDir: string): void {
@@ -65,7 +65,7 @@ function assertDisposableRoot(rootDir: string): void {
   }
   for (const userDataDir of knownOrcaUserDataDirs()) {
     if (isEqualToOrInside(rootDir, userDataDir)) {
-      throw new Error('Refusing daemon-generation fixture inside real Argus user data')
+      throw new Error('Refusing daemon-generation fixture inside real Lua user data')
     }
   }
 }

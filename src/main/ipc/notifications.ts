@@ -35,7 +35,7 @@ const MAX_RECENT_NOTIFICATION_KEYS = 50
 const NOTIFICATION_DISPLAY_CONFIRMATION_TIMEOUT_MS = 2500
 const NOTIFICATION_RELEASE_FALLBACK_MS = 5 * 60 * 1000
 const MAX_NOTIFICATION_SOUND_BYTES = 10 * 1024 * 1024
-const MACOS_PACKAGED_BUNDLE_ID = 'dev.argus.desktop'
+const MACOS_PACKAGED_BUNDLE_ID = 'dev.lua.desktop'
 const MACOS_NOTIFICATION_SETTINGS_URL =
   'x-apple.systempreferences:com.apple.Notifications-Settings.extension'
 const NOTIFICATION_SOUND_MIME_BY_EXTENSION: ReadonlyMap<string, string> = new Map([
@@ -120,8 +120,8 @@ function probeNotificationDelivery(): Promise<NotificationDeliveryProbeResult> {
   permissionDialogTriggeredThisSession = true
 
   const probe = new Notification({
-    title: 'Argus notifications are on',
-    body: 'Argus will alert you when agents finish or terminals need attention.',
+    title: 'Lua notifications are on',
+    body: 'Lua will alert you when agents finish or terminals need attention.',
     silent: true
   })
   activeNotifications.add(probe)
@@ -645,8 +645,8 @@ export function triggerStartupNotificationRegistration(store: Store): void {
   store.updateUI({ notificationPermissionRequested: true })
 
   const notification = new Notification({
-    title: 'Argus is ready to notify you',
-    body: 'Allow notifications so Argus can alert you when agents finish or terminals need attention.'
+    title: 'Lua is ready to notify you',
+    body: 'Allow notifications so Lua can alert you when agents finish or terminals need attention.'
   })
 
   // Why: prevent GC from collecting the notification and its click handler while it's still visible.

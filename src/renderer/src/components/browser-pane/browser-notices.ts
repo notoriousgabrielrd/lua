@@ -28,18 +28,18 @@ function humanizePermission(permission: string): string {
 
 export function formatPermissionNotice(event: BrowserPermissionDeniedEvent): string {
   const target = event.origin === 'unknown' ? 'this page' : event.origin
-  return `${target} asked for ${humanizePermission(event.permission)}, and Argus denied it.`
+  return `${target} asked for ${humanizePermission(event.permission)}, and Lua denied it.`
 }
 
 export function formatPopupNotice(event: BrowserPopupEvent): string {
   const target = event.origin === 'unknown' ? 'A site' : event.origin
   if (event.action === 'opened-in-orca') {
-    return `${target} opened a new page in Argus.`
+    return `${target} opened a new page in Lua.`
   }
   if (event.action === 'opened-external') {
     return `${target} opened a new window in your default browser.`
   }
-  return `${target} tried to open a popup Argus does not support here.`
+  return `${target} tried to open a popup Lua does not support here.`
 }
 
 export function formatDownloadFinishedNotice(event: BrowserDownloadFinishedEvent): string {
@@ -98,13 +98,13 @@ export function formatLoadFailureDescription(
     if (loadError.code === -202) {
       return translate(
         'browser.loadFailure.certificateAuthorityInvalid',
-        "Argus doesn't trust the authority that issued the certificate for {{value0}}.",
+        "Lua doesn't trust the authority that issued the certificate for {{value0}}.",
         { value0: host }
       )
     }
     return translate(
       'browser.loadFailure.certificateVerificationFailed',
-      "Argus couldn't verify the certificate for {{value0}}.",
+      "Lua couldn't verify the certificate for {{value0}}.",
       { value0: host }
     )
   }

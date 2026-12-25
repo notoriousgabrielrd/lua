@@ -29,9 +29,9 @@ describe('OrcaProfileSignOutConfirmDialog', () => {
       />
     )
 
-    expect(html).toContain('Sign out of Argus?')
+    expect(html).toContain('Sign out of Lua?')
     expect(html).toContain(
-      'Artifacts and Argus Relay will be unavailable until you sign in again. Your local projects and worktrees won&#x27;t be affected.'
+      'Artifacts and Lua Relay will be unavailable until you sign in again. Your local projects and worktrees won&#x27;t be affected.'
     )
     expect(html).not.toContain('Personal')
     expect(html).not.toContain('alert-triangle')

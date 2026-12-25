@@ -4,16 +4,16 @@ import { describe, expect, it } from 'vitest'
 
 describe('packaged Windows CLI launcher asset', () => {
   it('keeps the batch compatibility shim behind the newline-safe native launcher', () => {
-    const launcherPath = join(process.cwd(), 'resources', 'win32', 'bin', 'argus.cmd')
+    const launcherPath = join(process.cwd(), 'resources', 'win32', 'bin', 'luactl.cmd')
     const launcher = readFileSync(launcherPath, 'utf8')
 
-    expect(launcher).toContain('set "LAUNCHER=%SCRIPT_DIR%argus.exe"')
-    expect(launcher).toContain('argus.cmd cannot safely forward orchestration message bodies')
+    expect(launcher).toContain('set "LAUNCHER=%SCRIPT_DIR%luactl.exe"')
+    expect(launcher).toContain('luactl.cmd cannot safely forward orchestration message bodies')
     expect(launcher).not.toContain('"%ELECTRON%" "%CLI%" %*')
   })
 
   it('marks the packaged child and propagates its exact exit status', () => {
-    const sourcePath = join(process.cwd(), 'native', 'windows-cli-launcher', 'ArgusCliLauncher.cs')
+    const sourcePath = join(process.cwd(), 'native', 'windows-cli-launcher', 'LuaCliLauncher.cs')
     const source = readFileSync(sourcePath, 'utf8')
 
     // Why: the marker and command name must ride the launcher's own environment, never
@@ -21,7 +21,7 @@ describe('packaged Windows CLI launcher asset', () => {
     expect(source).toContain(
       'Environment.SetEnvironmentVariable("ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER", "1");'
     )
-    expect(source).toContain('Environment.SetEnvironmentVariable("ORCA_CLI_COMMAND", "argus");')
+    expect(source).toContain('Environment.SetEnvironmentVariable("ORCA_CLI_COMMAND", "luactl");')
     expect(source).toContain('child.WaitForExit();')
     expect(source).toContain('return child.ExitCode;')
   })

@@ -52,7 +52,7 @@ export function applyTmuxSessionIsolationEnv(
   baseEnv[TMUX_SHIM_DIR_ENV] = shimDir
   baseEnv[TMUX_REAL_BINARY_ENV] = realTmux
   // Why: sit immediately ahead of the real tmux instead of at the head of PATH,
-  // so every other precedence the pane depends on (the bundled Argus CLI first
+  // so every other precedence the pane depends on (the bundled Lua CLI first
   // among them) is left exactly as it was.
   const entries = basePath.split(delimiter).filter((dir) => dir !== shimDir)
   entries.splice(entries.indexOf(dirname(realTmux)), 0, shimDir)
@@ -60,7 +60,7 @@ export function applyTmuxSessionIsolationEnv(
 }
 
 /**
- * Skips both Argus shim dirs: resolving to one of them would make the shim
+ * Skips both Lua shim dirs: resolving to one of them would make the shim
  * re-enter itself, or hand real attaches to the agent-teams pane emulator.
  */
 function resolveRealTmux(

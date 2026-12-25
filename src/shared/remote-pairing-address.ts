@@ -92,14 +92,14 @@ export function parseHostAccessLink(input: string): ParseHostAccessLinkResult {
     return {
       ok: false,
       kind: 'invalid-input',
-      message: 'Enter an Argus access link or bare pairing code.'
+      message: 'Enter a Lua access link or bare pairing code.'
     }
   }
   if (pairing.scope === 'mobile') {
     return {
       ok: false,
       kind: 'mobile-only',
-      message: 'This link grants mobile-only access. Generate a link for another Argus client.'
+      message: 'This link grants mobile-only access. Generate a link for another Lua client.'
     }
   }
   let endpoint: URL

@@ -3,7 +3,7 @@ import { RuntimeObsidianCommands } from '../runtime/orca-runtime-obsidian'
 
 /**
  * The renderer talks to the same command surface the CLI reaches over RPC, so a
- * vault panel and `argus obsidian ...` can never drift apart.
+ * vault panel and `luactl obsidian ...` can never drift apart.
  */
 const commands = new RuntimeObsidianCommands({
   getUserDataPath: () => app.getPath('userData'),

@@ -22,7 +22,7 @@ function decodePowerShellCommand(command: string): string {
   return Buffer.from(encoded, 'base64').toString('utf16le')
 }
 
-describe('SSH remote Argus CLI launcher', () => {
+describe('SSH remote Lua CLI launcher', () => {
   function windowsInstallPlan(): ReturnType<typeof createRemoteCliInstallPlan> {
     return createRemoteCliInstallPlan({
       binDir: 'C:/Users/me user/.orca-relay/bin',
@@ -41,7 +41,7 @@ describe('SSH remote Argus CLI launcher', () => {
     expect(plan.files).toHaveLength(1)
     expect(plan.files[0]?.path).toBe('C:/Users/me user/.orca-relay/bin/orca-launcher.cs')
     expect(plan.files[0]?.contents).toContain('ProcessStartInfo')
-    expect(plan.files[0]?.contents).toContain('"--argus-cli"')
+    expect(plan.files[0]?.contents).toContain('"--luactl-cli"')
     expect(plan.files[0]?.contents).toContain('socketPath + ".credential"')
     expect(plan.files[0]?.contents).toContain("value[index] == '\"'")
     expect(plan.files[0]?.contents).toContain("character == '\\\\'")
@@ -68,7 +68,7 @@ describe('SSH remote Argus CLI launcher', () => {
     // Why: a host missing csc.exe or failing the compile must keep its existing
     // CLI, so every fail-closed guard precedes the legacy %* shim removal.
     const guards = [
-      "if (-not $compiler) { Write-Error 'Unable to find the .NET Framework C# compiler required for the Argus SSH CLI launcher.'; exit 1 }",
+      "if (-not $compiler) { Write-Error 'Unable to find the .NET Framework C# compiler required for the Lua SSH CLI launcher.'; exit 1 }",
       'if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }',
       "if (-not (Test-Path -LiteralPath 'C:/Users/me user/.orca-relay/bin/orca.exe' -PathType Leaf))"
     ]
@@ -80,7 +80,7 @@ describe('SSH remote Argus CLI launcher', () => {
   })
 
   itWindows('preserves a multiline argument through the compiled remote launcher', () => {
-    const root = mkdtempSync(join(tmpdir(), 'argus remote cli '))
+    const root = mkdtempSync(join(tmpdir(), 'luactl remote cli '))
     try {
       const binDir = join(root, 'bin').replaceAll('\\', '/')
       const relayDir = join(root, 'relay').replaceAll('\\', '/')
@@ -143,7 +143,7 @@ describe('SSH remote Argus CLI launcher', () => {
         sockPath,
         '--credential-file',
         credentialFile,
-        '--argus-cli',
+        '--luactl-cli',
         'orchestration',
         'send',
         '--body',
@@ -167,7 +167,7 @@ describe('SSH remote Argus CLI launcher', () => {
         sockPath,
         '--credential-file',
         `${sockPath}.credential`,
-        '--argus-cli',
+        '--luactl-cli',
         'status'
       ])
     } finally {
@@ -176,12 +176,12 @@ describe('SSH remote Argus CLI launcher', () => {
   })
 
   itWindows('preserves the existing orca.cmd when the compiler is missing', () => {
-    const root = mkdtempSync(join(tmpdir(), 'argus remote cli '))
+    const root = mkdtempSync(join(tmpdir(), 'luactl remote cli '))
     try {
       const binDir = join(root, 'bin').replaceAll('\\', '/')
       mkdirSync(binDir, { recursive: true })
       const legacyShimPath = join(binDir, 'orca.cmd')
-      writeFileSync(legacyShimPath, '@echo legacy argus cli\r\n', 'utf8')
+      writeFileSync(legacyShimPath, '@echo legacy luactl cli\r\n', 'utf8')
 
       const plan = createRemoteCliInstallPlan({
         binDir,
@@ -234,7 +234,7 @@ describe('SSH remote Argus CLI launcher', () => {
     expect(plan.files).toEqual([
       expect.objectContaining({
         path: '/home/me/.orca-relay/bin/orca',
-        contents: expect.stringContaining('--argus-cli "$@"')
+        contents: expect.stringContaining('--luactl-cli "$@"')
       })
     ])
   })

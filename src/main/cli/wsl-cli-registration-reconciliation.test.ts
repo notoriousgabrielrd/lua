@@ -62,7 +62,7 @@ describe('reconcileManagedWslCliRegistrations', () => {
       userDataPath: '/user-data',
       appVersion: '1.4.138',
       listDistros: async () => ['Ubuntu'],
-      getHostLauncherTarget: async () => 'C:\\Argus\\resources\\bin\\orca.exe',
+      getHostLauncherTarget: async () => 'C:\\Lua\\resources\\bin\\orca.exe',
       registry,
       createInstaller: () => ({
         repairManagedRegistration: async () => ({
@@ -74,7 +74,7 @@ describe('reconcileManagedWslCliRegistrations', () => {
     })
 
     expect(registry.getCandidates).toHaveBeenCalledWith(['Ubuntu'], {
-      currentTarget: 'C:\\Argus\\resources\\bin\\orca.exe',
+      currentTarget: 'C:\\Lua\\resources\\bin\\orca.exe',
       appVersion: '1.4.138'
     })
     expect(registry.recordObservations).toHaveBeenCalledWith([
@@ -82,7 +82,7 @@ describe('reconcileManagedWslCliRegistrations', () => {
         distro: 'Ubuntu',
         inspected: true,
         managed: true,
-        reconciled: { target: 'C:\\Argus\\resources\\bin\\orca.exe', appVersion: '1.4.138' }
+        reconciled: { target: 'C:\\Lua\\resources\\bin\\orca.exe', appVersion: '1.4.138' }
       }
     ])
   })

@@ -1,4 +1,4 @@
-# Pendências do Argus
+# Pendências do Lua
 
 Estado em 2026-08-13. Branch `argus/fase-1-de-orca`, base Orca v1.4.178-rc.2.
 
@@ -11,7 +11,7 @@ Estado em 2026-08-13. Branch `argus/fase-1-de-orca`, base Orca v1.4.178-rc.2.
 | 3 | `2f4c3a0ab8` | Hierarquia e roster de agentes importados do cockpit |
 | 4 | não commitado | Cadeiras de agente de projeto: atribuir um terminal a um AUDITOR/BOSS/ENGINEER pela CLI |
 | — | `7302f31587` | Correções do rebrand (regras do codemod que foram longe demais) |
-| — | `0f958fa85f`, `e3374de752` | CLI renomeada de `orca` para `argus` |
+| — | `0f958fa85f`, `e3374de752` | CLI renomeada de `orca` para `luactl` |
 
 Suíte, medida na fase 3: **4 falhas em 50.807 testes**, todas pré-existentes do upstream
 (3 presas ao locale pt-BR da máquina, 1 de zsh dependente de ambiente).
@@ -24,10 +24,10 @@ em 21 s e não toca nada da fase.
 
 ### Fase 4 — o que ela adicionou
 
-Duas coisas se chamavam "agente" no Argus e viviam misturadas na palavra. Agora são eixos
+Duas coisas se chamavam "agente" no Lua e viviam misturadas na palavra. Agora são eixos
 separados, e um pane pode ser as duas ao mesmo tempo:
 
-| | Agente do Argus | Agente do projeto |
+| | Agente do Lua | Agente do projeto |
 |---|---|---|
 | O que é | a ferramenta rodando no pane | o papel que o repo define |
 | Valores | `claude`, `codex`, `opencode`… (`TuiAgent`) | `AUDITOR`, `BOSS`, `ENGINEER`… |
@@ -61,11 +61,11 @@ com o schema de browser e de sleeping agents.
 Sem isso o app roda em dev, mas não dá para distribuir:
 
 - **Assinatura macOS**: certificado Developer ID + notarização. O Orca usava os da Stably.
-- **Assinatura Windows**: o Orca usa certificado da SignPath (patrocínio). O Argus precisa do próprio.
-- **Feed de auto-update**: hoje **desligado** por guarda de env (`ARGUS_ENABLE_UPDATER`).
-  Para religar, repontar o feed para o repo do Argus **antes** de qualquer build distribuído —
+- **Assinatura Windows**: o Orca usa certificado da SignPath (patrocínio). O Lua precisa do próprio.
+- **Feed de auto-update**: hoje **desligado** por guarda de env (`LUA_ENABLE_UPDATER`).
+  Para religar, repontar o feed para o repo do Lua **antes** de qualquer build distribuído —
   senão o app se atualiza de volta para um build do Orca.
-- **Casks do Homebrew**: `Casks/argus.rb` e `argus@rc.rb` já renomeados, mas apontam para
+- **Casks do Homebrew**: `Casks/luactl.rb` e `luactl@rc.rb` já renomeados, mas apontam para
   URLs de release que ainda não existem.
 
 ### 2. App mobile
@@ -85,7 +85,7 @@ São **identificadores**, não texto de exibição, e o gerador mantém um ledge
 ### 4. Documentação
 
 `README.md`, `docs/` e `.github/CONTRIBUTING.md` ainda descrevem o Orca, com links para
-`onorca.dev` e para o Discord deles. O que é do Argus tem doc própria:
+`onorca.dev` e para o Discord deles. O que é do Lua tem doc própria:
 [`how-to-use.md`](./how-to-use.md) (cadeiras e agentes) e este arquivo.
 
 ### 5. UI para as cadeiras e a hierarquia
@@ -98,12 +98,12 @@ O que ainda não existe:
 - **Nada renderiza a cadeira.** O pane não mostra que é o AUDITOR; só a CLI sabe. O campo está
   no payload e classificado em `workspace-session-host-field-ownership.ts` como `worktreeKeyed`,
   então o renderer pode ler sem mudança de contrato.
-- **A hierarquia continua sem consumidor.** `resources/argus/*.json` e
-  `src/shared/argus/agent-hierarchy.ts` seguem código morto com testes verdes: os `.md` do
+- **A hierarquia continua sem consumidor.** `resources/lua/*.json` e
+  `src/shared/lua/agent-hierarchy.ts` seguem código morto com testes verdes: os `.md` do
   projeto não expressam quem manda em quem, então o organograma (`CEO` → `BOSS`/`ENGINEER`/…)
   só existe naqueles JSONs. Quando a UI precisar dele, é de lá que sai.
 - **`agent-roster-loader.ts` segue sem chamador.** A validação de cadeira lê os `.md` direto,
-  que cobre qualquer workspace; o loader resolve `argus.agents.json` + roster bundled e só
+  que cobre qualquer workspace; o loader resolve `lua.agents.json` + roster bundled e só
   passa a valer a pena quando alguém precisar do organograma.
 
 É aqui que entraria o escritório virtual do cockpit — ele já era projeção só de leitura, então
@@ -134,7 +134,7 @@ O que ficou de fora, de propósito:
 ### 7. Loop fechado BOSS → AUDITOR
 
 O cockpit orquestrava via prompt-contrato + polling de `reports/loop/*.json` por mtime.
-O Argus tem runtime de orquestração estruturado (runs, tasks em DAG, gates), então isso
+O Lua tem runtime de orquestração estruturado (runs, tasks em DAG, gates), então isso
 deve ser **reimplementado** em cima dele, não portado.
 
 A fase 4 resolveu o endereçamento, que era um pré-requisito: `seat:AUDITOR` é um endereço
@@ -165,8 +165,8 @@ O fork é consciente (hard fork), mas os merges seguem viáveis porque o rebrand
 
 ```bash
 git fetch upstream && git merge upstream/main
-node config/scripts/argus-rebrand.mjs
-python3 config/argus-brand/generate-icons.py
+node config/scripts/lua-rebrand.mjs
+python3 config/lua-brand/generate-icons.py
 pnpm test
 ```
 

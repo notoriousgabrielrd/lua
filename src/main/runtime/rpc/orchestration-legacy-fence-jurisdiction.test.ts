@@ -103,7 +103,7 @@ describe('legacy coordinator fence jurisdiction', () => {
       error: {
         code: 'consumer_fenced',
         data: {
-          recoveryCommand: `argus orchestration run-use --id ${harness.adoptedRunId} --takeover-legacy`
+          recoveryCommand: `luactl orchestration run-use --id ${harness.adoptedRunId} --takeover-legacy`
         }
       }
     })

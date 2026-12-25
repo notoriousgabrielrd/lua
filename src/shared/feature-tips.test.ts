@@ -11,12 +11,12 @@ describe('feature tips', () => {
   it('orders new unseen tips before older unseen tips', () => {
     const tips = getOrderedUnseenFeatureTips({ seenTipIds: new Set<FeatureTipId>() })
 
-    expect(tips.map((tip) => tip.id)).toEqual(['argus-cli', 'cmd-j-palette', 'voice-dictation'])
+    expect(tips.map((tip) => tip.id)).toEqual(['luactl-cli', 'cmd-j-palette', 'voice-dictation'])
   })
 
   it('skips tips the user has already seen', () => {
     const tips = getOrderedUnseenFeatureTips({
-      seenTipIds: new Set<FeatureTipId>(['voice-dictation', 'argus-cli', 'cmd-j-palette'])
+      seenTipIds: new Set<FeatureTipId>(['voice-dictation', 'luactl-cli', 'cmd-j-palette'])
     })
 
     expect(tips.map((tip) => tip.id)).toEqual([])
@@ -59,19 +59,19 @@ describe('feature tips', () => {
       })
     })
 
-    expect(tips.map((tip) => tip.id)).toEqual(['argus-cli', 'cmd-j-palette'])
+    expect(tips.map((tip) => tip.id)).toEqual(['luactl-cli', 'cmd-j-palette'])
   })
 
   it('normalizes persisted tip ids', () => {
     expect(
       normalizeFeatureTipIds([
         'feature-tour',
-        'argus-cli',
+        'luactl-cli',
         'bogus',
         'cmd-j-palette',
         'voice-dictation'
       ])
-    ).toEqual(['argus-cli', 'cmd-j-palette', 'voice-dictation'])
+    ).toEqual(['luactl-cli', 'cmd-j-palette', 'voice-dictation'])
   })
 
   it('describes the command palette tip as a passive acknowledgement', () => {
@@ -88,11 +88,11 @@ describe('feature tips', () => {
   })
 
   it('describes the CLI tip as an install action with concrete workflows', () => {
-    const cliTip = FEATURE_TIPS.find((tip) => tip.id === 'argus-cli')
+    const cliTip = FEATURE_TIPS.find((tip) => tip.id === 'luactl-cli')
 
     expect(cliTip).toMatchObject({
       action: 'setup-cli',
-      title: 'Let agents drive Argus with the Argus CLI',
+      title: 'Let agents drive Lua with the Lua CLI',
       ctaLabel: 'Install CLI & Skills'
     })
     expect(cliTip?.description).toContain('coordinate child worktrees')

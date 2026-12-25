@@ -216,14 +216,14 @@ describe('terminal HTTP links on a direct SSH pane', () => {
 describe('terminal HTTP links on a local pane', () => {
   const baseDeps = { worktreeId: 'wt-1', worktreePath: '/tmp', startupCwd: '/tmp' }
 
-  it('still opens an OSC 8 hyperlink in an Argus browser tab', () => {
+  it('still opens an OSC 8 hyperlink in a Lua browser tab', () => {
     expect(handleOscLink(URL, clickEvent(), { ...baseDeps, runtimeEnvironmentId: null })).toBe(true)
 
     expect(createBrowserTabMock).toHaveBeenCalledWith('wt-1', URL, { activate: true })
     expect(openUrlMock).not.toHaveBeenCalled()
   })
 
-  it('still opens a click-fallback activation in an Argus browser tab', () => {
+  it('still opens a click-fallback activation in a Lua browser tab', () => {
     const { terminal, registrations } = makeTerminal()
     const disposable = installHttpLinkClickFallback(terminal, { worktreeId: 'wt-1' })
 

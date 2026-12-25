@@ -162,9 +162,9 @@ describe('DaemonClient', () => {
         pid: 123,
         startedAtMs: 456,
         launchNonce: 'launch-a',
-        entryPath: '/Applications/Argus.app/Contents/Resources/daemon-entry.js',
+        entryPath: '/Applications/Lua.app/Contents/Resources/daemon-entry.js',
         appVersion: '1.2.3',
-        spawnerExecPath: '/Applications/Argus.app/Contents/MacOS/Argus'
+        spawnerExecPath: '/Applications/Lua.app/Contents/MacOS/Lua'
       }
       await startMockDaemon({ helloIdentity: () => identity })
 
@@ -421,7 +421,7 @@ describe('DaemonClient', () => {
       await client.ensureConnected()
 
       await expect(client.request('listSessions', undefined)).rejects.toThrow(
-        "Daemon's node-pty install is gone (worktree deleted?). Restart Argus. node-pty: posix_spawn failed: ENOENT"
+        "Daemon's node-pty install is gone (worktree deleted?). Restart Lua. node-pty: posix_spawn failed: ENOENT"
       )
     })
   })

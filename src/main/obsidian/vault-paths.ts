@@ -72,7 +72,7 @@ export function resolveInVault(vaultRoot: string, relativePath: string): string 
   if (isReservedVaultPath(relative)) {
     throw new ObsidianError(
       'obsidian_path_reserved',
-      `"${relative}" lives in a folder Obsidian owns and is not writable through Argus.`
+      `"${relative}" lives in a folder Obsidian owns and is not writable through Lua.`
     )
   }
   assertRealPathInsideVault(root, candidate)

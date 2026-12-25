@@ -597,9 +597,9 @@ describe('removeWorktree cascade', () => {
   })
 
   it.each([
-    'Could not connect to the remote Argus runtime.',
-    'Remote Argus runtime closed the connection.',
-    'Timed out waiting for the remote Argus runtime to respond.'
+    'Could not connect to the remote Lua runtime.',
+    'Remote Lua runtime closed the connection.',
+    'Timed out waiting for the remote Lua runtime to respond.'
   ])(
     'does not offer force delete for wrapped remote runtime failure: %s',
     async (runtimeFailure) => {
@@ -646,7 +646,7 @@ describe('removeWorktree cascade', () => {
     }
   )
 
-  it('offers force delete for orphaned Argus worktree directories', async () => {
+  it('offers force delete for orphaned Lua worktree directories', async () => {
     const store = createTestStore()
     const worktreeId = 'repo1::/path/wt1'
 

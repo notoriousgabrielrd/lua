@@ -10,7 +10,7 @@ import { requireWorkerAuthority } from './worker-terminal-authority'
  * Replaces a worker the queue watchdog found dead, on the standing intent its coordinator
  * recorded when it started the original.
  *
- * Argus never invents this authority. `worker-start` is fenced to a live coordinator pane,
+ * Lua never invents this authority. `worker-start` is fenced to a live coordinator pane,
  * and a timer has no principal — so the decision to allow a replacement is taken by a real
  * caller, at start time, and stored on the Dispatch. The watchdog only executes it, inside
  * the same circuit breaker that bounds manual retries.
@@ -65,12 +65,12 @@ export async function restartReclaimedWorker(args: {
   if (startOptions.autoRestart === false) {
     return skip('auto_restart_disabled')
   }
-  // Why: `--terminal` reuses an agent the coordinator already owned. Argus did not create
+  // Why: `--terminal` reuses an agent the coordinator already owned. Lua did not create
   // that pane and must not create a replacement for it.
   if (startOptions.terminal) {
     return skip('external_terminal')
   }
-  // Why: a federated worker lives on another Argus server, whose runtime owns its panes.
+  // Why: a federated worker lives on another Lua server, whose runtime owns its panes.
   if (db.getFederatedDispatch(deadDispatchId)) {
     return skip('federated_dispatch')
   }
@@ -157,7 +157,7 @@ export async function restartReclaimedWorker(args: {
       dispatchId: started.dispatch.id,
       taskSpec: task.spec,
       // Why the Run's bound handle: the replacement reports through its Dispatch, which
-      // Argus routes to the Run mailbox, so the handle is context rather than an address.
+      // Lua routes to the Run mailbox, so the handle is context rather than an address.
       coordinatorHandle: db.getRun(task.run_id)?.coordinator_handle ?? 'coordinator',
       workerHandle: terminal.handle,
       dispatchCapability: capability,
@@ -169,7 +169,12 @@ export async function restartReclaimedWorker(args: {
     effects.push({ kind: 'dispatch_input', role: 'agent', id: terminal.handle, state: 'accepted' })
     db.markWorkerDispatchReady(started.dispatch.id, effects)
 
-    return { restarted: true, dispatchId: started.dispatch.id, taskId, terminalHandle: terminal.handle }
+    return {
+      restarted: true,
+      dispatchId: started.dispatch.id,
+      taskId,
+      terminalHandle: terminal.handle
+    }
   } catch (error) {
     // Why settle the row: an unsettled `starting` dispatch would hold the task out of the
     // queue forever, which is the exact failure this watchdog exists to prevent.

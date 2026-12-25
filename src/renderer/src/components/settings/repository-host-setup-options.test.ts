@@ -21,8 +21,8 @@ function runtimeHost(
   return {
     id: 'runtime:env-1',
     kind: 'runtime',
-    label: 'Remote Argus',
-    detail: 'Argus server',
+    label: 'Remote Lua',
+    detail: 'Lua server',
     health: 'available',
     ...overrides
   } as ExecutionHostRegistryEntry
@@ -92,7 +92,7 @@ describe('buildSetupHostOptions', () => {
       })[0]
     ).toMatchObject({
       isAvailable: true,
-      detail: 'Argus server'
+      detail: 'Lua server'
     })
   })
 
@@ -108,7 +108,7 @@ describe('buildSetupHostOptions', () => {
       })[0]
     ).toMatchObject({
       isAvailable: false,
-      detail: 'Update Argus on this host to set up projects'
+      detail: 'Update Lua on this host to set up projects'
     })
   })
 })

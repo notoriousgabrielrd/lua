@@ -85,9 +85,7 @@ function authContext(
         !cloudCurrent ||
         !isArtifactShareLifecycleCurrent(active.profile.id, userDataPath, lifecycleGeneration)
       ) {
-        throw new Error(
-          'The signed-in Argus account changed while the artifact request was running.'
-        )
+        throw new Error('The signed-in Lua account changed while the artifact request was running.')
       }
     }
   }
@@ -99,7 +97,7 @@ function storedSessionAuthContext(
   userDataPath: string
 ): ArtifactAuthContext {
   if (!active.profile.cloud) {
-    throw new Error('The active Argus profile is not linked to a cloud account.')
+    throw new Error('The active Lua profile is not linked to a cloud account.')
   }
   return authContext(
     active,
@@ -205,7 +203,7 @@ export class ArtifactCloudService {
           auth.scope
         )
         if (!record) {
-          throw new Error('This file has not been shared from the active Argus profile.')
+          throw new Error('This file has not been shared from the active Lua profile.')
         }
         return this.publisher.runForSlug(record.slug, auth, async () => {
           auth.assertCurrent()
@@ -247,7 +245,7 @@ export class ArtifactCloudService {
           auth.scope
         )
         if (!record) {
-          throw new Error('This file has not been shared from the active Argus profile.')
+          throw new Error('This file has not been shared from the active Lua profile.')
         }
         return this.publisher.runForSlug(record.slug, auth, async () => {
           auth.assertCurrent()

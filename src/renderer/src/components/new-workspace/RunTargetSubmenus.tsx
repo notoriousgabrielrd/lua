@@ -169,11 +169,11 @@ export function AddHostSubmenuRow({
               icon={<Cloud className="size-3.5 shrink-0 text-muted-foreground" />}
               label={translate(
                 'auto.components.NewWorkspaceComposerCard.addRemoteOrcaServer',
-                'Add Remote Argus Server'
+                'Add Remote Lua Server'
               )}
               detail={translate(
                 'auto.components.NewWorkspaceComposerCard.addRemoteOrcaServerHint',
-                'Pair another Argus runtime'
+                'Pair another Lua runtime'
               )}
               armed={hoveredKey === 'remote'}
               current={false}

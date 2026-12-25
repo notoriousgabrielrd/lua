@@ -48,7 +48,7 @@ export function OrchestrationSetupCard(props: {
       )}
       description={translate(
         'auto.components.settings.OrchestrationSetupCard.e7d2a5146c',
-        'Enables agents to hand off context and coordinate work through Argus.'
+        'Enables agents to hand off context and coordinate work through Lua.'
       )}
       command={installCommand}
       installedCommand={updateCommand}

@@ -1,5 +1,5 @@
 // Single source of truth for the app's logs directory and the files inside it.
-// macOS convention is `~/Library/Application Support/Argus/logs/`; Windows and
+// macOS convention is `~/Library/Application Support/Lua/logs/`; Windows and
 // Linux resolve the same intent via Electron's `userData` dir. Falls back to a
 // homedir-derived path when Electron's `app` is unavailable (unit tests).
 
@@ -15,12 +15,12 @@ function getUserDataDir(): string {
     // fallback so callers can resolve the path without the Electron runtime.
     const home = homedir()
     if (platform() === 'darwin') {
-      return join(home, 'Library', 'Application Support', 'Argus')
+      return join(home, 'Library', 'Application Support', 'Lua')
     }
     if (platform() === 'win32') {
-      return join(process.env.APPDATA ?? home, 'Argus')
+      return join(process.env.APPDATA ?? home, 'Lua')
     }
-    return join(home, '.config', 'Argus')
+    return join(home, '.config', 'Lua')
   }
 }
 

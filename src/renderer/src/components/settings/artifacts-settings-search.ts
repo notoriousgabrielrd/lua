@@ -10,7 +10,7 @@ export const getArtifactsSettingsSearchEntries = createLocalizedCatalog(() => [
     ),
     description: translate(
       'auto.components.settings.artifacts.allowPublishingSearchDescription',
-      'Allow Argus to publish HTML and Markdown files as public links.'
+      'Allow Lua to publish HTML and Markdown files as public links.'
     ),
     keywords: [
       ...translateSearchKeyword('auto.components.settings.artifacts.keywordArtifacts', 'artifacts'),

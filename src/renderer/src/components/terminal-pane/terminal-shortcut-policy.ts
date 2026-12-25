@@ -88,7 +88,7 @@ function resolveUnshiftedCharacterForCode(code: string | undefined): string | un
 
 /**
  * Resolves terminal keyboard events before xterm receives them, centralizing
- * Argus shortcuts and terminal byte fallbacks in one platform-aware policy.
+ * Lua shortcuts and terminal byte fallbacks in one platform-aware policy.
  */
 export function resolveTerminalShortcutAction(
   event: TerminalShortcutEvent,

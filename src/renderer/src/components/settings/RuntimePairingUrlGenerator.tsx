@@ -378,7 +378,7 @@ export function RuntimePairingUrlGenerator({
           <Label id="runtime-share-server-label">
             {translate(
               'auto.components.settings.RuntimePairingUrlGenerator.f8500e134a',
-              'Share this Argus server'
+              'Share this Lua server'
             )}
           </Label>
           <p className="text-xs text-muted-foreground">

@@ -30,14 +30,14 @@ describe('resolveModifierRouting', () => {
     })
   })
 
-  it('still reaches the system browser when inverting and links open in Argus', () => {
+  it('still reaches the system browser when inverting and links open in Lua', () => {
     expect(resolveModifierRouting(true, true, true)).toEqual({
       wantsOrca: false,
       wantsSystemBrowser: true
     })
   })
 
-  it('reaches Argus when inverting and links open in the system browser', () => {
+  it('reaches Lua when inverting and links open in the system browser', () => {
     expect(resolveModifierRouting(true, false, true)).toEqual({
       wantsOrca: true,
       wantsSystemBrowser: false
@@ -78,7 +78,7 @@ describe('modifier routing across link source owners', () => {
     vi.unstubAllGlobals()
   })
 
-  it('still lets the inverting modifier pull a local link into Argus', () => {
+  it('still lets the inverting modifier pull a local link into Lua', () => {
     storeState.settings = { openLinksInApp: false, openLinksInAppModifierInverts: true }
 
     openHttpLink('https://example.com/', {
@@ -92,7 +92,7 @@ describe('modifier routing across link source owners', () => {
     })
   })
 
-  it('never lets a modifier pull a runtime-owned link into Argus', () => {
+  it('never lets a modifier pull a runtime-owned link into Lua', () => {
     for (const inverts of [true, false]) {
       vi.clearAllMocks()
       storeState.settings = {

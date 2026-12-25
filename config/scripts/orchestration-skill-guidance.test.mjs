@@ -25,27 +25,27 @@ function getSection(markdown, heading) {
 }
 
 describe('orchestration skill guidance', () => {
-  it('requires Argus runtime state before claiming a worker was orchestrated', () => {
+  it('requires Lua runtime state before claiming a worker was orchestrated', () => {
     const skill = readSkill()
     const toolBoundary = getSection(skill, 'Tool Boundary')
 
     expect(toolBoundary).toContain('must create or bind a Run')
-    expect(toolBoundary).toContain('create the Task with `argus orchestration task-create`')
-    expect(toolBoundary).toContain('preferred `argus orchestration worker-start` composition')
-    expect(toolBoundary).toContain('low-level `argus orchestration dispatch --inject` path')
-    expect(toolBoundary).not.toContain('or `argus orchestration run`')
+    expect(toolBoundary).toContain('create the Task with `luactl orchestration task-create`')
+    expect(toolBoundary).toContain('preferred `luactl orchestration worker-start` composition')
+    expect(toolBoundary).toContain('low-level `luactl orchestration dispatch --inject` path')
+    expect(toolBoundary).not.toContain('or `luactl orchestration run`')
     expect(skill).toContain(
       '`coordinator-start`, `coordinator-stop`, `run`, and `run-stop` are retired scheduler commands'
     )
     expect(toolBoundary).toContain(
       'Do not substitute non-Orca subagent tools, generic agent-spawn APIs, or chat-only parallel worker features'
     )
-    expect(toolBoundary).toContain('do not create Argus task/dispatch provenance')
+    expect(toolBoundary).toContain('do not create Lua task/dispatch provenance')
     expect(toolBoundary).toContain('injected lifecycle preambles')
     expect(toolBoundary).toContain('`worker_done` authority')
     expect(toolBoundary).toContain('decision gates')
-    expect(toolBoundary).toContain('argus orchestration task-list --json')
-    expect(toolBoundary).toContain('argus orchestration dispatch-show --task <task_id> --json')
+    expect(toolBoundary).toContain('luactl orchestration task-list --json')
+    expect(toolBoundary).toContain('luactl orchestration dispatch-show --task <task_id> --json')
     expect(toolBoundary).toContain(
       'do not retroactively describe the external worker as orchestrated'
     )
@@ -103,7 +103,7 @@ describe('orchestration skill guidance', () => {
 
     expect(skill).toContain('Full handoff means ownership transfer, not supervised dispatch.')
     expect(fullHandoffs).toContain(
-      'Do not run `argus orchestration task-create`, `argus orchestration dispatch --inject`, or `argus orchestration check --wait` for full handoffs.'
+      'Do not run `luactl orchestration task-create`, `luactl orchestration dispatch --inject`, or `luactl orchestration check --wait` for full handoffs.'
     )
     expect(fullHandoffs).toContain(
       '`task-create` is also forbidden because it records coordinator-owned tracking state'
@@ -113,16 +113,16 @@ describe('orchestration skill guidance', () => {
       'read the worker terminal after prompt delivery except to avoid losing the initial prompt'
     )
     expect(skill).toContain(
-      '`--no-parent` only controls Argus lineage; it does not choose the Git base.'
+      '`--no-parent` only controls Lua lineage; it does not choose the Git base.'
     )
     expect(skill).toContain(
       'never base it on the current feature branch unless the user explicitly asks'
     )
     expect(skill).toContain(
-      'argus worktree create --name <task-name> --no-parent --agent codex --prompt'
+      'luactl worktree create --name <task-name> --no-parent --agent codex --prompt'
     )
     expect(fullHandoffs).toContain(
-      'Before creating a new worktree from an active feature branch, decide and state whether the desired Argus lineage is child or top-level'
+      'Before creating a new worktree from an active feature branch, decide and state whether the desired Lua lineage is child or top-level'
     )
     expect(fullHandoffs).toContain(
       'Use child worktree lineage only when the new work is conceptually stacked under or dependent on the active worktree'
@@ -243,7 +243,7 @@ describe('orchestration skill guidance', () => {
 
     expect(workerLoop).toContain(
       '# Process every message. For each accepted worker_done that is not immediately reused:\n' +
-        'argus orchestration worker-release --dispatch <dispatch_id> --json'
+        'luactl orchestration worker-release --dispatch <dispatch_id> --json'
     )
     expect(workerLoop).toContain(
       'Acknowledge only after every message and required release decision is handled'
@@ -252,7 +252,7 @@ describe('orchestration skill guidance', () => {
       'read the `worker.agent_terminal_handle` field of `worker-show --dispatch <dispatch_id> --json`'
     )
     expect(workerLoop).toContain(
-      'argus orchestration worker-start --task <next_task_id> --terminal <handle> --json` so Argus ' +
+      'luactl orchestration worker-start --task <next_task_id> --terminal <handle> --json` so Lua ' +
         'transfers cleanup ownership to the new Dispatch'
     )
     expect(workerLoop).toContain(
@@ -261,7 +261,7 @@ describe('orchestration skill guidance', () => {
     )
     expect(workerLoop).toContain('Release is post-completion cleanup, not cancellation')
     expect(workerLoop).toContain(
-      'argus orchestration worker-retain --dispatch <dispatch_id> --json'
+      'luactl orchestration worker-retain --dispatch <dispatch_id> --json'
     )
     expect(workerLoop).toContain(
       'the same Dispatch can be passed to `worker-release`, which clears the requested retention'
@@ -331,7 +331,7 @@ describe('orchestration skill guidance', () => {
     const messaging = getSection(skill, 'Messaging')
     const workerTerminals = getSection(skill, 'Worker Terminals')
     const agentFirstExample = workerTerminals.match(
-      /```bash\nargus worktree create --name <task-name> --agent codex --setup run --json\n[\s\S]*?```/
+      /```bash\nluactl worktree create --name <task-name> --agent codex --setup run --json\n[\s\S]*?```/
     )?.[0]
 
     expect(workerTerminals).toContain('For an allowed new worktree, use agent-first:')
@@ -346,7 +346,7 @@ describe('orchestration skill guidance', () => {
     expect(workerTerminals).not.toContain('bare create opens a default shell')
     expect(workerTerminals).not.toContain('ends with **one** agent tab')
     expect(agentFirstExample).toBeDefined()
-    expect(agentFirstExample).not.toContain('argus terminal list')
+    expect(agentFirstExample).not.toContain('luactl terminal list')
     expect(agentFirstExample).toContain('agentTerminalHandle')
     expect(agentFirstExample).toContain('startupTerminal.handle')
     expect(messaging).toContain('Prefer `agentTerminalHandle` from the create response')
@@ -364,17 +364,17 @@ describe('orchestration install stub', () => {
     expect(stub).toContain('ORCA skills get orchestration')
     // The safe CLI-resolution contract must survive in the stub, never a bare `orca`.
     expect(stub).toContain('ORCA_CLI_COMMAND')
-    expect(stub).toContain('argus-dev')
-    expect(stub).toContain('argus')
+    expect(stub).toContain('luactl-dev')
+    expect(stub).toContain('luactl')
     expect(stub).toContain('GNOME Orca screen reader')
-    expect(stub).not.toMatch(/^argus /mu)
+    expect(stub).not.toMatch(/^luactl /mu)
   })
 
   it('does not tell agents to mutate orchestration state before loading the guide', () => {
     const preGuide = readFileSync(stubPath, 'utf8').split('## Load the full guide')[0]
 
-    expect(preGuide).not.toContain('argus orchestration task-create')
-    expect(preGuide).not.toContain('argus orchestration dispatch')
+    expect(preGuide).not.toContain('luactl orchestration task-create')
+    expect(preGuide).not.toContain('luactl orchestration dispatch')
   })
 
   it('gives older binaries a bounded fallback instead of a dead end', () => {

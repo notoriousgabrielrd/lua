@@ -7,10 +7,10 @@ const GPU_FALLBACK_RESTART_OPTIONS: MessageBoxOptions = {
   buttons: ['Restart in Safe Graphics Mode', 'Keep Running'],
   defaultId: 0,
   cancelId: 1,
-  title: 'Restart Argus in Safe Graphics Mode?',
-  message: "Argus's graphics process has crashed repeatedly.",
+  title: 'Restart Lua in Safe Graphics Mode?',
+  message: "Lua's graphics process has crashed repeatedly.",
   detail:
-    'Safe graphics mode disables hardware acceleration and WebGL for this Argus version. Terminals and 3D content may render more slowly. Keep Running leaves graphics settings unchanged.'
+    'Safe graphics mode disables hardware acceleration and WebGL for this Lua version. Terminals and 3D content may render more slowly. Keep Running leaves graphics settings unchanged.'
 }
 
 export async function promptForGpuFallbackRestart(

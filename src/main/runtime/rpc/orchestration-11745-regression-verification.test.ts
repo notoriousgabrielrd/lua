@@ -712,7 +712,7 @@ describe('#11745 M5 — binding an unclaimed adopted Run', () => {
         code: 'consumer_fenced',
         data: {
           effectsApplied: false,
-          recoveryCommand: `argus orchestration run-use --id ${adoptedRunId} --takeover-legacy`
+          recoveryCommand: `luactl orchestration run-use --id ${adoptedRunId} --takeover-legacy`
         }
       })
     )

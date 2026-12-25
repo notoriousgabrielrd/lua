@@ -15,15 +15,15 @@ export const RECOVERABLE_CODES: ReadonlySet<string> = new Set([
 ])
 
 export const RECOVERABLE_MESSAGE_FRAGMENTS: readonly string[] = [
-  'could not connect to the remote argus runtime',
-  'remote argus runtime closed the connection',
-  'remote argus runtime connection closed',
-  'remote argus runtime is not connected',
+  'could not connect to the remote lua runtime',
+  'remote lua runtime closed the connection',
+  'remote lua runtime connection closed',
+  'remote lua runtime is not connected',
   RUNTIME_RPC_QUEUE_OVERLOAD_MESSAGE_FRAGMENT,
   'remote runtime connection closed',
   'remote runtime subscription closed before it started',
   'remote terminal stream is not connected',
-  'timed out waiting for the remote argus runtime'
+  'timed out waiting for the remote lua runtime'
 ]
 
 export function isRuntimeRpcQueueOverloadError(error: RemoteRuntimeClientErrorLike): boolean {

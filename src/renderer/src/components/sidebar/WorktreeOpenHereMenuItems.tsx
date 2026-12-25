@@ -17,7 +17,7 @@ function openHereLabel(target: WorktreeOpenHereTarget): string {
     : translate('auto.components.sidebar.WorktreeOpenHereMenuItems.openHereTerminal', 'Terminal')
 }
 
-/** In-Argus targets listed above the external apps: open a Claude or shell tab in the worktree. */
+/** In-Lua targets listed above the external apps: open a Claude or shell tab in the worktree. */
 export function WorktreeOpenHereMenuItems({
   worktreeId,
   disabled

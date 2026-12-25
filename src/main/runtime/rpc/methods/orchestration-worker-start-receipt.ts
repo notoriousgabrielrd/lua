@@ -35,8 +35,8 @@ export function failWorkerStartWithReceipt(args: {
     ...(unknown
       ? {
           nextCommands: [
-            `argus orchestration worker-show --dispatch ${args.dispatchId} --json`,
-            `argus orchestration worker-abandon --dispatch ${args.dispatchId} --json`
+            `luactl orchestration worker-show --dispatch ${args.dispatchId} --json`,
+            `luactl orchestration worker-abandon --dispatch ${args.dispatchId} --json`
           ]
         }
       : {})

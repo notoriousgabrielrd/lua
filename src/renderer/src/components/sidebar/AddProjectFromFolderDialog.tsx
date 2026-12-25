@@ -183,7 +183,7 @@ const AddProjectFromFolderDialog = React.memo(function AddProjectFromFolderDialo
           <DialogDescription>
             {translate(
               'auto.components.sidebar.AddProjectFromFolderDialog.046751dbfb',
-              'Add this folder as a separate Argus project.'
+              'Add this folder as a separate Lua project.'
             )}
           </DialogDescription>
         </DialogHeader>

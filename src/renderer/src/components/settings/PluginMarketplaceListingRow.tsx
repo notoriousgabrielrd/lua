@@ -75,7 +75,7 @@ export function PluginMarketplaceListingRow({
           <span>
             {translate(
               'auto.components.settings.PluginMarketplaceListingRow.blocked',
-              "Blocked by Argus's safety list: {{value0}}",
+              "Blocked by Lua's safety list: {{value0}}",
               { value0: blocked.reason }
             )}
           </span>

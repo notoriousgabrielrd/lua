@@ -97,7 +97,7 @@ export function CodingGuideIntro({ session }: { session: CodingGuideSession }): 
           title={translate('codingGuide.mode.watch', 'Watch')}
           description={translate(
             'codingGuide.intro.watchDescription',
-            'Argus types the code. You follow it step by step.'
+            'Lua types the code. You follow it step by step.'
           )}
         />
         <ModeOption

@@ -6,14 +6,14 @@ export const BROWSER_ADVANCED_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['cookie', 'get'],
     summary: 'Get cookies for the active tab (optionally filter by URL)',
-    usage: 'argus cookie get [--url <url>] [--worktree <selector>] [--json]',
+    usage: 'luactl cookie get [--url <url>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'url', 'worktree']
   },
   {
     path: ['cookie', 'set'],
     summary: 'Set a cookie',
     usage:
-      'argus cookie set --name <n> --value <v> [--domain <d>] [--path <p>] [--secure] [--httpOnly] [--sameSite <s>] [--expires <epoch>] [--worktree <selector>] [--json]',
+      'luactl cookie set --name <n> --value <v> [--domain <d>] [--path <p>] [--secure] [--httpOnly] [--sameSite <s>] [--expires <epoch>] [--worktree <selector>] [--json]',
     allowedFlags: [
       ...GLOBAL_FLAGS,
       'name',
@@ -32,7 +32,7 @@ export const BROWSER_ADVANCED_COMMAND_SPECS: CommandSpec[] = [
     destructive: true,
     summary: 'Delete a cookie by name',
     usage:
-      'argus cookie delete --name <n> [--domain <d>] [--url <u>] [--worktree <selector>] [--json]',
+      'luactl cookie delete --name <n> [--domain <d>] [--url <u>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'name', 'domain', 'url', 'worktree']
   },
   // ── Viewport ──
@@ -40,7 +40,7 @@ export const BROWSER_ADVANCED_COMMAND_SPECS: CommandSpec[] = [
     path: ['viewport'],
     summary: 'Set browser viewport size',
     usage:
-      'argus viewport --width <w> --height <h> [--scale <n>] [--mobile] [--worktree <selector>] [--json]',
+      'luactl viewport --width <w> --height <h> [--scale <n>] [--mobile] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'width', 'height', 'scale', 'mobile', 'worktree']
   },
   // ── Geolocation ──
@@ -48,26 +48,26 @@ export const BROWSER_ADVANCED_COMMAND_SPECS: CommandSpec[] = [
     path: ['geolocation'],
     summary: 'Override browser geolocation',
     usage:
-      'argus geolocation --latitude <lat> --longitude <lon> [--accuracy <n>] [--worktree <selector>] [--json]',
+      'luactl geolocation --latitude <lat> --longitude <lon> [--accuracy <n>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'latitude', 'longitude', 'accuracy', 'worktree']
   },
   // ── Request interception ──
   {
     path: ['intercept', 'enable'],
     summary: 'Enable request interception (pause matching requests)',
-    usage: 'argus intercept enable [--patterns <glob,...>] [--worktree <selector>] [--json]',
+    usage: 'luactl intercept enable [--patterns <glob,...>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'patterns', 'worktree']
   },
   {
     path: ['intercept', 'disable'],
     summary: 'Disable request interception',
-    usage: 'argus intercept disable [--worktree <selector>] [--json]',
+    usage: 'luactl intercept disable [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'worktree']
   },
   {
     path: ['intercept', 'list'],
     summary: 'List paused (intercepted) requests',
-    usage: 'argus intercept list [--worktree <selector>] [--json]',
+    usage: 'luactl intercept list [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'worktree']
   },
   // TODO: add intercept continue/block once agent-browser supports per-request
@@ -76,88 +76,88 @@ export const BROWSER_ADVANCED_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['capture', 'start'],
     summary: 'Start capturing console and network events',
-    usage: 'argus capture start [--worktree <selector>] [--json]',
+    usage: 'luactl capture start [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'worktree']
   },
   {
     path: ['capture', 'stop'],
     summary: 'Stop capturing console and network events',
-    usage: 'argus capture stop [--worktree <selector>] [--json]',
+    usage: 'luactl capture stop [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'worktree']
   },
   {
     path: ['console'],
     summary: 'Show captured console log entries',
-    usage: 'argus console [--limit <n>] [--worktree <selector>] [--json]',
+    usage: 'luactl console [--limit <n>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'limit', 'worktree']
   },
   {
     path: ['network'],
     summary: 'Show captured network requests',
-    usage: 'argus network [--limit <n>] [--worktree <selector>] [--json]',
+    usage: 'luactl network [--limit <n>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'limit', 'worktree']
   },
   // ── Additional core commands ──
   {
     path: ['dblclick'],
     summary: 'Double-click element by ref',
-    usage: 'argus dblclick --element <ref> [--worktree <selector>] [--json]',
+    usage: 'luactl dblclick --element <ref> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'element', 'worktree']
   },
   {
     path: ['forward'],
     summary: 'Navigate forward in browser history',
-    usage: 'argus forward [--worktree <selector>] [--json]',
+    usage: 'luactl forward [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'worktree']
   },
   {
     path: ['scrollintoview'],
     summary: 'Scroll element into view',
-    usage: 'argus scrollintoview --element <ref> [--worktree <selector>] [--json]',
+    usage: 'luactl scrollintoview --element <ref> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'element', 'worktree']
   },
   {
     path: ['get'],
     summary: 'Get element property (text, html, value, url, title, count, box)',
-    usage: 'argus get --what <property> [--element <ref>] [--worktree <selector>] [--json]',
+    usage: 'luactl get --what <property> [--element <ref>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'what', 'element', 'worktree']
   },
   {
     path: ['is'],
     summary: 'Check element state (visible, enabled, checked)',
-    usage: 'argus is --what <state> --element <ref> [--worktree <selector>] [--json]',
+    usage: 'luactl is --what <state> --element <ref> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'what', 'element', 'worktree']
   },
   // ── Keyboard insert text ──
   {
     path: ['inserttext'],
     summary: 'Insert text without key events',
-    usage: 'argus inserttext --text <text> [--worktree <selector>] [--json]',
+    usage: 'luactl inserttext --text <text> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'text', 'worktree']
   },
   // ── Mouse commands ──
   {
     path: ['mouse', 'move'],
     summary: 'Move mouse to x,y coordinates',
-    usage: 'argus mouse move --x <n> --y <n> [--worktree <selector>] [--json]',
+    usage: 'luactl mouse move --x <n> --y <n> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'x', 'y', 'worktree']
   },
   {
     path: ['mouse', 'down'],
     summary: 'Press mouse button',
-    usage: 'argus mouse down [--button <left|right|middle>] [--worktree <selector>] [--json]',
+    usage: 'luactl mouse down [--button <left|right|middle>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'button', 'worktree']
   },
   {
     path: ['mouse', 'up'],
     summary: 'Release mouse button',
-    usage: 'argus mouse up [--button <left|right|middle>] [--worktree <selector>] [--json]',
+    usage: 'luactl mouse up [--button <left|right|middle>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'button', 'worktree']
   },
   {
     path: ['mouse', 'wheel'],
     summary: 'Scroll wheel',
-    usage: 'argus mouse wheel --dy <n> [--dx <n>] [--worktree <selector>] [--json]',
+    usage: 'luactl mouse wheel --dy <n> [--dx <n>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'dy', 'dx', 'worktree']
   },
   // ── Find (semantic locators) ──
@@ -165,118 +165,119 @@ export const BROWSER_ADVANCED_COMMAND_SPECS: CommandSpec[] = [
     path: ['find'],
     summary: 'Find element by semantic locator and perform action',
     usage:
-      'argus find --locator <type> --value <text> --action <action> [--text <text>] [--worktree <selector>] [--json]',
+      'luactl find --locator <type> --value <text> --action <action> [--text <text>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'locator', 'value', 'action', 'text', 'worktree']
   },
   // ── Set commands ──
   {
     path: ['set', 'device'],
     summary: 'Emulate a device',
-    usage: 'argus set device --name <device> [--worktree <selector>] [--json]',
+    usage: 'luactl set device --name <device> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'name', 'worktree']
   },
   {
     path: ['set', 'offline'],
     summary: 'Toggle offline mode',
-    usage: 'argus set offline [--state <on|off>] [--worktree <selector>] [--json]',
+    usage: 'luactl set offline [--state <on|off>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'state', 'worktree']
   },
   {
     path: ['set', 'headers'],
     summary: 'Set extra HTTP headers',
-    usage: 'argus set headers --headers <json> [--worktree <selector>] [--json]',
+    usage: 'luactl set headers --headers <json> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'headers', 'worktree']
   },
   {
     path: ['set', 'credentials'],
     summary: 'Set HTTP auth credentials',
-    usage: 'argus set credentials --user <user> --pass <pass> [--worktree <selector>] [--json]',
+    usage: 'luactl set credentials --user <user> --pass <pass> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'user', 'pass', 'worktree']
   },
   {
     path: ['set', 'media'],
     summary: 'Set color scheme and reduced motion preferences',
     usage:
-      'argus set media [--color-scheme <dark|light>] [--reduced-motion <reduce|no-preference>] [--worktree <selector>] [--json]',
+      'luactl set media [--color-scheme <dark|light>] [--reduced-motion <reduce|no-preference>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'color-scheme', 'reduced-motion', 'worktree']
   },
   // ── Clipboard commands ──
   {
     path: ['clipboard', 'read'],
     summary: 'Read clipboard contents',
-    usage: 'argus clipboard read [--worktree <selector>] [--json]',
+    usage: 'luactl clipboard read [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'worktree']
   },
   {
     path: ['clipboard', 'write'],
     summary: 'Write text to clipboard',
-    usage: 'argus clipboard write --text <text> [--worktree <selector>] [--json]',
+    usage: 'luactl clipboard write --text <text> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'text', 'worktree']
   },
   // ── Dialog commands ──
   {
     path: ['dialog', 'accept'],
     summary: 'Accept a browser dialog',
-    usage: 'argus dialog accept [--text <text>] [--worktree <selector>] [--json]',
+    usage: 'luactl dialog accept [--text <text>] [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'text', 'worktree']
   },
   {
     path: ['dialog', 'dismiss'],
     summary: 'Dismiss a browser dialog',
-    usage: 'argus dialog dismiss [--worktree <selector>] [--json]',
+    usage: 'luactl dialog dismiss [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'worktree']
   },
   // ── Storage commands ──
   {
     path: ['storage', 'local', 'get'],
     summary: 'Get a localStorage value by key',
-    usage: 'argus storage local get --key <key> [--worktree <selector>] [--json]',
+    usage: 'luactl storage local get --key <key> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'key', 'worktree']
   },
   {
     path: ['storage', 'local', 'set'],
     summary: 'Set a localStorage value',
-    usage: 'argus storage local set --key <key> --value <value> [--worktree <selector>] [--json]',
+    usage: 'luactl storage local set --key <key> --value <value> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'key', 'value', 'worktree']
   },
   {
     path: ['storage', 'local', 'clear'],
     destructive: true,
     summary: 'Clear all localStorage',
-    usage: 'argus storage local clear [--worktree <selector>] [--json]',
+    usage: 'luactl storage local clear [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'worktree']
   },
   {
     path: ['storage', 'session', 'get'],
     summary: 'Get a sessionStorage value by key',
-    usage: 'argus storage session get --key <key> [--worktree <selector>] [--json]',
+    usage: 'luactl storage session get --key <key> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'key', 'worktree']
   },
   {
     path: ['storage', 'session', 'set'],
     summary: 'Set a sessionStorage value',
-    usage: 'argus storage session set --key <key> --value <value> [--worktree <selector>] [--json]',
+    usage:
+      'luactl storage session set --key <key> --value <value> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'key', 'value', 'worktree']
   },
   {
     path: ['storage', 'session', 'clear'],
     destructive: true,
     summary: 'Clear all sessionStorage',
-    usage: 'argus storage session clear [--worktree <selector>] [--json]',
+    usage: 'luactl storage session clear [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'worktree']
   },
   // ── Download command ──
   {
     path: ['download'],
     summary: 'Download a file by clicking a selector',
-    usage: 'argus download --selector <ref> --path <path> [--worktree <selector>] [--json]',
+    usage: 'luactl download --selector <ref> --path <path> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'selector', 'path', 'worktree']
   },
   // ── Highlight command ──
   {
     path: ['highlight'],
     summary: 'Highlight an element by selector',
-    usage: 'argus highlight --selector <ref> [--worktree <selector>] [--json]',
+    usage: 'luactl highlight --selector <ref> [--worktree <selector>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'selector', 'worktree']
   }
 ]

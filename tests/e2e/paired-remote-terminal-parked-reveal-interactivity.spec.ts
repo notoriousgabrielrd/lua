@@ -2,7 +2,7 @@
  * Paired remote server: a revealed remote terminal must stay interactive
  * without a tab flip.
  *
- * Topology: headed Argus desktop host (remote server) + a separate paired Argus
+ * Topology: headed Lua desktop host (remote server) + a separate paired Lua
  * desktop client — the "connect to Windows 2, open an old workspace" shape.
  *
  * Oracle (the reported symptom verbatim): type into the revealed pane and see

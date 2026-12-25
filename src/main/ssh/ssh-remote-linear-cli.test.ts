@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
 import { isLinearProjectListResult } from './ssh-remote-linear-result-guards'
-import { runRemoteOrcaCli } from './ssh-remote-argus-cli'
+import { runRemoteOrcaCli } from './ssh-remote-luactl-cli'
 
 function createRuntime() {
   const runtime = {
@@ -732,7 +732,7 @@ describe('runRemoteOrcaCli Linear commands', () => {
     linearIssueAddComment.mockRejectedValueOnce(
       Object.assign(new Error('Linear may have applied the write.'), {
         code: 'linear_write_unconfirmed',
-        data: { nextSteps: ['Retry once with the pinned command: `argus linear comment add`.'] }
+        data: { nextSteps: ['Retry once with the pinned command: `luactl linear comment add`.'] }
       })
     )
 
@@ -761,8 +761,8 @@ describe('runRemoteOrcaCli Linear commands', () => {
     })
 
     expect(result.exitCode).toBe(0)
-    expect(result.stdout).toContain('argus linear issue')
-    expect(result.stdout).toContain('Usage: argus linear issue')
+    expect(result.stdout).toContain('luactl linear issue')
+    expect(result.stdout).toContain('Usage: luactl linear issue')
     expect(linearIssueContext).not.toHaveBeenCalled()
   })
 
@@ -779,8 +779,8 @@ describe('runRemoteOrcaCli Linear commands', () => {
     })
 
     expect(result.exitCode).toBe(0)
-    expect(result.stdout).toContain('argus linear')
-    expect(result.stdout).toContain('Usage: argus linear <command> [options]')
+    expect(result.stdout).toContain('luactl linear')
+    expect(result.stdout).toContain('Usage: luactl linear <command> [options]')
     expect(result.stdout).toContain('search')
     expect(result.stdout).toContain('team list')
     expect(result.stdout).toContain('label set')
@@ -806,9 +806,9 @@ describe('runRemoteOrcaCli Linear commands', () => {
     })
 
     expect(group.exitCode).toBe(0)
-    expect(group.stdout).toContain('Usage: argus linear <command> [options]')
+    expect(group.stdout).toContain('Usage: luactl linear <command> [options]')
     expect(issue.exitCode).toBe(0)
-    expect(issue.stdout).toContain('Usage: argus linear issue')
+    expect(issue.stdout).toContain('Usage: luactl linear issue')
     expect(linearIssueContext).not.toHaveBeenCalled()
   })
 

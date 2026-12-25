@@ -48,7 +48,7 @@ describe.skipIf(process.platform === 'win32')('applyTmuxSessionIsolationEnv', ()
   it('slots in just ahead of tmux, leaving earlier PATH entries first', () => {
     const root = scratch()
     const realDir = fakeTmuxDir(root)
-    const cliDir = join(root, 'argus-cli')
+    const cliDir = join(root, 'luactl-cli')
     mkdirSync(cliDir, { recursive: true })
     const env: Record<string, string> = { PATH: [cliDir, realDir].join(delimiter) }
 
@@ -153,7 +153,7 @@ describe.skipIf(process.platform === 'win32')('the generated shim', () => {
     expect(result.stdout.trim()).toBe('agent-teams-tmux')
   })
 
-  it('reaches the real tmux untouched outside an Argus pane', () => {
+  it('reaches the real tmux untouched outside a Lua pane', () => {
     const root = scratch()
     const realDir = echoingTmux(root, 'bin', 'real-tmux')
     const shim = renderShim(root, realDir)

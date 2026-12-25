@@ -70,19 +70,19 @@ describe('acquireSingleInstanceLock', () => {
 
     const [registered] = fake.listeners['second-instance'] ?? []
     expect(registered).toBeDefined()
-    registered?.({}, ['/opt/orca/argus-linux.AppImage', '--serve'], '/home/orca')
+    registered?.({}, ['/opt/orca/lua-linux.AppImage', '--serve'], '/home/orca')
 
     expect(onSecondInstance).toHaveBeenCalledTimes(1)
-    expect(onSecondInstance).toHaveBeenCalledWith(['/opt/orca/argus-linux.AppImage', '--serve'])
+    expect(onSecondInstance).toHaveBeenCalledWith(['/opt/orca/lua-linux.AppImage', '--serve'])
   })
 })
 
 describe('shouldActivateDesktopForSecondInstance', () => {
   it('ignores a duplicate serve launch but still activates for a desktop launch', () => {
-    // Why: a supervisor respawning `argus serve` must not open a window on a display-less host (#11935).
-    const serveArgv = ['/opt/orca/argus-linux.AppImage', '--serve']
+    // Why: a supervisor respawning `luactl serve` must not open a window on a display-less host (#11935).
+    const serveArgv = ['/opt/orca/lua-linux.AppImage', '--serve']
     expect(shouldActivateDesktopForSecondInstance(serveArgv)).toBe(false)
-    expect(shouldActivateDesktopForSecondInstance(['/Applications/Argus.app/orca'])).toBe(true)
+    expect(shouldActivateDesktopForSecondInstance(['/Applications/Lua.app/orca'])).toBe(true)
   })
 
   it('ignores a duplicate CLI-form serve launch the CLI redirect never rewrote', () => {
@@ -90,7 +90,7 @@ describe('shouldActivateDesktopForSecondInstance', () => {
     // start reaches Electron in that shape, so a flag-only check would open a window on the live server.
     expect(
       shouldActivateDesktopForSecondInstance([
-        '/opt/orca/squashfs-root/argus',
+        '/opt/orca/squashfs-root/luactl',
         'serve',
         '--port',
         '6768',
@@ -99,7 +99,7 @@ describe('shouldActivateDesktopForSecondInstance', () => {
       ])
     ).toBe(false)
     // A path argument that merely contains `serve` is still a desktop launch.
-    expect(shouldActivateDesktopForSecondInstance(['/opt/orca/argus', '/home/u/serve-repo'])).toBe(
+    expect(shouldActivateDesktopForSecondInstance(['/opt/orca/luactl', '/home/u/serve-repo'])).toBe(
       true
     )
   })

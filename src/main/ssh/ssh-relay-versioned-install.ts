@@ -75,15 +75,15 @@ export function readLocalFullVersion(localRelayDir: string): string {
   const versionFile = join(localRelayDir, '.version')
   if (!existsSync(versionFile)) {
     throw new Error(
-      `Argus's local relay build is missing its version marker at ${versionFile}. ` +
-        `This usually indicates a packaging or build problem; reinstall Argus.`
+      `Lua's local relay build is missing its version marker at ${versionFile}. ` +
+        `This usually indicates a packaging or build problem; reinstall Lua.`
     )
   }
   const v = readFileSync(versionFile, 'utf-8').trim()
   if (!v) {
     throw new Error(
-      `Argus's local relay version marker at ${versionFile} is empty. ` +
-        `This usually indicates a packaging or build problem; reinstall Argus.`
+      `Lua's local relay version marker at ${versionFile} is empty. ` +
+        `This usually indicates a packaging or build problem; reinstall Lua.`
     )
   }
   return v

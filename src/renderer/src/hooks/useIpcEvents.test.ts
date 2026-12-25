@@ -1876,7 +1876,7 @@ describe('useIpcEvents updater integration', () => {
     const createFloatingWorkspaceTerminalTab = vi.fn()
     const createWebRuntimeSessionTerminal = vi.fn().mockResolvedValue({
       status: 'failed',
-      message: 'The workspace is not connected to a remote Argus host.'
+      message: 'The workspace is not connected to a remote Lua host.'
     })
     const focusRuntimeTerminalSurface = vi.fn(() => false)
     const focusTerminalTabSurface = vi.fn()
@@ -9249,7 +9249,7 @@ describe('useIpcEvents silent terminal adoption (surfaceOwner: false)', () => {
     const harness = await loadIpcEventsHarness(storeState)
     harness.useIpcEvents()
 
-    // Control: `argus terminal create` (no surfaceOwner) keeps its reveal so the
+    // Control: `luactl terminal create` (no surfaceOwner) keeps its reveal so the
     // user can find the terminal they just asked for.
     harness.createTerminal({
       worktreeId: 'wt-2',

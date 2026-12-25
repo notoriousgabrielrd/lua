@@ -12,6 +12,7 @@ import { useContextualTour } from '@/components/contextual-tours/use-contextual-
 import TabBar from '@/components/tab-bar/TabBar'
 import { resolveGroupTabFromVisibleId } from '@/components/tab-group/tab-group-visible-id'
 import TerminalPane, { type TerminalPaneHandle } from '@/components/terminal-pane/TerminalPane'
+import { useGlobalTerminalTabHostOwnership } from '@/components/terminal-pane/global-terminal-tab-host-ownership'
 import { shouldDeferParkedPtyExitTabClose } from '@/components/terminal-pane/terminal-parked-tab-watchers'
 import { useTerminalTabColdParking } from '@/components/terminal-pane/use-terminal-tab-cold-parking'
 import { isTerminalPaneCloseChord } from '@/components/terminal-pane/terminal-shortcut-policy'
@@ -394,6 +395,22 @@ export function FloatingTerminalPanel({
     shouldMeasureHiddenWorktree: false,
     activityTerminalPortals: NO_ACTIVITY_TERMINAL_PORTALS
   })
+  // Why: the docked global terminal page renders these same tabs, and two
+  // mounted panes for one tab means two PTYs over one shared layout — see the
+  // ownership module. A parked or pre-viewport tab has no pane here to claim.
+  const ownedTabIds = useGlobalTerminalTabHostOwnership(
+    'floating-panel',
+    useMemo(
+      () =>
+        cwd && panelViewportSettled
+          ? tabs
+              .filter((tab) => !parkedTerminalTabIds.has(tab.id))
+              .map((tab) => ({ id: tab.id, presenting: open && tab.id === activeTerminalId }))
+          : [],
+      [activeTerminalId, cwd, open, panelViewportSettled, parkedTerminalTabIds, tabs]
+    )
+  )
+
   const terminalItems = useMemo<(TerminalTab & { unifiedTabId: string })[]>(
     () =>
       groupTabs
@@ -1870,7 +1887,7 @@ export function FloatingTerminalPanel({
               reflows the buffer under a live TUI. */}
           {cwd && panelViewportSettled
             ? tabs
-                .filter((tab) => !parkedTerminalTabIds.has(tab.id))
+                .filter((tab) => !parkedTerminalTabIds.has(tab.id) && ownedTabIds.has(tab.id))
                 .map((tab) => {
                   const isActive = tab.id === activeTerminalId
                   return (
@@ -1987,7 +2004,7 @@ export function FloatingTerminalPanel({
               <p className="text-xs leading-5 text-muted-foreground">
                 {translate(
                   'auto.components.floating.terminal.FloatingTerminalPanel.8cf80db43b',
-                  'Set up the Argus CLI and agent skill so agents can coordinate through Argus.'
+                  'Set up the Lua CLI and agent skill so agents can coordinate through Lua.'
                 )}
               </p>
             </div>

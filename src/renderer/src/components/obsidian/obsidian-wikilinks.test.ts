@@ -18,12 +18,12 @@ function transform(value: string): MarkdownNode[] {
 
 describe('parseWikilink', () => {
   it('keeps the alias as the label and strips heading and block anchors', () => {
-    expect(parseWikilink('Projects/Argus|the project')).toEqual({
-      target: 'Projects/Argus',
+    expect(parseWikilink('Projects/Lua|the project')).toEqual({
+      target: 'Projects/Lua',
       label: 'the project'
     })
-    expect(parseWikilink('Argus#Decisions')).toEqual({ target: 'Argus', label: 'Argus#Decisions' })
-    expect(parseWikilink('Argus^block-id')).toEqual({ target: 'Argus', label: 'Argus^block-id' })
+    expect(parseWikilink('Lua#Decisions')).toEqual({ target: 'Lua', label: 'Lua#Decisions' })
+    expect(parseWikilink('Lua^block-id')).toEqual({ target: 'Lua', label: 'Lua^block-id' })
   })
 
   it('rejects a link with no target', () => {
@@ -33,12 +33,12 @@ describe('parseWikilink', () => {
 
 describe('remarkObsidianWikilinks', () => {
   it('turns a wikilink into a note link and keeps the surrounding text', () => {
-    const nodes = transform('See [[Projects/Argus|the project]] today.')
+    const nodes = transform('See [[Projects/Lua|the project]] today.')
     expect(nodes).toHaveLength(3)
     expect(nodes[0]).toEqual({ type: 'text', value: 'See ' })
     expect(nodes[1]).toMatchObject({
       type: 'link',
-      url: 'obsidian-note:Projects%2FArgus',
+      url: 'obsidian-note:Projects%2FLua',
       children: [{ type: 'text', value: 'the project' }]
     })
     expect(nodes[2]).toEqual({ type: 'text', value: ' today.' })
@@ -72,7 +72,7 @@ describe('remarkObsidianWikilinks', () => {
 
 describe('noteHrefTarget', () => {
   it('decodes a note href and ignores anything else', () => {
-    expect(noteHrefTarget('obsidian-note:Projects%2FArgus')).toBe('Projects/Argus')
+    expect(noteHrefTarget('obsidian-note:Projects%2FLua')).toBe('Projects/Lua')
     expect(noteHrefTarget('https://example.com')).toBeNull()
   })
 })

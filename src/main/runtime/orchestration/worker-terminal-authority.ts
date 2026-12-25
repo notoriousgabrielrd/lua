@@ -1,10 +1,10 @@
 import type { OrcaRuntimeService } from '../orca-runtime'
 
 /**
- * The pane identity a Dispatch is pinned to, refusing anything Argus cannot pin.
+ * The pane identity a Dispatch is pinned to, refusing anything Lua cannot pin.
  *
  * A worker's lifecycle authority is the pane plus the exact process running in it, so a
- * terminal Argus cannot identify that precisely must not receive a Dispatch at all: its
+ * terminal Lua cannot identify that precisely must not receive a Dispatch at all: its
  * later `worker_done` could not be told apart from a different process reusing the pane.
  */
 export function requireWorkerAuthority(runtime: OrcaRuntimeService, terminalHandle: string) {

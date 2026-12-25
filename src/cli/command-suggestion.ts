@@ -112,7 +112,7 @@ export function suggestCommands(specs: CommandSpec[], commandPath: string[]): st
 export function unknownCommandData(specs: CommandSpec[], commandPath: string[]): CommandErrorData {
   const suggestions = suggestCommands(specs, commandPath)
   const nextSteps = suggestions.length
-    ? [`Did you mean: ${suggestions.map((path) => `argus ${path}`).join(', ')}`]
+    ? [`Did you mean: ${suggestions.map((path) => `luactl ${path}`).join(', ')}`]
     : []
   return { suggestions, nextSteps }
 }

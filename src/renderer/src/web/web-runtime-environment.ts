@@ -75,7 +75,7 @@ export function createStoredWebRuntimeEnvironment(args: {
   const compatibleEnvironmentIds = getCompatibleEnvironmentIds(args.previousEnvironment, args.offer)
   return {
     id,
-    name: args.name.trim() || 'Argus Server',
+    name: args.name.trim() || 'Lua Server',
     createdAt: now,
     updatedAt: now,
     lastUsedAt: null,

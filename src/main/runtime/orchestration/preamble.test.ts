@@ -159,32 +159,32 @@ describe('buildDispatchPreamble', () => {
     expect(result).toContain('refactor the auth module')
   })
 
-  it('uses argus CLI by default when devMode is not set', () => {
+  it('uses luactl CLI by default when devMode is not set', () => {
     const result = buildDispatchPreamble(baseParams())
-    expect(result).toContain('argus orchestration send')
-    expect(result).toContain('argus orchestration check')
-    expect(result).toContain('argus orchestration ask')
+    expect(result).toContain('luactl orchestration send')
+    expect(result).toContain('luactl orchestration check')
+    expect(result).toContain('luactl orchestration ask')
   })
 
-  it('uses argus-dev CLI when devMode is true', () => {
-    const result = buildDispatchPreamble(baseParams({ devMode: true, cliCommand: 'argus' }))
-    expect(result).toContain('argus-dev orchestration send')
-    expect(result).toContain('argus-dev orchestration check')
-    expect(result).toContain('argus-dev orchestration ask')
-    const fragments = result.split('argus-dev')
+  it('uses luactl-dev CLI when devMode is true', () => {
+    const result = buildDispatchPreamble(baseParams({ devMode: true, cliCommand: 'luactl' }))
+    expect(result).toContain('luactl-dev orchestration send')
+    expect(result).toContain('luactl-dev orchestration check')
+    expect(result).toContain('luactl-dev orchestration ask')
+    const fragments = result.split('luactl-dev')
     for (const fragment of fragments) {
       expect(fragment).not.toMatch(/orca orchestration/)
     }
   })
 
-  it('uses argus CLI when devMode is false', () => {
+  it('uses luactl CLI when devMode is false', () => {
     const result = buildDispatchPreamble(baseParams({ devMode: false }))
-    expect(result).toContain('argus orchestration send')
-    expect(result).toContain('argus orchestration check')
+    expect(result).toContain('luactl orchestration send')
+    expect(result).toContain('luactl orchestration check')
   })
 
   // Why this replaced a two-name comparison: upstream pinned `orca-ide` here to prove the
-  // scoped Linux name won over bare `orca`. Argus ships one name, so the behaviour left to
+  // scoped Linux name won over bare `orca`. Lua ships one name, so the behaviour left to
   // pin is that an explicitly supplied command — e.g. a legacy name from an older peer —
   // is still what the worker is told to type.
   it('honors an explicitly pinned CLI command over the default', () => {
@@ -193,7 +193,7 @@ describe('buildDispatchPreamble', () => {
     expect(result).toContain('orca orchestration send')
     expect(result).toContain('orca orchestration check')
     expect(result).toContain('orca orchestration ask')
-    expect(result).not.toContain('argus orchestration')
+    expect(result).not.toContain('luactl orchestration')
   })
 
   it('appends a BASE DRIFT section when baseDrift.behind > 0', () => {
@@ -283,9 +283,9 @@ describe('buildDispatchPreamble', () => {
   describe('project agent roster', () => {
     it('omits the section when the caller resolved no teammates', () => {
       expect(buildDispatchPreamble(baseParams())).not.toContain('PROJECT AGENTS IN THIS WORKTREE')
-      expect(
-        buildDispatchPreamble(baseParams({ teammates: [] }))
-      ).not.toContain('PROJECT AGENTS IN THIS WORKTREE')
+      expect(buildDispatchPreamble(baseParams({ teammates: [] }))).not.toContain(
+        'PROJECT AGENTS IN THIS WORKTREE'
+      )
     })
 
     it('lists each seat with its description and routes work through the coordinator', () => {
@@ -351,7 +351,7 @@ describe('buildDispatchPreamble', () => {
 
       expect(result).toContain('  AGENT7 — Role 7')
       expect(result).not.toContain('  AGENT8 — Role 8')
-      expect(result).toContain('…and 3 more: argus terminal seats --json')
+      expect(result).toContain('…and 3 more: luactl terminal seats --json')
     })
 
     it('renders a seat with no description as a bare name', () => {

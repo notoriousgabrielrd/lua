@@ -125,7 +125,7 @@ function mockSuccessfulSessionRefresh(): void {
   } satisfies OrcaCloudSessionExchangeResponse)
 }
 
-describe('Argus cloud profile auth-failure retry', () => {
+describe('Lua cloud profile auth-failure retry', () => {
   beforeEach(() => {
     userDataPath = mkdtempSync(join(tmpdir(), 'orca-cloud-service-auth-retry-'))
     beginOrcaCloudPkceFlowMock.mockReset()

@@ -111,7 +111,7 @@ describe('terminal assign CLI', () => {
     const help = String(log.mock.calls[0]?.[0])
     expect(help).toContain('--seat <PROJECT_AGENT>')
     expect(help).toContain('.claude/agents')
-    expect(help).toContain('not the Argus agent')
+    expect(help).toContain('not the Lua agent')
   })
 })
 
@@ -295,7 +295,7 @@ describe('terminal seats CLI', () => {
     expect(printed).toContain('  DESIGNER  (vacant)  read-only')
     // The roster's one-liner wins over the .md trigger text.
     expect(printed).toContain('Infra mentor')
-    // The wording dropped the project path: with a baseline shipping in Argus, a charted
+    // The wording dropped the project path: with a baseline shipping in Lua, a charted
     // name nobody defines is missing from every layer, not just from the repo.
     expect(printed).toContain('defined by no layer: HUNTER')
   })

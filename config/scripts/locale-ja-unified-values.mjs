@@ -5,7 +5,7 @@ export const JA_UNIFIED_VALUES = {
   "Can't reach {{value0}}": '{{value0}} に接続できません',
   'Copy Address': 'アドレスをコピー',
   'Open Externally': '外部で開く',
-  'Show Argus Mobile Button': 'Argus Mobile ボタンを表示',
+  'Show Lua Mobile Button': 'Lua Mobile ボタンを表示',
   Paste: '貼り付け',
   'WSL default': 'WSL のデフォルト',
   'Unable to open the workspace attached to this issue.':
@@ -111,7 +111,7 @@ export const JA_UNIFIED_VALUES = {
   'Board settings': 'ボード設定',
   'Project on SSH host': 'SSH ホスト上のプロジェクト',
   'Created by automation': 'オートメーションによって作成',
-  'Open in Argus': 'Argus で開く',
+  'Open in Lua': 'Lua で開く',
   'Failed to copy link': 'リンクのコピーに失敗しました',
   'Delete Worktree': 'ワークツリーを削除',
   rename: '名前変更',
@@ -129,10 +129,10 @@ export const JA_UNIFIED_VALUES = {
   Replace: '置換',
   'Account scope': 'アカウントスコープ',
   'Agent Permissions': 'Agent の権限',
-  'Show the Argus Mobile button at the top of the left sidebar.':
-    '左サイドバー上部に Argus Mobile ボタンを表示します。',
-  'Enable Argus CLI': 'Argus CLI を有効化',
-  'Registered the Argus CLI in PATH.': 'Argus CLI を PATH に登録しました。',
+  'Show the Lua Mobile button at the top of the left sidebar.':
+    '左サイドバー上部に Lua Mobile ボタンを表示します。',
+  'Enable Lua CLI': 'Lua CLI を有効化',
+  'Registered the Lua CLI in PATH.': 'Lua CLI を PATH に登録しました。',
   'Failed to load CLI status.': 'CLI ステータスの読み込みに失敗しました。',
   'Fix PATH': 'PATH を修正',
   installed: 'インストール済み',
@@ -145,12 +145,12 @@ export const JA_UNIFIED_VALUES = {
     '接続された各 Linear ワークスペースには、アクティブなランタイムが保存したキーが 1 つあります。フルアクセスキーはキー所有者がアクセスできるすべてのチームを対象にできます。制限付きキーはいつでも置き換えられます。',
   'Add workspace access': 'ワークスペースへのアクセスを追加',
   'Learn more': '詳しく見る',
-  'Gitea credentials are configured but could not authenticate. Check the token, API base URL, and repository permissions, then restart Argus if environment variables changed.':
-    'Gitea の認証情報は設定されていますが、認証できませんでした。トークン、API ベース URL、リポジトリの権限を確認し、環境変数を変更した場合は Argus を再起動してください。',
-  'Azure DevOps credentials are configured but could not authenticate. Check the token, API base URL, and repository permissions, then restart Argus if environment variables changed.':
-    'Azure DevOps の認証情報は設定されていますが、認証できませんでした。トークン、API ベース URL、リポジトリの権限を確認し、環境変数を変更した場合は Argus を再起動してください。',
-  'Bitbucket credentials are configured but could not authenticate. Check the token and repository permissions, then restart Argus if environment variables changed.':
-    'Bitbucket の認証情報は設定されていますが、認証できませんでした。トークンとリポジトリの権限を確認し、環境変数を変更した場合は Argus を再起動してください。',
+  'Gitea credentials are configured but could not authenticate. Check the token, API base URL, and repository permissions, then restart Lua if environment variables changed.':
+    'Gitea の認証情報は設定されていますが、認証できませんでした。トークン、API ベース URL、リポジトリの権限を確認し、環境変数を変更した場合は Lua を再起動してください。',
+  'Azure DevOps credentials are configured but could not authenticate. Check the token, API base URL, and repository permissions, then restart Lua if environment variables changed.':
+    'Azure DevOps の認証情報は設定されていますが、認証できませんでした。トークン、API ベース URL、リポジトリの権限を確認し、環境変数を変更した場合は Lua を再起動してください。',
+  'Bitbucket credentials are configured but could not authenticate. Check the token and repository permissions, then restart Lua if environment variables changed.':
+    'Bitbucket の認証情報は設定されていますが、認証できませんでした。トークンとリポジトリの権限を確認し、環境変数を変更した場合は Lua を再起動してください。',
   'The GitLab CLI is installed but not authenticated. Run this command in a terminal:':
     'GitLab CLI はインストールされていますが、認証されていません。ターミナルで次のコマンドを実行してください:',
   'Install GitLab CLI': 'GitLab CLI をインストール',
@@ -241,6 +241,6 @@ export const JA_UNIFIED_VALUES = {
   '{{value0}} workspace{{value1}} connected':
     '{{value0}} ワークスペース{{value1}} が接続されました',
   Plugins: 'プラグイン',
-  'Argus will continue to work, but commands such as argus status, argus terminal, and orchestration are unavailable for this session.\n\n{{guidance}}\n\nCause: {{cause}}':
-    'Argus は引き続き使用できますが、このセッションでは argus status や argus terminal などのコマンドとオーケストレーションを利用できません。\n\n{{guidance}}\n\n原因: {{cause}}'
+  'Lua will continue to work, but commands such as luactl status, luactl terminal, and orchestration are unavailable for this session.\n\n{{guidance}}\n\nCause: {{cause}}':
+    'Lua は引き続き使用できますが、このセッションでは luactl status や luactl terminal などのコマンドとオーケストレーションを利用できません。\n\n{{guidance}}\n\n原因: {{cause}}'
 }

@@ -8,7 +8,7 @@ import {
   isDirectClaudeCommand,
   type ClaudeAgentTeamsMode
 } from '../../shared/claude-agent-teams-tmux-compat'
-import { getOrcaCliCommandNameForPlatform } from '../../shared/argus-cli-command-name'
+import { getOrcaCliCommandNameForPlatform } from '../../shared/luactl-cli-command-name'
 
 export type ClaudeAgentTeamsLaunchPlan = {
   command: string
@@ -62,7 +62,10 @@ export function resolveClaudeAgentTeamsShimBin(
     return bundled
   }
   return (
-    findExecutableOnPath(process.platform === 'win32' ? 'argus-dev.cmd' : 'argus-dev', env.PATH) ??
+    findExecutableOnPath(
+      process.platform === 'win32' ? 'luactl-dev.cmd' : 'luactl-dev',
+      env.PATH
+    ) ??
     findExecutableOnPath(getOrcaCliCommandNameForPlatform(process.platform), env.PATH) ??
     getOrcaCliCommandNameForPlatform(process.platform)
   )
@@ -77,13 +80,13 @@ function bundledLauncherPath(): string | null {
     return null
   }
   if (process.platform === 'darwin') {
-    return join(process.resourcesPath, 'bin', 'orca')
+    return join(process.resourcesPath, 'bin', 'luactl')
   }
   if (process.platform === 'linux') {
-    return join(process.resourcesPath, 'bin', 'argus')
+    return join(process.resourcesPath, 'bin', 'luactl')
   }
   if (process.platform === 'win32') {
-    return join(process.resourcesPath, 'bin', 'orca.exe')
+    return join(process.resourcesPath, 'bin', 'luactl.exe')
   }
   return null
 }

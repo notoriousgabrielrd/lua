@@ -6,43 +6,43 @@ function issueDescription(issue: SkillFreshnessScanIssue): string {
     case 'depth-limit':
       return translate(
         'auto.components.skills.SkillFreshnessUpdateDialog.scanDepthLimit',
-        'Argus reached its plugin scan depth limit before checking this folder.'
+        'Lua reached its plugin scan depth limit before checking this folder.'
       )
     case 'entry-limit':
       return translate(
         'auto.components.skills.SkillFreshnessUpdateDialog.scanEntryLimit',
-        'Argus reached its plugin scan entry limit before checking the rest of this cache.'
+        'Lua reached its plugin scan entry limit before checking the rest of this cache.'
       )
     case 'candidate-limit':
       return translate(
         'auto.components.skills.SkillFreshnessUpdateDialog.scanCandidateLimit',
-        'Argus found more same-named skill folders than it can safely inspect.'
+        'Lua found more same-named skill folders than it can safely inspect.'
       )
     case 'manifest-limit':
       return translate(
         'auto.components.skills.SkillFreshnessUpdateDialog.scanManifestLimit',
-        'Argus skipped this plugin manifest because it exceeded a safe limit.'
+        'Lua skipped this plugin manifest because it exceeded a safe limit.'
       )
     case 'outside-root':
       return translate(
         'auto.components.skills.SkillFreshnessUpdateDialog.scanOutsideRoot',
-        'Argus skipped this plugin path because it points outside the plugin cache.'
+        'Lua skipped this plugin path because it points outside the plugin cache.'
       )
     case 'io-error':
       return issue.errorCode
         ? translate(
             'auto.components.skills.SkillFreshnessUpdateDialog.scanIoErrorWithCode',
-            'Argus could not read this plugin path ({{value0}}).',
+            'Lua could not read this plugin path ({{value0}}).',
             { value0: issue.errorCode }
           )
         : translate(
             'auto.components.skills.SkillFreshnessUpdateDialog.scanIoError',
-            'Argus could not read this plugin path.'
+            'Lua could not read this plugin path.'
           )
     case 'issue-limit':
       return translate(
         'auto.components.skills.SkillFreshnessUpdateDialog.scanIssueLimit',
-        'Argus found too many skipped plugin folders to list individually.'
+        'Lua found too many skipped plugin folders to list individually.'
       )
   }
 }

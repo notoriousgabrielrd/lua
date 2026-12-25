@@ -63,15 +63,15 @@ describe('serve-mode-argv', () => {
     // Why: a false positive here is the expensive direction — the window never opens and a runtime
     // server binds instead. These are the argv shapes the desktop actually receives.
     for (const argv of [
-      ['/Applications/Argus.app/Contents/MacOS/Argus', '-psn_0_123456'],
-      ['C:\\Program Files\\Argus\\Argus.exe', '--squirrel-firstrun'],
-      ['C:\\Program Files\\Argus\\Argus.exe', 'orca://worktree/serve'],
-      ['/opt/orca/argus', '/home/u/serve'],
+      ['/Applications/Lua.app/Contents/MacOS/Lua', '-psn_0_123456'],
+      ['C:\\Program Files\\Lua\\Lua.exe', '--squirrel-firstrun'],
+      ['C:\\Program Files\\Lua\\Lua.exe', 'orca://worktree/serve'],
+      ['/opt/orca/luactl', '/home/u/serve'],
       // `--pairing-code` takes the next token, so its value is never the subcommand.
-      ['/opt/orca/argus', '--pairing-code', 'serve'],
-      ['/opt/orca/argus', '--environment=serve'],
-      ['/opt/orca/argus', '--', 'serve'],
-      ['/opt/orca/argus', 'Serve']
+      ['/opt/orca/luactl', '--pairing-code', 'serve'],
+      ['/opt/orca/luactl', '--environment=serve'],
+      ['/opt/orca/luactl', '--', 'serve'],
+      ['/opt/orca/luactl', 'Serve']
     ]) {
       expect(argvRequestsServeMode(argv), argv.join(' ')).toBe(false)
       expect(normalizeServeModeArgv(argv)).toEqual(argv)
@@ -108,7 +108,7 @@ describe('serve-mode-argv', () => {
   })
 
   it('leaves already-normalized argv unchanged', () => {
-    // Why every value flag: the CLI's own `argus serve` spawns the app with exactly this shape
+    // Why every value flag: the CLI's own `luactl serve` spawns the app with exactly this shape
     // (serveOrcaApp), and the rewrite now runs over it too — a bad mapping would drop the port here.
     const argv = [
       'orca',

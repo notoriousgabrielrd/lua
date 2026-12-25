@@ -105,7 +105,7 @@ describe('parseClaudeUsageRecord', () => {
 })
 
 describe('Claude usage aggregation', () => {
-  it('attributes Argus worktree usage and preserves multi-location session breakdowns', async () => {
+  it('attributes Lua worktree usage and preserves multi-location session breakdowns', async () => {
     const attributed = await attributeClaudeUsageTurns(
       [
         {

@@ -89,7 +89,7 @@ export function ForgetSshWorkspaceDialog(): React.JSX.Element | null {
     }
   }
 
-  // Remove Argus's records only — never touches remote files, worktrees, or branches.
+  // Remove Lua's records only — never touches remote files, worktrees, or branches.
   const handleForget = async (): Promise<void> => {
     setBusy('forget')
     try {
@@ -114,7 +114,7 @@ export function ForgetSshWorkspaceDialog(): React.JSX.Element | null {
 
   const forgetDescription = translate(
     'auto.components.sidebar.ForgetSshWorkspaceDialog.forgetBody',
-    'Removes this workspace from Argus only. Files, the Git worktree, and branches on {{host}} are left untouched.',
+    'Removes this workspace from Lua only. Files, the Git worktree, and branches on {{host}} are left untouched.',
     { host: hostLabel }
   )
 
@@ -136,11 +136,11 @@ export function ForgetSshWorkspaceDialog(): React.JSX.Element | null {
             {canReconnect
               ? translate(
                   'auto.components.sidebar.ForgetSshWorkspaceDialog.disconnectedBody',
-                  'The SSH host for this workspace is not connected. Reconnect to delete it on the remote too, or remove it from Argus only.'
+                  'The SSH host for this workspace is not connected. Reconnect to delete it on the remote too, or remove it from Lua only.'
                 )
               : translate(
                   'auto.components.sidebar.ForgetSshWorkspaceDialog.ghostBody',
-                  '{{host}} is no longer a saved SSH host, so this workspace is no longer connected to a live host. It can only be removed from Argus — files and branches on the remote are left untouched.',
+                  '{{host}} is no longer a saved SSH host, so this workspace is no longer connected to a live host. It can only be removed from Lua — files and branches on the remote are left untouched.',
                   { host: hostLabel }
                 )}
           </DialogDescription>
@@ -170,7 +170,7 @@ export function ForgetSshWorkspaceDialog(): React.JSX.Element | null {
             {busy === 'forget' ? <Loader2 className="size-3.5 animate-spin" /> : null}
             {translate(
               'auto.components.sidebar.ForgetSshWorkspaceDialog.forget',
-              'Remove from Argus'
+              'Remove from Lua'
             )}
           </Button>
           {canReconnect ? (

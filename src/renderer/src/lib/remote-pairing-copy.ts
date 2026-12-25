@@ -10,12 +10,12 @@ export function translateHostAccessLinkError(kind: HostAccessLinkErrorKind): str
     case 'invalid-input':
       return translate(
         'auto.lib.remotePairingCopy.invalidInput',
-        'Enter an Argus access link or bare pairing code.'
+        'Enter a Lua access link or bare pairing code.'
       )
     case 'mobile-only':
       return translate(
         'auto.lib.remotePairingCopy.mobileOnly',
-        'This link grants mobile-only access. Generate a link for another Argus client.'
+        'This link grants mobile-only access. Generate a link for another Lua client.'
       )
     case 'invalid-destination':
       return translate(
@@ -58,8 +58,8 @@ export function translateRemotePairingFailureDescription(
     case 'host-identity-mismatch':
       return translate(
         'auto.components.settings.RuntimeHostAccessForm.identityMismatchHelp',
-        'Argus reached {{endpoint}}, but that host does not match this link. Generate a new link on the other host.',
-        { endpoint: endpoint ?? 'Argus' }
+        'Lua reached {{endpoint}}, but that host does not match this link. Generate a new link on the other host.',
+        { endpoint: endpoint ?? 'Lua' }
       )
     case 'access-link-invalid':
       return translate(
@@ -69,7 +69,7 @@ export function translateRemotePairingFailureDescription(
     case 'protocol-incompatible':
       return translate(
         'auto.components.settings.RuntimeHostAccessForm.incompatibleHelp',
-        'Update Argus on this device and the other host, then try again.'
+        'Update Lua on this device and the other host, then try again.'
       )
     case 'connection-interrupted':
       return translate(
@@ -79,13 +79,13 @@ export function translateRemotePairingFailureDescription(
     case 'environment-save-failed':
       return translate(
         'auto.components.settings.RuntimeHostAccessForm.saveFailedHelp',
-        'The host was verified, but Argus could not save it. Check the name and local settings storage, then try again.'
+        'The host was verified, but Lua could not save it. Check the name and local settings storage, then try again.'
       )
     case 'host-unreachable':
       return translate(
         'auto.components.settings.RuntimeHostAccessForm.unavailableHelp',
-        'Make sure Argus is running on the other host and that the network or SSH tunnel can reach {{endpoint}}.',
-        { endpoint: endpoint ?? 'Argus' }
+        'Make sure Lua is running on the other host and that the network or SSH tunnel can reach {{endpoint}}.',
+        { endpoint: endpoint ?? 'Lua' }
       )
   }
 }

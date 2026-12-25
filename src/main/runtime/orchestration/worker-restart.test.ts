@@ -56,7 +56,7 @@ function fakeRuntime(overrides: Partial<Record<string, unknown>> = {}): OrcaRunt
     }),
     getTerminalPaneKey: () => 'pane_new',
     getTerminalProcessIncarnation: () => 'pty_new:inc',
-    getTerminalOrchestrationCliCommand: () => 'argus',
+    getTerminalOrchestrationCliCommand: () => 'luactl',
     resolveDispatchRosterForTerminal: async () => ({ teammates: [] }),
     sendTerminalAgentPrompt: async () => undefined,
     ...overrides
@@ -73,7 +73,10 @@ describe('restartReclaimedWorker', () => {
     const createTerminal = vi.fn(async () => ({ handle: 'term_new' }))
     const sendTerminalAgentPrompt = vi.fn(async (_handle: string, _prompt: string) => undefined)
 
-    const outcome = await restart(fakeDb(), fakeRuntime({ createTerminal, sendTerminalAgentPrompt }))
+    const outcome = await restart(
+      fakeDb(),
+      fakeRuntime({ createTerminal, sendTerminalAgentPrompt })
+    )
 
     expect(outcome).toEqual({
       restarted: true,
@@ -181,7 +184,7 @@ describe('restartReclaimedWorker', () => {
       })
     })
 
-    it('leaves a worker owned by another Argus server', async () => {
+    it('leaves a worker owned by another Lua server', async () => {
       const db = fakeDb({ getFederatedDispatch: () => ({ dispatch_id: DEAD_DISPATCH }) })
 
       expect(await restart(db, fakeRuntime())).toMatchObject({
@@ -262,6 +265,10 @@ describe('restartReclaimedWorker', () => {
     )
 
     expect(outcome).toMatchObject({ restarted: false, reason: 'start_failed' })
-    expect(failWorkerStart).toHaveBeenCalledWith('ctx_new', 'dispatch_input', 'stable_pane_required')
+    expect(failWorkerStart).toHaveBeenCalledWith(
+      'ctx_new',
+      'dispatch_input',
+      'stable_pane_required'
+    )
   })
 })

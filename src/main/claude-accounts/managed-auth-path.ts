@@ -78,7 +78,7 @@ export function writeClaudeManagedAuthFile(
 ): void {
   const filePath = resolve(managedAuthPath, filename)
   if (existsSync(filePath) && !isOwnedChildFile(managedAuthPath, filePath)) {
-    throw new Error('Managed Claude auth child file is not owned by Argus.')
+    throw new Error('Managed Claude auth child file is not owned by Lua.')
   }
   writeFileAtomically(filePath, contents, { mode: 0o600 })
 }

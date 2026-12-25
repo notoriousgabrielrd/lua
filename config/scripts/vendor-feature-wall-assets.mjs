@@ -60,8 +60,8 @@ const TILES = [
   },
   {
     id: 'tile-09',
-    gifRelativePath: 'public/whats-new/argus-cli-demo.gif',
-    posterRelativePath: 'public/whats-new/posters/argus-cli-demo.jpg'
+    gifRelativePath: 'public/whats-new/luactl-cli-demo.gif',
+    posterRelativePath: 'public/whats-new/posters/luactl-cli-demo.jpg'
   },
   {
     id: 'tile-10',

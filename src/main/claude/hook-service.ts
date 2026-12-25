@@ -65,19 +65,19 @@ function getManagedScript(
     return [
       '@echo off',
       'setlocal',
-      // Why: refresh endpoint coordinates for PTYs surviving an Argus restart.
+      // Why: refresh endpoint coordinates for PTYs surviving a Lua restart.
       'if defined ORCA_AGENT_HOOK_ENDPOINT if exist "%ORCA_AGENT_HOOK_ENDPOINT%" call "%ORCA_AGENT_HOOK_ENDPOINT%" 2>nul',
       // Why (#11549): the env guards must outrank the Devin skip — the Devin skip parks in more.com,
-      // and outside an Argus pane the caller can abandon stdin, so more.com never returns.
+      // and outside a Lua pane the caller can abandon stdin, so more.com never returns.
       ...buildWindowsHookEnvironmentGuardLines(),
       // Why: a backgrounded session runs in a daemon worker that inherited the dispatching
       // pane's env, so ORCA_PANE_KEY names a pane this session does not run in (#9236).
       // Why exit, not the drain label: the drain parks in more.com and a worker is outside
-      // an Argus pane — the abandoned-stdin hang #11549 guards against.
+      // a Lua pane — the abandoned-stdin hang #11549 guards against.
       'if not "%CLAUDE_JOB_DIR%"=="" exit /b 0',
       ...(options.skipWhenDevinImportsClaude
         ? [
-            // Why: Devin imports .claude hooks by default; skip Argus's managed hook there so status posts stay attributed to Devin.
+            // Why: Devin imports .claude hooks by default; skip Lua's managed hook there so status posts stay attributed to Devin.
             `if not "%DEVIN_PROJECT_DIR%"=="" goto :${WINDOWS_HOOK_STDIN_DRAIN_LABEL}`
           ]
         : []),
@@ -94,7 +94,7 @@ function getManagedScript(
     ...buildPosixHookPayloadCapture(),
     ...(options.skipWhenDevinImportsClaude
       ? [
-          // Why: Devin imports .claude hooks by default; skip Argus's managed hook there so status posts stay attributed to Devin.
+          // Why: Devin imports .claude hooks by default; skip Lua's managed hook there so status posts stay attributed to Devin.
           'if [ -n "$DEVIN_PROJECT_DIR" ]; then',
           '  exit 0',
           'fi'
@@ -105,7 +105,7 @@ function getManagedScript(
     'if [ -n "$CLAUDE_JOB_DIR" ]; then',
     '  exit 0',
     'fi',
-    // Why: refresh endpoint coordinates for PTYs surviving an Argus restart.
+    // Why: refresh endpoint coordinates for PTYs surviving a Lua restart.
     // Why: suppress parse errors so they neither leak nor trip outer set -e.
     'if [ -n "$ORCA_AGENT_HOOK_ENDPOINT" ] && [ -r "$ORCA_AGENT_HOOK_ENDPOINT" ]; then',
     '  . "$ORCA_AGENT_HOOK_ENDPOINT" 2>/dev/null || :',

@@ -53,11 +53,11 @@ export function CliRegistrationDialog({
             {isEnabled
               ? translate(
                   'auto.components.settings.CliSection.a030816e3e',
-                  'This removes the shell command symlink. Argus itself remains installed.'
+                  'This removes the shell command symlink. Lua itself remains installed.'
                 )
               : translate(
                   'auto.components.settings.CliSection.aa6536977e',
-                  'Argus will register {{value0}} so the command works from your terminal.',
+                  'Lua will register {{value0}} so the command works from your terminal.',
                   { value0: commandPath ?? commandName }
                 )}
           </DialogDescription>

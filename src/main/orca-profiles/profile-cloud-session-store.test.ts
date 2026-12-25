@@ -59,7 +59,7 @@ function writePlaintextSessionFile(profileId: string, session: OrcaCloudSession)
   )
 }
 
-describe('Argus cloud session store', () => {
+describe('Lua cloud session store', () => {
   beforeEach(() => {
     userDataPath = mkdtempSync(join(tmpdir(), 'orca-cloud-session-'))
     vi.unstubAllEnvs()

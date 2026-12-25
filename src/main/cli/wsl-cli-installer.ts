@@ -21,7 +21,7 @@ import {
 
 const MANAGED_MARKER = getWslLauncherMarker()
 const BRIDGE_MANAGED_MARKER = getWslBridgeMarker()
-const WSL_COMMAND_NAME = 'argus'
+const WSL_COMMAND_NAME = 'luactl'
 const LEGACY_WSL_COMMAND_NAME = 'orca'
 const WSL_COMMAND_TIMEOUT_MS = 10_000
 
@@ -74,7 +74,7 @@ export class WslCliInstaller {
         state: 'not_installed',
         currentTarget: null,
         pathConfigured: ready.pathConfigured,
-        detail: `Register ${ready.commandPath} to use Argus from WSL.`
+        detail: `Register ${ready.commandPath} to use Lua from WSL.`
       })
     }
 
@@ -86,7 +86,7 @@ export class WslCliInstaller {
         state: 'conflict',
         currentTarget: null,
         pathConfigured: ready.pathConfigured,
-        detail: `${ready.commandPath} exists but is not an Argus launcher script.`
+        detail: `${ready.commandPath} exists but is not a Lua launcher script.`
       })
     }
 
@@ -123,7 +123,7 @@ export class WslCliInstaller {
         detail:
           bridgeContent === null || bridgeManaged
             ? `${ready.commandPath} is missing its PowerShell bridge.`
-            : `${ready.bridgePath} exists but is not managed by Argus.`
+            : `${ready.bridgePath} exists but is not managed by Lua.`
       })
     }
 
@@ -139,10 +139,10 @@ export class WslCliInstaller {
       currentTarget,
       pathConfigured: ready.pathConfigured,
       detail: !managed
-        ? `${ready.commandPath} exists but is not managed by Argus.`
+        ? `${ready.commandPath} exists but is not managed by Lua.`
         : bridgeConflict
-          ? `${ready.bridgePath} exists but is not managed by Argus.`
-          : `${ready.commandPath} points to a different Argus launcher.`
+          ? `${ready.bridgePath} exists but is not managed by Lua.`
+          : `${ready.commandPath} points to a different Lua launcher.`
     })
   }
 
@@ -328,7 +328,7 @@ export class WslCliInstaller {
       return {
         status: this.unsupported(
           hostStatus.unsupportedReason ?? 'launcher_missing',
-          hostStatus.detail ?? 'The Windows Argus CLI launcher is missing.'
+          hostStatus.detail ?? 'The Windows Lua CLI launcher is missing.'
         )
       }
     }
@@ -351,13 +351,13 @@ export class WslCliInstaller {
       return {
         status: this.unsupported(
           'launcher_missing',
-          'WSL Windows interop is unavailable; Argus cannot launch the Windows CLI from WSL.'
+          'WSL Windows interop is unavailable; Lua cannot launch the Windows CLI from WSL.'
         )
       }
     }
 
     const pathDirectory = `${home}/.local/bin`
-    // Why: matches the Linux CLI rename to `argus` (avoids GNOME Orca conflict).
+    // Why: matches the Linux CLI rename to `luactl` (avoids GNOME Orca conflict).
     const commandPath = `${pathDirectory}/${WSL_COMMAND_NAME}`
     const pathConfigured =
       (

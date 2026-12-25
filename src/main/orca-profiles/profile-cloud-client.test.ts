@@ -41,7 +41,7 @@ function mockFetchJson(value: unknown): void {
   })
 }
 
-describe('Argus cloud client', () => {
+describe('Lua cloud client', () => {
   beforeEach(() => {
     fetchMock.mockReset()
     vi.stubGlobal('fetch', fetchMock)

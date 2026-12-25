@@ -22,10 +22,7 @@ export function showRuntimeDisconnectedToast(
         "Can't reach {{hostName}}",
         { hostName: environment.name }
       )
-    : translate(
-        'auto.store.slices.runtime.status.runtimeHostUnreachable',
-        "Can't reach Argus server"
-      )
+    : translate('auto.store.slices.runtime.status.runtimeHostUnreachable', "Can't reach Lua server")
   activeRuntimeDisconnectedToasts.set(toastId, activation)
   const clearActiveToast = (): void => {
     if (activeRuntimeDisconnectedToasts.get(toastId) === activation) {
@@ -38,7 +35,7 @@ export function showRuntimeDisconnectedToast(
       id: toastId,
       description: translate(
         'auto.store.slices.runtime.status.runtimeHostDisconnectedDescription',
-        'Check that Argus is running on this server and that your network connection is working, then try again.'
+        'Check that Lua is running on this server and that your network connection is working, then try again.'
       ),
       duration,
       action: {

@@ -1,4 +1,4 @@
-// Per-step copy for the agents-orchestration tile in the Explore Argus modal.
+// Per-step copy for the agents-orchestration tile in the Explore Lua modal.
 
 export type AgentsStepId = 'statuses' | 'usage' | 'orchestration'
 
@@ -27,7 +27,7 @@ export const AGENTS_STEPS: readonly AgentsStep[] = [
     id: 'orchestration',
     name: 'Orchestration',
     subtitle: 'Orchestration',
-    description: 'Enable agents to manage and coordinate Argus workspaces to execute larger tasks.'
+    description: 'Enable agents to manage and coordinate Lua workspaces to execute larger tasks.'
   },
   {
     id: 'usage',

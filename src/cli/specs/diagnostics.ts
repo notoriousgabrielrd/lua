@@ -4,12 +4,12 @@ import { GLOBAL_FLAGS } from '../args'
 export const DIAGNOSTICS_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['diagnostics', 'memory'],
-    summary: 'Collect a memory snapshot for Argus and managed terminals',
-    usage: 'argus diagnostics memory [--json]',
+    summary: 'Collect a memory snapshot for Lua and managed terminals',
+    usage: 'luactl diagnostics memory [--json]',
     allowedFlags: [...GLOBAL_FLAGS],
     notes: [
       'Runs the same host process sweep used by the Resource Usage popover, so call it when you need a point-in-time diagnostic rather than a cheap heartbeat.'
     ],
-    examples: ['argus diagnostics memory --json']
+    examples: ['luactl diagnostics memory --json']
   }
 ]

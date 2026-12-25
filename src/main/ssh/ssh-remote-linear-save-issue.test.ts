@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
-import { runRemoteOrcaCli } from './ssh-remote-argus-cli'
+import { runRemoteOrcaCli } from './ssh-remote-luactl-cli'
 
 function createRuntime() {
   const linearSaveIssue = vi.fn(async (request: unknown) => ({

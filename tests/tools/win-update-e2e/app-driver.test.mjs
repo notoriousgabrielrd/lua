@@ -47,7 +47,7 @@ describe('dismissOverlays', () => {
     expect(dialogClose.click).toHaveBeenCalledOnce()
     expect(windowClose.click).not.toHaveBeenCalled()
     expect(page.getByRole).toHaveBeenCalledWith('dialog', {
-      name: 'Let agents drive Argus with the Argus CLI'
+      name: 'Let agents drive Lua with the Lua CLI'
     })
   })
 

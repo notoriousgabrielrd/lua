@@ -14,7 +14,7 @@ type MockSkillDiscoveryGlobal = typeof globalThis & {
 
 function makeSkill(sourceKind: SkillSourceKind, directoryPath: string): DiscoveredSkill {
   return {
-    id: `${sourceKind}-argus-cli`,
+    id: `${sourceKind}-luactl-cli`,
     name: 'orchestration',
     description: null,
     providers: ['agent-skills'],
@@ -108,7 +108,7 @@ test.describe('Settings skill detection', () => {
 
     await expect(section.getByText('Not installed', { exact: true })).toBeVisible()
     await expect(
-      section.getByText('Enables agents to hand off context and coordinate work through Argus.')
+      section.getByText('Enables agents to hand off context and coordinate work through Lua.')
     ).toBeVisible()
 
     await setMockSkillDiscovery(
@@ -119,7 +119,7 @@ test.describe('Settings skill detection', () => {
 
     await expect(section.getByText('Installed', { exact: true })).toBeVisible()
     await expect(
-      section.getByText('Enables agents to hand off context and coordinate work through Argus.')
+      section.getByText('Enables agents to hand off context and coordinate work through Lua.')
     ).toBeVisible()
   })
 })

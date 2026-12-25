@@ -41,7 +41,7 @@ export function AddRemoteHostServerFormPanel({
         <DialogDescription>
           {translate(
             'auto.components.sidebar.AddRemoteHostDialog.serverDescription',
-            'Pair with Argus running on another computer.'
+            'Pair with Lua running on another computer.'
           )}
         </DialogDescription>
       </DialogHeader>

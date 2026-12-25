@@ -609,20 +609,20 @@ import {
   normalizeSeatName,
   pruneSeats,
   type TerminalSeatMap
-} from '../../shared/argus/terminal-seat'
-import { PROJECT_AGENTS_DIR } from '../argus/project-agent-definitions'
+} from '../../shared/lua/terminal-seat'
+import { PROJECT_AGENTS_DIR } from '../lua/project-agent-definitions'
 import {
-  resolveArgusAgentStoreDir,
+  resolveLuaAgentStoreDir,
   resolveBundledAgentDir,
   resolveSeatDefinitions,
   type ResolvedSeatDefinition
-} from '../argus/seat-definition-sources'
+} from '../lua/seat-definition-sources'
 import {
-  loadArgusRoster,
+  loadLuaRoster,
   resolveBundledRosterDir,
-  type LoadedArgusRoster
-} from '../argus/agent-roster-loader'
-import { mergeSeatRoster } from '../../shared/argus/seat-roster'
+  type LoadedLuaRoster
+} from '../lua/agent-roster-loader'
+import { mergeSeatRoster } from '../../shared/lua/seat-roster'
 import { collectMemorySnapshot } from '../memory/collector'
 import { app, BrowserWindow, ipcMain, Notification, shell } from 'electron'
 import { RendererPublicationThrottle } from '../window/renderer-publication-throttle'
@@ -1874,8 +1874,8 @@ function createTerminalRevealWarning(handle: string, error?: unknown): string {
       ? ` Reason: ${error.message.trim()}.`
       : ''
   return [
-    `Terminal ${handle} is running, but Argus could not make it discoverable.${reason}`,
-    `Run \`argus terminal focus --terminal ${handle}\` to reveal and focus it.`
+    `Terminal ${handle} is running, but Lua could not make it discoverable.${reason}`,
+    `Run \`luactl terminal focus --terminal ${handle}\` to reveal and focus it.`
   ].join(' ')
 }
 
@@ -2224,7 +2224,7 @@ function assertProjectHostSetupHostIsSupported(hostId: ExecutionHostId | null | 
     return
   }
   throw new Error(
-    'SSH hosts are not supported by this operation. Set the project up from the Argus desktop app, which owns the SSH connection.'
+    'SSH hosts are not supported by this operation. Set the project up from the Lua desktop app, which owns the SSH connection.'
   )
 }
 
@@ -2598,7 +2598,7 @@ class WorktreeIdRequiresFullPathError extends Error {
 
   constructor() {
     super(
-      'Worktree id selectors must use the full <repo-id>::<path> value. Use the id from `argus worktree list --json`, or target by path:<path>, branch:<branch>, or issue:<number>.'
+      'Worktree id selectors must use the full <repo-id>::<path> value. Use the id from `luactl worktree list --json`, or target by path:<path>, branch:<branch>, or issue:<number>.'
     )
   }
 }
@@ -3350,7 +3350,7 @@ export class OrcaRuntimeService {
       canRecoverPersistentLocalPtys?: () => boolean
       // Why: codex-home paths for the Agent Session History scan must be sourced
       // here, not via the window-only registerCoreHandlers path — that path never
-      // runs under `argus serve`, so remote/SSH hosts would silently drop
+      // runs under `luactl serve`, so remote/SSH hosts would silently drop
       // managed-Codex sessions. The runtime ctor runs in BOTH window and serve.
       getAdditionalAiVaultCodexHomePaths?: () => readonly string[]
       prepareAiVaultSessionResume?: (
@@ -3387,7 +3387,7 @@ export class OrcaRuntimeService {
     this.canRecoverPersistentLocalPtysFn = deps?.canRecoverPersistentLocalPtys ?? (() => true)
     // Why: configure the shared AiVault scan cache from a serve-mode-reachable
     // seam so the aiVault.listSessions RPC includes managed-Codex + WSL sessions
-    // even on headless `argus serve` hosts where registerCoreHandlers never runs.
+    // even on headless `luactl serve` hosts where registerCoreHandlers never runs.
     if (deps?.getAdditionalAiVaultCodexHomePaths) {
       configureAiVaultSessionSources({
         getAdditionalCodexHomePaths: deps.getAdditionalAiVaultCodexHomePaths
@@ -5014,7 +5014,7 @@ export class OrcaRuntimeService {
       liveLeafCount: this.leaves.size,
       runtimeProtocolVersion: RUNTIME_PROTOCOL_VERSION,
       minCompatibleRuntimeClientVersion: MIN_COMPATIBLE_RUNTIME_CLIENT_VERSION,
-      // Why: headless argus serve cannot create/stream BrowserViews, so clients
+      // Why: headless luactl serve cannot create/stream BrowserViews, so clients
       // must not treat browser panes as supported just because runtime RPC is up.
       capabilities,
       hostPlatform: process.platform,
@@ -10262,7 +10262,7 @@ export class OrcaRuntimeService {
     const recordTitle = this.ptysById.get(ptyId)?.lastOscTitle
     const normalizedTitle = tracker?.getLastNormalizedTitle() ?? null
     // Why: a record-fallback snapshot must not replay the bare cursor-agent literal over a
-    // tracker title Argus synthesized from hooks — but with no tracker title it is the pane's
+    // tracker title Lua synthesized from hooks — but with no tracker title it is the pane's
     // only Cursor identity, so restored/mobile tabs keep it (#10258).
     const rawTitle =
       recordTitle && (normalizedTitle === null || !isCursorNativeAgentTitle(recordTitle))
@@ -11355,7 +11355,7 @@ export class OrcaRuntimeService {
     )
   }
 
-  // Why: daemon-backed PTYs that the runtime adopted after an Argus relaunch
+  // Why: daemon-backed PTYs that the runtime adopted after a Lua relaunch
   // start with a fresh headless emulator that has zero scrollback, even though
   // the daemon's on-disk checkpoint and the desktop xterm both contain the
   // full prior history. Without this hydration, mobile subscribers see only
@@ -12659,7 +12659,7 @@ export class OrcaRuntimeService {
       : undefined
   }
 
-  getTerminalOrchestrationCliCommand(handle: string): 'orca' | 'argus' {
+  getTerminalOrchestrationCliCommand(handle: string): 'orca' | 'luactl' {
     let pty: RuntimePtyWorktreeRecord | null = null
     try {
       const ptyId = this.resolveLeafForHandle(handle)?.ptyId
@@ -12892,7 +12892,7 @@ export class OrcaRuntimeService {
     title: string
     body?: string
   }): Promise<{ delivered: boolean }> {
-    // Why: prefix with the plugin id so a plugin cannot spoof an Argus system
+    // Why: prefix with the plugin id so a plugin cannot spoof a Lua system
     // notification or impersonate another plugin.
     const title = `${input.pluginId}: ${input.title}`
     const body = input.body ?? ''
@@ -13323,7 +13323,7 @@ export class OrcaRuntimeService {
   }
 
   // Why: register a managed Claude account from a CLAUDE_CONFIG_DIR the caller
-  // already logged into. Lets the `argus account add` CLI drive `claude login` in
+  // already logged into. Lets the `luactl account add` CLI drive `claude login` in
   // the user's terminal on a headless host, then capture the credentials here —
   // the desktop GUI's interactive add flow is unreachable over a remote runtime.
   addClaudeAccountFromConfigDir(
@@ -13343,7 +13343,7 @@ export class OrcaRuntimeService {
 
   // Why: Codex counterpart of addClaudeAccountFromConfigDir — register a managed
   // Codex account from a CODEX_HOME the caller already logged into, so headless
-  // hosts can add accounts via `argus account add --agent codex`.
+  // hosts can add accounts via `luactl account add --agent codex`.
   addCodexAccountFromHome(
     sourceHome: string,
     target?: { runtime?: 'host' | 'wsl'; wslDistro?: string | null }
@@ -16486,7 +16486,7 @@ export class OrcaRuntimeService {
   }
 
   /**
-   * Resolves the pane that issued a command, from the `ORCA_PANE_KEY` Argus exports into
+   * Resolves the pane that issued a command, from the `ORCA_PANE_KEY` Lua exports into
    * every managed pane.
    *
    * Why this is not `resolveActiveTerminal`: that answers with the pane the user last
@@ -18907,7 +18907,7 @@ export class OrcaRuntimeService {
     }
     if (!isAbsolute(path)) {
       // Why: remote clients may run in a different cwd than the server. Require
-      // server-side repo paths to be explicit so `argus serve` cwd is irrelevant.
+      // server-side repo paths to be explicit so `luactl serve` cwd is irrelevant.
       throw new Error('Project path must be an absolute path')
     }
     if (kind === 'git') {
@@ -21341,7 +21341,7 @@ export class OrcaRuntimeService {
     worktreeId: string
     activated: boolean
     /** Mobile-scoped slept-agent wake outcome. `unsupported-headless` means no
-     *  renderer holds the sleeping records (headless `argus serve`), so nothing
+     *  renderer holds the sleeping records (headless `luactl serve`), so nothing
      *  woke — clients must not present the worktree's agents as resumed. */
     sleepingAgentWake: 'requested' | 'unsupported-headless' | 'not-applicable'
   }> {
@@ -21656,7 +21656,7 @@ export class OrcaRuntimeService {
       warnings.push({
         code: 'LINEAGE_PARENT_CONTEXT_MISSING',
         message:
-          'Worktree created, but Argus could not record lineage because instance identity was unavailable.',
+          'Worktree created, but Lua could not record lineage because instance identity was unavailable.',
         details: {
           childHasInstanceId: Boolean(childInstanceId),
           parentHasInstanceId: Boolean(parentInstanceId),
@@ -22628,7 +22628,7 @@ export class OrcaRuntimeService {
         ? { displayName: effectiveRequestedName }
         : {}
     const meta = this.store.setWorktreeMeta(worktreeId, {
-      // Why: worktree IDs are path-derived. If a path is deleted outside Argus
+      // Why: worktree IDs are path-derived. If a path is deleted outside Lua
       // and later recreated, creation must mint a fresh instance identity so
       // stale lineage records tied to the old occupant fail validation.
       instanceId: randomUUID(),
@@ -22855,7 +22855,7 @@ export class OrcaRuntimeService {
       try {
         // Why: automation startup must not depend on a renderer TerminalPane
         // mounting. Runtime-spawned PTYs run immediately and the UI adopts the
-        // session later, matching `argus terminal create` background semantics.
+        // session later, matching `luactl terminal create` background semantics.
         const startupTrustAgent = effectiveDraftPaste?.agent ?? effectiveCreatedWithAgent
         if (startupTrustAgent) {
           this.markLocalWorkspaceTrustedForAgent(startupTrustAgent, worktreePath)
@@ -23510,7 +23510,7 @@ export class OrcaRuntimeService {
     ).finally(() => {
       // Why (§3.3 Lifecycle): evict on BOTH success and rejection. A
       // rejected entry that survived in the Map would wedge every future
-      // create on this repo until Argus restarted (the F2 bug §3.3 pins).
+      // create on this repo until Lua restarted (the F2 bug §3.3 pins).
       this.fetchInflight.delete(key)
     })
 
@@ -24361,7 +24361,7 @@ export class OrcaRuntimeService {
         throw error
       }
       // Why: delete requests can arrive after Git no longer lists the worktree.
-      // Only exact IDs with persisted Argus metadata are accepted here so
+      // Only exact IDs with persisted Lua metadata are accepted here so
       // branch/path selectors cannot resolve to an arbitrary missing path.
       return meta.pushTarget ? { ...removalTarget, pushTarget: meta.pushTarget } : removalTarget
     }
@@ -25193,7 +25193,7 @@ export class OrcaRuntimeService {
   //
   // A seat binds a *project agent* (AUDITOR, BOSS, … from the workspace's
   // .claude/agents/*.md) to one terminal pane. This is a different axis from the tab's
-  // `launchAgent`, which records the Argus agent — the tool running in the pane.
+  // `launchAgent`, which records the Lua agent — the tool running in the pane.
 
   /**
    * Resolves a handle to the pane identity a seat is stored against.
@@ -25320,7 +25320,7 @@ export class OrcaRuntimeService {
    *
    * Why not getResolvedWorktreeMap alone: that map holds git worktrees only, while a pane
    * in a folder workspace carries a `folder:<id>` worktree id — so every seat path keyed
-   * on it reported worktree_not_found for a workspace Argus otherwise manages fully.
+   * on it reported worktree_not_found for a workspace Lua otherwise manages fully.
    */
   private async resolveSeatWorkspaceById(worktreeId: string): Promise<ResolvedWorktree | null> {
     const scope = parseWorkspaceKey(worktreeId)
@@ -25347,7 +25347,7 @@ export class OrcaRuntimeService {
    * Seats available in the worktree hosting a terminal, plus that terminal's own seat.
    *
    * Feeds the dispatch preamble's routing roster, and reads the same layered definitions
-   * `terminal seats` does — project, Argus store, bundled baseline, minus the seats the
+   * `terminal seats` does — project, Lua store, bundled baseline, minus the seats the
    * project disabled — so a worker is never told to route work to a seat the user cannot
    * see. Every failure answers with an empty roster instead of throwing: a worker must
    * still receive its task when its pane left the graph or the workspace is gone.
@@ -25388,7 +25388,7 @@ export class OrcaRuntimeService {
     if (defined.some((agent) => agent.seat === seat)) {
       return
     }
-    // Why name the known seats: with a baseline shipping in Argus, an empty list now means
+    // Why name the known seats: with a baseline shipping in Lua, an empty list now means
     // every layer was empty or the project disabled everything — rarer, and worth saying
     // differently from "you asked for a name nobody defines".
     const known = defined.map((agent) => agent.seat).join(', ')
@@ -25571,7 +25571,7 @@ export class OrcaRuntimeService {
   /**
    * Every layer a seat definition can come from, for one workspace.
    *
-   * The Argus-owned store is keyed by `repoId` so worktrees of the same repo share a persona
+   * The Lua-owned store is keyed by `repoId` so worktrees of the same repo share a persona
    * that was specialized once. Both the store and the bundle degrade to null in a headless
    * host where `app` is unavailable — a missing layer is a shorter seat list, never a failure.
    */
@@ -25595,7 +25595,7 @@ export class OrcaRuntimeService {
     // path keyed on `undefined` would collide every such workspace into one directory.
     const storeDir =
       userDataPath && worktree.repoId
-        ? resolveArgusAgentStoreDir(userDataPath, worktree.repoId)
+        ? resolveLuaAgentStoreDir(userDataPath, worktree.repoId)
         : null
     const definitions = await resolveSeatDefinitions({
       workspacePath: worktree.path,
@@ -25608,8 +25608,8 @@ export class OrcaRuntimeService {
 
   private async loadSeatRosterForWorktree(
     worktree: ResolvedWorktree
-  ): Promise<LoadedArgusRoster | null> {
-    return loadArgusRoster({
+  ): Promise<LoadedLuaRoster | null> {
+    return loadLuaRoster({
       projectId: this.rosterProjectId(worktree),
       workspacePath: worktree.path,
       // Why the cwd fallback: `app` is unavailable in daemon/headless hosts, where a
@@ -25651,7 +25651,7 @@ export class OrcaRuntimeService {
         reportsTo: entry.reportsTo,
         directReports: [...entry.directReports],
         depth: entry.depth,
-        ...(entry.source ? { source: entry.source as 'project' | 'argus' | 'bundled' } : {}),
+        ...(entry.source ? { source: entry.source as 'project' | 'lua' | 'bundled' } : {}),
         ...(entry.path ? { definitionPath: entry.path } : {})
       })),
       ...(roster
@@ -26162,7 +26162,7 @@ export class OrcaRuntimeService {
       worktreeSelector !== undefined &&
       (Boolean(opts.agentSessionClaim) ||
         (!requiresRendererFocus && opts.rendererBacked !== true) ||
-        // Why: `argus serve` exposes the local runtime without a renderer
+        // Why: `luactl serve` exposes the local runtime without a renderer
         // window. Renderer-backed and focus-requested creates are preferred on
         // the renderer, but with no window a background spawn is the only
         // usable path — otherwise getAuthoritativeWindow() below throws and the
@@ -27071,7 +27071,7 @@ export class OrcaRuntimeService {
     }
     // Why: mobile may be iOS while the shell host is Windows/macOS/Linux or SSH Linux; quote for the host shell.
     const platform = this.getAgentLaunchPlatformForWorkspace(workspace)
-    // Why: SSH runs the CLI through the relay shim (plain `orca`), so the Linux-only `argus` rename must not apply.
+    // Why: SSH runs the CLI through the relay shim (plain `orca`), so the Linux-only `luactl` rename must not apply.
     const isRemote = workspace.repo ? repoIsRemote(workspace.repo) : repoIsRemote(workspace)
     const queuedShell = resolveLocalWindowsAgentStartupShell({
       platform,
@@ -29369,7 +29369,7 @@ export class OrcaRuntimeService {
       } catch {
         warnings.push({
           code: 'LINEAGE_PARENT_CONTEXT_MISSING',
-          message: 'Worktree created, but Argus could not validate the environment parent context.',
+          message: 'Worktree created, but Lua could not validate the environment parent context.',
           details: { envParentWorkspace: input.envParentWorkspace }
         })
       }
@@ -29436,7 +29436,7 @@ export class OrcaRuntimeService {
         warnings.push({
           code: 'LINEAGE_PARENT_CONTEXT_MISSING',
           message:
-            'Worktree created, but Argus could not validate the caller terminal as a parent context.',
+            'Worktree created, but Lua could not validate the caller terminal as a parent context.',
           details: { callerTerminalHandle: input.callerTerminalHandle }
         })
       }
@@ -29452,7 +29452,7 @@ export class OrcaRuntimeService {
         warnings.push({
           code: 'LINEAGE_PARENT_CONTEXT_MISSING',
           message:
-            'Worktree created, but Argus could not validate the current directory as a parent context.',
+            'Worktree created, but Lua could not validate the current directory as a parent context.',
           details: { cwdParentWorktree: input.cwdParentWorktree }
         })
       }
@@ -29476,7 +29476,7 @@ export class OrcaRuntimeService {
         warnings: [
           {
             code: 'LINEAGE_PARENT_CONTEXT_CONFLICT',
-            message: 'Worktree created, but Argus could not prove which parent context caused it.',
+            message: 'Worktree created, but Lua could not prove which parent context caused it.',
             details: {
               terminalParentWorkspaceKey: candidates.find((c) => c.source === 'terminal-context')
                 ?.parent.workspaceKey,
@@ -29835,7 +29835,7 @@ export class OrcaRuntimeService {
       perRepoWorktrees.flat(),
       this.store?.getAllWorktreeLineage?.() ?? {}
     )
-    // Why: short TTL avoids shelling out on every frequent poll while still catching worktree changes made outside Argus.
+    // Why: short TTL avoids shelling out on every frequent poll while still catching worktree changes made outside Lua.
     if (generation === this.resolvedWorktreeGeneration) {
       this.resolvedWorktreeCache = {
         worktrees,
@@ -31277,7 +31277,7 @@ export class OrcaRuntimeService {
           ...tab,
           title: liveTab.title || tab.title,
           url: liveTab.url || tab.url,
-          // Why: bridge "active" means active BrowserView/webContents, not active Argus tab; preserve the renderer's session focus.
+          // Why: bridge "active" means active BrowserView/webContents, not active Lua tab; preserve the renderer's session focus.
           isActive: tab.isActive
         })
         continue
@@ -33740,10 +33740,10 @@ export class OrcaRuntimeService {
         (cause) =>
           linearError(
             'linear_write_unconfirmed',
-            'Linear may have applied the state change, but Argus could not confirm it.',
+            'Linear may have applied the state change, but Lua could not confirm it.',
             {
               nextSteps: [
-                `Run \`argus linear issue ${target.issue.identifier} --workspace ${target.workspaceId} --json\` and check the current state before retrying.`
+                `Run \`luactl linear issue ${target.issue.identifier} --workspace ${target.workspaceId} --json\` and check the current state before retrying.`
               ],
               ...(cause ? { cause } : {})
             }
@@ -33788,10 +33788,10 @@ export class OrcaRuntimeService {
         (cause) =>
           linearError(
             'linear_write_unconfirmed',
-            'Linear may have applied the relation change, but Argus could not confirm it.',
+            'Linear may have applied the relation change, but Lua could not confirm it.',
             {
               nextSteps: [
-                `Run \`argus linear issue ${target.issue.identifier} --relations --workspace ${target.workspaceId} --json\` before retrying.`
+                `Run \`luactl linear issue ${target.issue.identifier} --relations --workspace ${target.workspaceId} --json\` before retrying.`
               ],
               ...(cause ? { cause } : {})
             }
@@ -33867,10 +33867,10 @@ export class OrcaRuntimeService {
           (cause) =>
             linearError(
               'linear_write_unconfirmed',
-              'Linear may have applied the issue save, but Argus could not confirm it.',
+              'Linear may have applied the issue save, but Lua could not confirm it.',
               {
                 nextSteps: [
-                  `Run \`argus linear issue ${target.issue.identifier} --workspace ${target.workspaceId} --json\` before retrying.`
+                  `Run \`luactl linear issue ${target.issue.identifier} --workspace ${target.workspaceId} --json\` before retrying.`
                 ],
                 ...(cause ? { cause } : {})
               }
@@ -33916,10 +33916,10 @@ export class OrcaRuntimeService {
         (cause) =>
           linearError(
             'linear_write_unconfirmed',
-            'Linear may have applied the task update, but Argus could not confirm it.',
+            'Linear may have applied the task update, but Lua could not confirm it.',
             {
               nextSteps: [
-                `Run \`argus linear issue ${target.issue.identifier} --workspace ${target.workspaceId} --json\` and check the updated field before retrying.`
+                `Run \`luactl linear issue ${target.issue.identifier} --workspace ${target.workspaceId} --json\` and check the updated field before retrying.`
               ],
               ...(cause ? { cause } : {})
             }
@@ -34582,7 +34582,7 @@ export class OrcaRuntimeService {
             name: project.name,
             teams: project.teams
           })),
-          nextSteps: ['Run `argus linear project list --query <name> --json` and retry by id.']
+          nextSteps: ['Run `luactl linear project list --query <name> --json` and retry by id.']
         }
       )
     }
@@ -34595,7 +34595,7 @@ export class OrcaRuntimeService {
         name: project.name,
         teams: project.teams
       })),
-      nextSteps: ['Run `argus linear project list --query <name> --json` and retry by id.']
+      nextSteps: ['Run `luactl linear project list --query <name> --json` and retry by id.']
     })
   }
 
@@ -34721,7 +34721,7 @@ export class OrcaRuntimeService {
           : `Multiple labels exactly matched "${input}".`,
         {
           labels: labels.map((label) => ({ id: label.id, name: label.name })),
-          nextSteps: ['Run `argus linear team labels --team <key-or-id> --json` and retry by id.']
+          nextSteps: ['Run `luactl linear team labels --team <key-or-id> --json` and retry by id.']
         }
       )
     })
@@ -34858,7 +34858,7 @@ export class OrcaRuntimeService {
           'The reply target is not a comment on this issue.',
           {
             nextSteps: [
-              'Run `argus linear issue <id> --comments --json` to list valid comment ids.'
+              'Run `luactl linear issue <id> --comments --json` to list valid comment ids.'
             ]
           }
         )
@@ -34932,7 +34932,7 @@ export class OrcaRuntimeService {
     }
     if (isLinearAuthError(error)) {
       return linearError('linear_auth_expired', 'Linear authentication expired.', {
-        nextSteps: ['Reconnect Linear from Argus settings.']
+        nextSteps: ['Reconnect Linear from Lua settings.']
       })
     }
     return linearError(classifyLinearError(error), linearMessage(error))
@@ -35240,7 +35240,7 @@ export class OrcaRuntimeService {
     }
     if (!teamInput) {
       throw linearError('linear_team_required', 'Pass --team or create under a parent issue.', {
-        nextSteps: ['Run `argus linear create --team <key> ...` or use --parent-current.']
+        nextSteps: ['Run `luactl linear create --team <key> ...` or use --parent-current.']
       })
     }
 
@@ -35254,7 +35254,7 @@ export class OrcaRuntimeService {
     }
     if (teams.length === 0 && (getLinearStatus().workspaces?.length ?? 0) === 0) {
       throw linearError('linear_not_connected', 'Linear is not connected.', {
-        nextSteps: ['Connect Linear from Argus settings, then retry the issue create.']
+        nextSteps: ['Connect Linear from Lua settings, then retry the issue create.']
       })
     }
     const matches = teams.filter(
@@ -35426,7 +35426,7 @@ export class OrcaRuntimeService {
     const pinned =
       verb === 'create'
         ? [
-            'argus linear create',
+            'luactl linear create',
             `--workspace=${this.commandToken(workspaceId, 'WORKSPACE_ID')}`,
             `--write-id=${this.commandToken(writeId, 'WRITE_ID')}`,
             '--title TITLE_HERE',
@@ -35440,7 +35440,7 @@ export class OrcaRuntimeService {
             ).concat(this.linearCreateFieldRetryTokens(extra.createFields))
           ].join(' ')
         : [
-            `argus linear ${verb === 'attach' ? 'attach' : 'comment add'}`,
+            `luactl linear ${verb === 'attach' ? 'attach' : 'comment add'}`,
             this.commandToken(target?.issue.identifier ?? '', 'ISSUE_ID'),
             `--workspace=${this.commandToken(workspaceId, 'WORKSPACE_ID')}`,
             `--write-id=${this.commandToken(writeId, 'WRITE_ID')}`,
@@ -35459,7 +35459,7 @@ export class OrcaRuntimeService {
           : ''
     return linearError(
       'linear_write_unconfirmed',
-      'Linear may have applied the write, but Argus could not confirm it.',
+      'Linear may have applied the write, but Lua could not confirm it.',
       {
         writeId,
         workspaceId,

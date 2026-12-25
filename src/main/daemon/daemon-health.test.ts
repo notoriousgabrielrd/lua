@@ -364,16 +364,14 @@ describe('startTimeMatches', () => {
 describe('parseWindowsProcessIdentityJson', () => {
   it('parses command line and start time from the CIM query output', () => {
     expect(
-      parseWindowsProcessIdentityJson(
-        '{"cmd":"Argus.exe daemon-entry.js","start":1700000000000}\r\n'
-      )
-    ).toEqual({ commandLine: 'Argus.exe daemon-entry.js', startedAtMs: 1_700_000_000_000 })
+      parseWindowsProcessIdentityJson('{"cmd":"Lua.exe daemon-entry.js","start":1700000000000}\r\n')
+    ).toEqual({ commandLine: 'Lua.exe daemon-entry.js', startedAtMs: 1_700_000_000_000 })
   })
 
   it('returns a null start time when CreationDate was unavailable', () => {
     expect(
-      parseWindowsProcessIdentityJson('{"cmd":"Argus.exe daemon-entry.js","start":null}')
-    ).toEqual({ commandLine: 'Argus.exe daemon-entry.js', startedAtMs: null })
+      parseWindowsProcessIdentityJson('{"cmd":"Lua.exe daemon-entry.js","start":null}')
+    ).toEqual({ commandLine: 'Lua.exe daemon-entry.js', startedAtMs: null })
   })
 
   it('returns null for a missing process or inaccessible command line', () => {

@@ -39,9 +39,9 @@ function matchesRemoteCommand(commandPath: string[], ...command: string[]): bool
   )
 }
 
-const LINEAR_HELP = `argus linear
+const LINEAR_HELP = `luactl linear
 
-Usage: argus linear <command> [options]
+Usage: luactl linear <command> [options]
 
 Commands:
   save-issue         Create or update a Linear issue
@@ -72,11 +72,11 @@ Commands:
   attach             Attach a link to a Linear issue
   create             Create a Linear issue
 
-Run \`argus linear <command> --help\` for command-specific usage.`
+Run \`luactl linear <command> --help\` for command-specific usage.`
 
-const LINEAR_ISSUE_HELP = `argus linear issue
+const LINEAR_ISSUE_HELP = `luactl linear issue
 
-Usage: argus linear issue [<id>] [--current] [--comments] [--children] [--depth <n>] [--attachments] [--relations] [--activity] [--full] [--workspace <id>] [--json]
+Usage: luactl linear issue [<id>] [--current] [--comments] [--children] [--depth <n>] [--attachments] [--relations] [--activity] [--full] [--workspace <id>] [--json]
 
 Read Linear issue context for agents
 
@@ -85,7 +85,7 @@ Options:
   --json                 Emit machine-readable JSON
   --pairing-code
   --environment
-  --current              Use the current Argus worktree linked Linear issue
+  --current              Use the current Lua worktree linked Linear issue
   --comments             Include threaded Linear comments
   --children             Include recursive child issues
   --depth <n>            Child issue depth for --children/--full
@@ -97,19 +97,19 @@ Options:
   --id <id>             Linear issue key, id, or URL
 
 Examples:
-  $ argus linear issue ENG-123
-  $ argus linear issue --current --comments
-  $ argus linear issue https://linear.app/acme/issue/ENG-123 --full --json`
+  $ luactl linear issue ENG-123
+  $ luactl linear issue --current --comments
+  $ luactl linear issue https://linear.app/acme/issue/ENG-123 --full --json`
 
-const LINEAR_MCP_ISSUE_LIST_HELP = `argus linear list-issues
+const LINEAR_MCP_ISSUE_LIST_HELP = `luactl linear list-issues
 
-Usage: argus linear list-issues [--team <team>] [--cycle <cycle>] [--label <label>] [--limit <n>] [--query <text>] [--state <state>] [--cursor <cursor>] [--order-by createdAt|updatedAt] [--project <project>] [--release <release>] [--assignee <user|me|null>] [--delegate <user|me|null>] [--parent-id <issue|null>] [--priority <0-4>] [--created-at <datetime|duration>] [--updated-at <datetime|duration>] [--include-archived] [--workspace <id>|all] [--json]
+Usage: luactl linear list-issues [--team <team>] [--cycle <cycle>] [--label <label>] [--limit <n>] [--query <text>] [--state <state>] [--cursor <cursor>] [--order-by createdAt|updatedAt] [--project <project>] [--release <release>] [--assignee <user|me|null>] [--delegate <user|me|null>] [--parent-id <issue|null>] [--priority <0-4>] [--created-at <datetime|duration>] [--updated-at <datetime|duration>] [--include-archived] [--workspace <id>|all] [--json]
 
 List Linear issues with MCP-compatible filters and cursor pagination`
 
-const LINEAR_SEARCH_HELP = `argus linear search
+const LINEAR_SEARCH_HELP = `luactl linear search
 
-Usage: argus linear search <query> [--limit <n>] [--workspace <id>|all] [--json]
+Usage: luactl linear search <query> [--limit <n>] [--workspace <id>|all] [--json]
 
 Search connected Linear workspaces
 
@@ -123,41 +123,41 @@ Options:
   --query <text>        Text to search across Linear issues
 
 Examples:
-  $ argus linear search "auth bug"
-  $ argus linear search ENG --workspace all --json`
+  $ luactl linear search "auth bug"
+  $ luactl linear search ENG --workspace all --json`
 
-const LINEAR_TEAM_LIST_HELP = `argus linear team list
+const LINEAR_TEAM_LIST_HELP = `luactl linear team list
 
-Usage: argus linear team list [--workspace <id>|all] [--json]
+Usage: luactl linear team list [--workspace <id>|all] [--json]
 
 List connected Linear teams`
 
-const LINEAR_TEAM_MEMBERS_HELP = `argus linear team members
+const LINEAR_TEAM_MEMBERS_HELP = `luactl linear team members
 
-Usage: argus linear team members --team <key|id> [--workspace <id>] [--json]
+Usage: luactl linear team members --team <key|id> [--workspace <id>] [--json]
 
 List Linear team members`
 
-const LINEAR_TEAM_STATES_HELP = `argus linear team states
+const LINEAR_TEAM_STATES_HELP = `luactl linear team states
 
-Usage: argus linear team states --team <key|id> [--workspace <id>] [--json]
+Usage: luactl linear team states --team <key|id> [--workspace <id>] [--json]
 
 List Linear team workflow states`
 
-const LINEAR_TEAM_LABELS_HELP = `argus linear team labels
+const LINEAR_TEAM_LABELS_HELP = `luactl linear team labels
 
-Usage: argus linear team labels --team <key|id> [--workspace <id>] [--json]
+Usage: luactl linear team labels --team <key|id> [--workspace <id>] [--json]
 
 List Linear team labels`
 
-const LINEAR_PROJECT_LIST_HELP = `argus linear project list
+const LINEAR_PROJECT_LIST_HELP = `luactl linear project list
 
-Usage: argus linear project list [--query <text>] [--limit <n>] [--workspace <id>|all] [--json]
+Usage: luactl linear project list [--query <text>] [--limit <n>] [--workspace <id>|all] [--json]
 
 List connected Linear projects`
 
-const LINEAR_LIST_HELP = `argus linear list
+const LINEAR_LIST_HELP = `luactl linear list
 
-Usage: argus linear list [--filter assigned|created|all|completed|open] [--team <key|id>] [--limit <n>] [--workspace <id>|all] [--json]
+Usage: luactl linear list [--filter assigned|created|all|completed|open] [--team <key|id>] [--limit <n>] [--workspace <id>|all] [--json]
 
 List Linear issues`

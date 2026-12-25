@@ -5,11 +5,11 @@ export const INTROSPECTION_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['agent-context'],
     summary: 'Print the machine-readable command schema for agents',
-    usage: 'argus agent-context [--json]',
+    usage: 'luactl agent-context [--json]',
     allowedFlags: [...GLOBAL_FLAGS],
     notes: [
-      'Pure local read of the command registry — works without a running Argus app, so it is safe over SSH and in headless contexts.'
+      'Pure local read of the command registry — works without a running Lua app, so it is safe over SSH and in headless contexts.'
     ],
-    examples: ['argus agent-context --json']
+    examples: ['luactl agent-context --json']
   }
 ]

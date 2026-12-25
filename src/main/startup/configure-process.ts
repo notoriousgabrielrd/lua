@@ -4,6 +4,11 @@ import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { getVersionManagerBinPaths } from '../codex-cli/command'
 import { getMainE2EConfig } from '../e2e-config'
+import {
+  adoptLegacyUserDataDir,
+  LEGACY_DEV_USER_DATA_DIR_NAMES,
+  LEGACY_PACKAGED_USER_DATA_DIR_NAMES
+} from './legacy-user-data-adoption'
 
 const DEV_PARENT_SHUTDOWN_GRACE_MS = 3000
 const HTTP1_COMPATIBILITY_ENV_VAR = 'ORCA_DISABLE_HTTP2'
@@ -158,6 +163,14 @@ export function configureDevUserDataPath(isDev: boolean): void {
   }
 
   if (!isDev) {
+    const adoption = adoptLegacyUserDataDir(
+      app.getPath('userData'),
+      LEGACY_PACKAGED_USER_DATA_DIR_NAMES
+    )
+    if (adoption.outcome === 'legacy-in-use' || adoption.outcome === 'rename-failed') {
+      // Why: an empty profile beside the real one looks like data loss; stay on the old directory until it can move.
+      app.setPath('userData', adoption.userDataPath)
+    }
     return
   }
   const overrideUserDataPath = process.env.ORCA_DEV_USER_DATA_PATH
@@ -167,7 +180,11 @@ export function configureDevUserDataPath(isDev: boolean): void {
     return
   }
   // Why: without a dev-only path, pnpm dev overwrites the packaged app's runtime pointer under userData and breaks the orca CLI.
-  app.setPath('userData', join(app.getPath('appData'), 'argus-dev'))
+  const adoption = adoptLegacyUserDataDir(
+    join(app.getPath('appData'), 'lua-dev'),
+    LEGACY_DEV_USER_DATA_DIR_NAMES
+  )
+  app.setPath('userData', adoption.userDataPath)
 }
 
 function areSameE2EHomePath(left: string, right: string): boolean {
@@ -231,7 +248,7 @@ export function installDevParentWatchdog(isDev: boolean): void {
 
     if (parentPidChanged || parentMissing) {
       clearInterval(timer)
-      // Why: the dev runner spawns Electron without IPC, so on macOS Ctrl+C leaves Argus open; watch the parent PID to couple shutdown.
+      // Why: the dev runner spawns Electron without IPC, so on macOS Ctrl+C leaves Lua open; watch the parent PID to couple shutdown.
       requestDevParentShutdown()
     }
   }, 1000)

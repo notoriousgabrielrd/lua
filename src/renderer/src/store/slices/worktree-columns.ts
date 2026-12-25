@@ -1,7 +1,7 @@
 /**
  * Visible worktree columns — which workspaces are on screen, left to right.
  *
- * Argus renders one workspace at a time, but the renderer has always *mounted* many: every
+ * Lua renders one workspace at a time, but the renderer has always *mounted* many: every
  * mounted worktree gets its own `WorktreeSplitSurface`, stacked with `absolute inset-0`, and
  * only the active one escapes `hidden`. Columns turn that stack into a row.
  *

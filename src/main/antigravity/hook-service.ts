@@ -48,7 +48,7 @@ const ANTIGRAVITY_EVENTS = [
   },
   { eventName: 'Stop', schema: 'direct', windowsWrapperFileName: 'antigravity-stop.cmd' },
   // Why: Antigravity requires PreToolUse hooks to make permission decisions.
-  // Argus's hook is observational, so installing there can block user tools.
+  // Lua's hook is observational, so installing there can block user tools.
   {
     eventName: 'PostToolUse',
     schema: 'tool',

@@ -21,8 +21,8 @@ export default defineConfig({
     // Why: happy-dom drops MutationObserver callbacks on GC; keep them alive like a browser does.
     setupFiles: [
       resolve('config/scripts/happy-dom-mutation-observer-retention.ts'),
-      // Why: re-enable Argus-disabled egress paths so upstream unit suites still run.
-      resolve('config/scripts/argus-upstream-test-env.ts')
+      // Why: re-enable Lua-disabled egress paths so upstream unit suites still run.
+      resolve('config/scripts/lua-upstream-test-env.ts')
     ],
     include: [
       'src/**/*.test.ts',

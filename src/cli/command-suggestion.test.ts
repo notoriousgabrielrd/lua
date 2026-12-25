@@ -12,19 +12,19 @@ const specs: CommandSpec[] = [
     ],
     destructive: true,
     summary: 'Remove a worktree',
-    usage: 'argus worktree rm',
+    usage: 'luactl worktree rm',
     allowedFlags: []
   },
   {
     path: ['worktree', 'list'],
     summary: 'List worktrees',
-    usage: 'argus worktree list',
+    usage: 'luactl worktree list',
     allowedFlags: []
   },
   {
     path: ['terminal', 'send'],
     summary: 'Send input',
-    usage: 'argus terminal send',
+    usage: 'luactl terminal send',
     allowedFlags: []
   },
   {
@@ -33,7 +33,7 @@ const specs: CommandSpec[] = [
     path: ['emulator', 'kill'],
     destructive: true,
     summary: 'Kill the emulator',
-    usage: 'argus emulator kill',
+    usage: 'luactl emulator kill',
     allowedFlags: []
   }
 ]
@@ -118,7 +118,7 @@ describe('unknownCommandData', () => {
     const data = unknownCommandData(specs, ['worktree', 'remov'])
     expect(data.suggestions).toContain('worktree rm')
     expect(data.nextSteps[0]).toContain('Did you mean')
-    expect(data.nextSteps[0]).toContain('argus worktree rm')
+    expect(data.nextSteps[0]).toContain('luactl worktree rm')
   })
 
   it('produces empty nextSteps when nothing is close', () => {

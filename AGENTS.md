@@ -8,19 +8,19 @@ Use the `$electron` skill and Playwright CDP for rendered Orca UI checks. Do not
 
 # Project Agents: Dispatch by Seat, Not by Subagent
 
-`ENGINEER`, `DESIGNER`, and `AUDITOR` are **seats** — Argus terminal panes, each running its
+`ENGINEER`, `DESIGNER`, and `AUDITOR` are **seats** — Lua terminal panes, each running its
 own Claude process. Hand work to a seat with `/seat <NAME> <prompt>`, or directly:
 
 ```
-argus terminal seats --json                       # handle: null means the seat is vacant
-argus terminal send --terminal seat:ENGINEER --text "<request>" --enter --json
-argus terminal read --terminal seat:ENGINEER --json
+luactl terminal seats --json                       # handle: null means the seat is vacant
+luactl terminal send --terminal seat:ENGINEER --text "<request>" --enter --json
+luactl terminal read --terminal seat:ENGINEER --json
 ```
 
 Address the seat, never the handle — handles are runtime-scoped and go stale.
 
-`.claude/agents/*.md` serves two consumers: Argus reads the frontmatter to know a seat
-exists (`src/main/argus/project-agent-definitions.ts`), and Claude Code registers the same
+`.claude/agents/*.md` serves two consumers: Lua reads the frontmatter to know a seat
+exists (`src/main/lua/project-agent-definitions.ts`), and Claude Code registers the same
 file as a subagent type. That makes the `Agent` tool the path of least resistance, and it is
 the wrong one for real work: a subagent runs inside the caller's session, so the caller pays
 for its context, its report inflates the caller on every later turn, and a run that goes off
@@ -62,10 +62,10 @@ Parallel work stays in the **current** worktree — everyone shares one checkout
 Seat the agent in a new pane of this worktree, then address it by seat:
 
 ```text
-argus terminal seats --json
-argus terminal create --worktree active --command "claude" --json
-argus terminal assign --terminal <handle> --seat ENGINEER --json
-argus terminal send --terminal seat:ENGINEER --text "<brief>" --enter --json
+luactl terminal seats --json
+luactl terminal create --worktree active --command "claude" --json
+luactl terminal assign --terminal <handle> --seat ENGINEER --json
+luactl terminal send --terminal seat:ENGINEER --text "<brief>" --enter --json
 ```
 
 `.claude/agents/` (AUDITOR, DESIGNER, ENGINEER) defines the seats. A seat is exclusive per worktree, so `seat:<NAME>` resolves without a handle and survives restarts — never store handles across turns.
@@ -105,16 +105,16 @@ Orca targets macOS, Linux, and Windows. Keep all platform-dependent behavior beh
 
 ## Obsidian Vaults
 
-Argus reads and writes Obsidian vaults as plain Markdown on the host, with no plugin and no
+Lua reads and writes Obsidian vaults as plain Markdown on the host, with no plugin and no
 running Obsidian. Before changing anything under `src/main/obsidian/`, the `obsidian.*` RPC
-methods, or the `argus obsidian` CLI, read
+methods, or the `luactl obsidian` CLI, read
 [`docs/reference/obsidian-integration.md`](./docs/reference/obsidian-integration.md). It owns the
 vault-path safety rules, the index freshness contract, and the checklist for adding a command
 across the CLI, RPC, IPC, and skill surfaces.
 ## Shared tmux Sessions
 
 Panes whose shell attaches to a shared tmux session would mirror each other: one tmux session has a
-single current window, shared by every client. Argus prevents this with a `tmux` PATH shim that puts
+single current window, shared by every client. Lua prevents this with a `tmux` PATH shim that puts
 each pane on its own grouped session. Before touching pane env, PATH shims, or anything that runs
 tmux, read [`docs/reference/tmux-session-isolation.md`](./docs/reference/tmux-session-isolation.md).
 

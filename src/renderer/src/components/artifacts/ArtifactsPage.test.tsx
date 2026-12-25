@@ -335,9 +335,7 @@ describe('ArtifactsPage', () => {
     resolveRefresh()
 
     await waitFor(() =>
-      expect(
-        screen.queryByText('Sign in to Argus again to load artifacts.')
-      ).not.toBeInTheDocument()
+      expect(screen.queryByText('Sign in to Lua again to load artifacts.')).not.toBeInTheDocument()
     )
   })
 
@@ -377,9 +375,7 @@ describe('ArtifactsPage', () => {
     resolveRefresh()
 
     await waitFor(() =>
-      expect(
-        screen.queryByText('Sign in to Argus again to load artifacts.')
-      ).not.toBeInTheDocument()
+      expect(screen.queryByText('Sign in to Lua again to load artifacts.')).not.toBeInTheDocument()
     )
   })
 

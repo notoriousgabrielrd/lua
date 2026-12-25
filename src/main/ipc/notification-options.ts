@@ -35,8 +35,8 @@ export function buildNotificationOptions(args: NotificationDispatchRequest): {
 
   if (args.source === 'test') {
     return {
-      title: 'Argus notifications are on',
-      body: 'This is a test notification from Argus.'
+      title: 'Lua notifications are on',
+      body: 'This is a test notification from Lua.'
     }
   }
 

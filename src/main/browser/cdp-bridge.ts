@@ -1034,7 +1034,7 @@ export class CdpBridge {
     if (tabs.length === 0) {
       throw new BrowserError(
         'browser_no_tab',
-        'No browser tab is open. Use the Argus UI to open a browser tab first.'
+        'No browser tab is open. Use the Lua UI to open a browser tab first.'
       )
     }
     if (tabs.length === 1) {
@@ -1351,7 +1351,7 @@ export class CdpBridge {
     if (!state.snapshotResult) {
       throw new BrowserError(
         'browser_stale_ref',
-        "No snapshot exists for this tab. Run 'argus snapshot' first."
+        "No snapshot exists for this tab. Run 'luactl snapshot' first."
       )
     }
 
@@ -1359,7 +1359,7 @@ export class CdpBridge {
     if (!entry) {
       throw new BrowserError(
         'browser_ref_not_found',
-        `Element ref ${ref} was not found. Run 'argus snapshot' to see available refs.`
+        `Element ref ${ref} was not found. Run 'luactl snapshot' to see available refs.`
       )
     }
 
@@ -1371,7 +1371,7 @@ export class CdpBridge {
         state.navigationId = null
         throw new BrowserError(
           'browser_stale_ref',
-          "The page has navigated since the last snapshot. Run 'argus snapshot' to get fresh refs."
+          "The page has navigated since the last snapshot. Run 'luactl snapshot' to get fresh refs."
         )
       }
     }
@@ -1390,7 +1390,7 @@ export class CdpBridge {
       state.snapshotResult = null
       throw new BrowserError(
         'browser_stale_ref',
-        `Element ${ref} no longer exists in the DOM. Run 'argus snapshot' to get fresh refs.`
+        `Element ${ref} no longer exists in the DOM. Run 'luactl snapshot' to get fresh refs.`
       )
     }
   }

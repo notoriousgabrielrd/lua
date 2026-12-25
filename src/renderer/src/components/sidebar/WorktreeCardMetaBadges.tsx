@@ -102,7 +102,7 @@ export const WorktreeCardMetaBadges = React.forwardRef<
         <MetaIconBadge
           label={translate(
             'auto.components.sidebar.WorktreeCardMeta.cliCreated',
-            'Created by Argus CLI'
+            'Created by Lua CLI'
           )}
         >
           <SquareTerminal className="text-muted-foreground" />

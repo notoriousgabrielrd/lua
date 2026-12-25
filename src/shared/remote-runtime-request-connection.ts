@@ -181,7 +181,7 @@ export class RemoteRuntimeRequestConnection {
     const plaintext = decrypt(frame, sharedKey)
     if (plaintext === null) {
       this.close(
-        invalidRemoteRuntimeResponseError('Remote Argus runtime returned an undecryptable frame.')
+        invalidRemoteRuntimeResponseError('Remote Lua runtime returned an undecryptable frame.')
       )
       return
     }

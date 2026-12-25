@@ -4926,7 +4926,7 @@ export const createEditorSlice: StateCreator<AppState, [], [], EditorSlice> = (s
           showLocalPathOpenBlockedToast()
           return
         }
-        // Why: markdown file:// links need the same user-gesture authorization terminal links get, so external paths (e.g. /tmp screenshots) can open in Argus.
+        // Why: markdown file:// links need the same user-gesture authorization terminal links get, so external paths (e.g. /tmp screenshots) can open in Lua.
         await window.api.fs.authorizeExternalPath({ targetPath: target.absolutePath })
       } else {
         let stats: { isDirectory: boolean }

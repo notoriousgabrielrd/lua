@@ -2091,7 +2091,7 @@ describe('repos:add + repos:clone', () => {
         ? [
             {
               id: 'github:github.acme.test/acme/orca',
-              displayName: 'Argus',
+              displayName: 'Lua',
               providerIdentity: {
                 provider: 'github',
                 owner: 'acme',

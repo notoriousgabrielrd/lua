@@ -3,7 +3,7 @@
  * Ground-truth repro harness for issue #9993: color-scheme (CSI ?997;1n) replies
  * leaking into a child process' stdin under fish.
  *
- * Simulates Argus's terminal pipeline around a REAL fish shell:
+ * Simulates Lua's terminal pipeline around a REAL fish shell:
  *   node-pty  ->  scanMode2031ReplyDecision() (the real scanner from
  *                 src/shared/terminal-color-scheme-protocol.ts)
  *             ->  reply `CSI ?997;1n` written back to the PTY, optionally after

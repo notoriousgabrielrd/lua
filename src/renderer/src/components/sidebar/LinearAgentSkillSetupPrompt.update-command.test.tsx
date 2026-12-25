@@ -59,7 +59,7 @@ function cliStatus(): CliInstallStatus {
     commandPath: null,
     pathDirectory: null,
     pathConfigured: false,
-    launcherPath: '/Applications/Argus.app/Contents/MacOS/Argus',
+    launcherPath: '/Applications/Lua.app/Contents/MacOS/Lua',
     installMethod: null,
     supported: true,
     state: 'not_installed',
@@ -72,14 +72,14 @@ function cliStatus(): CliInstallStatus {
 function discoveredSkill(overrides: Partial<DiscoveredSkill>): DiscoveredSkill {
   return {
     id: 'skill-1',
-    name: 'argus-linear',
+    name: 'luactl-linear',
     description: null,
     providers: ['agent-skills'],
     sourceKind: 'home',
     sourceLabel: 'Agent skills home',
     rootPath: '/Users/test/.agents/skills',
-    directoryPath: '/Users/test/.agents/skills/argus-linear',
-    skillFilePath: '/Users/test/.agents/skills/argus-linear/SKILL.md',
+    directoryPath: '/Users/test/.agents/skills/luactl-linear',
+    skillFilePath: '/Users/test/.agents/skills/luactl-linear/SKILL.md',
     installed: true,
     fileCount: 1,
     updatedAt: null,
@@ -152,12 +152,12 @@ describe('LinearAgentSkillSetupPrompt update command', () => {
   })
 
   it('uses the canonical update command when the canonical Linear skill is installed', async () => {
-    mocks.skillState.skills = [discoveredSkill({ name: 'argus-linear' })]
+    mocks.skillState.skills = [discoveredSkill({ name: 'luactl-linear' })]
 
     await renderPrompt()
 
     expect(mocks.panelProps.at(-1)).toEqual(
-      expect.objectContaining({ installedCommand: 'npx skills update argus-linear --global' })
+      expect.objectContaining({ installedCommand: 'npx skills update luactl-linear --global' })
     )
   })
 
@@ -172,12 +172,12 @@ describe('LinearAgentSkillSetupPrompt update command', () => {
   })
 
   it('prefers the canonical update command when both Linear skill names are installed', async () => {
-    mocks.skillState.skills = [discoveredSkill({ name: 'argus-linear' }), legacyLinearSkillPath()]
+    mocks.skillState.skills = [discoveredSkill({ name: 'luactl-linear' }), legacyLinearSkillPath()]
 
     await renderPrompt()
 
     expect(mocks.panelProps.at(-1)).toEqual(
-      expect.objectContaining({ installedCommand: 'npx skills update argus-linear --global' })
+      expect.objectContaining({ installedCommand: 'npx skills update luactl-linear --global' })
     )
   })
 })

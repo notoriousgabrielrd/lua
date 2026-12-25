@@ -97,7 +97,7 @@ describe('editor autosave changed-on-disk conflict flow', () => {
     openDirtyFile(store, 'typed during save')
     // Why: the combined-Changes reload notification routes through the
     // controller for the saved path — a fresh self-write stamp means the
-    // event is Argus's own echo, not an external change.
+    // event is Lua's own echo, not an external change.
     recordSelfWrite('/repo/file.ts', 'orca save')
 
     const cleanup = attachEditorAutosaveController(store)

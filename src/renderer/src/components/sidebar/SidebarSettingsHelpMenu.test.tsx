@@ -227,9 +227,9 @@ describe('SidebarSettingsHelpMenu', () => {
     expect(html).toContain('Onboarding')
   })
 
-  it('renders Restart Argus by default', () => {
+  it('renders Restart Lua by default', () => {
     const html = renderToStaticMarkup(<SidebarSettingsHelpMenu />)
-    expect(html).toContain('Restart Argus')
+    expect(html).toContain('Restart Lua')
   })
 
   it('renders Docs link', () => {

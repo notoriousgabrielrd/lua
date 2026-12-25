@@ -56,7 +56,7 @@ import {
 const DEFAULT_WS_PORT = 6768
 
 // Why: STA-2370 — the WS listener defaults to loopback so a desktop with no paired device is not
-// reachable from the LAN; it widens to all interfaces only on explicit pairing (or `argus serve`).
+// reachable from the LAN; it widens to all interfaces only on explicit pairing (or `luactl serve`).
 const WS_BIND_HOST_LOOPBACK = '127.0.0.1'
 const WS_BIND_HOST_ALL_INTERFACES = '0.0.0.0'
 
@@ -67,10 +67,10 @@ type OrcaRuntimeRpcServerOptions = {
   platform?: NodeJS.Platform
   enableWebSocket?: boolean
   wsPort?: number
-  // Why: true when the caller pinned a port (`argus serve --port`) so bind order prefers it over a stale STA-1511 fallback (#8535).
+  // Why: true when the caller pinned a port (`luactl serve --port`) so bind order prefers it over a stale STA-1511 fallback (#8535).
   preferPinnedWsPort?: boolean
   // Why: STA-2370 — bind the WS listener to all interfaces at startup instead of loopback-until-paired.
-  // Only `argus serve` (explicit remote opt-in) and E2E set this; the desktop app widens lazily on pairing.
+  // Only `luactl serve` (explicit remote opt-in) and E2E set this; the desktop app widens lazily on pairing.
   exposeNetworkByDefault?: boolean
   webClientRoot?: string
   // Why: test-only overrides for the two constants below; production must not pass these (defaults set by §3.1).
@@ -120,9 +120,9 @@ function pairingUnavailable(
 }
 
 const DEVICE_REGISTRY_UNAVAILABLE_GUIDANCE =
-  'The pairing registry is unavailable. Verify that the Argus data directory is writable.'
+  'The pairing registry is unavailable. Verify that the Lua data directory is writable.'
 const E2EE_KEY_UNAVAILABLE_GUIDANCE =
-  'The E2EE identity is unavailable. Verify that the Argus data directory is writable.'
+  'The E2EE identity is unavailable. Verify that the Lua data directory is writable.'
 
 type MobileRelayPairingProvider = {
   createPairingRelay(
@@ -855,7 +855,7 @@ export class OrcaRuntimeRpcServer {
         available: false,
         reason: 'relay_mint_failed',
         guidance:
-          'Argus Relay could not create a pairing invite. Use LAN (Tailscale or same Wi‑Fi) or retry Relay.',
+          'Lua Relay could not create a pairing invite. Use LAN (Tailscale or same Wi‑Fi) or retry Relay.',
         relayFailure
       }
     }
@@ -864,7 +864,7 @@ export class OrcaRuntimeRpcServer {
       return refuseAutomaticWithoutRelay({
         code: 'relay_provider_unavailable',
         stage: 'provider_missing',
-        message: 'Argus Relay is not available on this desktop'
+        message: 'Lua Relay is not available on this desktop'
       })
     }
     const device = this.deviceRegistry?.getDevice(direct.deviceId)
@@ -1238,7 +1238,7 @@ export class OrcaRuntimeRpcServer {
   }
 
   // Why: STA-2370 — a desktop with no previously-connected device stays on loopback until the user
-  // explicitly pairs; `argus serve`/E2E (exposeNetworkByDefault) and a reconnecting paired device bind wide.
+  // explicitly pairs; `luactl serve`/E2E (exposeNetworkByDefault) and a reconnecting paired device bind wide.
   // A grant minted for "This computer only" is excluded: its client is a browser on this machine, so
   // counting it would republish the runtime on every interface one restart after the user declined that.
   private resolveInitialWebSocketBindHost(): string {

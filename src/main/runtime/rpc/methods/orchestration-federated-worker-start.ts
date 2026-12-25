@@ -293,8 +293,8 @@ function federatedUnknownReceipt(
     effects: [],
     residualResources: [],
     nextCommands: [
-      `argus orchestration worker-show --dispatch ${worker.dispatch_id} --json`,
-      `argus orchestration worker-abandon --dispatch ${worker.dispatch_id} --json`
+      `luactl orchestration worker-show --dispatch ${worker.dispatch_id} --json`,
+      `luactl orchestration worker-abandon --dispatch ${worker.dispatch_id} --json`
     ]
   }
 }

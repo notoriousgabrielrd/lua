@@ -70,7 +70,7 @@ describe('patchPackagedProcessPath', () => {
     const segments = (process.env.PATH ?? '').split(':')
     // Why: issue #829 — ~/.opencode/bin and ~/.vite-plus/bin are the documented
     // fallback install locations for the opencode and Pi CLI install scripts.
-    // Without them on PATH, GUI-launched Argus reports both as "Not installed"
+    // Without them on PATH, GUI-launched Lua reports both as "Not installed"
     // even when `which` resolves them in the user's shell.
     expect(segments).toContain(join('/Users/tester', '.opencode/bin'))
     expect(segments).toContain(join('/Users/tester', '.vite-plus/bin'))
@@ -257,16 +257,16 @@ describe('configureDevUserDataPath', () => {
     expect(app.setPath).toHaveBeenCalledWith('userData', '/tmp/orca-dev-repro')
   })
 
-  it('moves dev runs onto an argus-dev userData path', async () => {
+  it('moves dev runs onto a lua-dev userData path', async () => {
     const { app } = await import('electron')
     const { configureDevUserDataPath } = await import('./configure-process')
 
     delete process.env.ORCA_DEV_USER_DATA_PATH
     configureDevUserDataPath(true)
 
-    // Why: production code uses path.join(app.getPath('appData'), 'argus-dev')
+    // Why: production code uses path.join(app.getPath('appData'), 'lua-dev')
     // which produces platform-specific separators.
-    expect(app.setPath).toHaveBeenCalledWith('userData', join('/tmp/app-data', 'argus-dev'))
+    expect(app.setPath).toHaveBeenCalledWith('userData', join('/tmp/app-data', 'lua-dev'))
   })
 
   it('leaves packaged runs on the default userData path', async () => {

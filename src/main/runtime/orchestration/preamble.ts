@@ -13,7 +13,7 @@ export type PreambleParams = {
   coordinatorHandle: string
   workerHandle: string
   devMode?: boolean
-  // Why the field remains: every host now installs the same `argus` command, but an
+  // Why the field remains: every host now installs the same `luactl` command, but an
   // older peer can still pin a legacy name over RPC.
   cliCommand?: OrchestrationCliCommand
   // Why: populated by the coordinator's dispatch pre-flight (§3.1) only
@@ -29,7 +29,7 @@ export type PreambleParams = {
     recentSubjects: string[]
   }
   // Why: prompt-returning agents should idle after worker_done, while bare
-  // shells have no agent prompt for Argus to reuse.
+  // shells have no agent prompt for Lua to reuse.
   workerKind?: 'prompt-returning-agent' | 'bare-shell'
   // Why: resolved from live pane state at injection time, not from the task, so
   // previews (dispatch --dry-run, dispatch-show --preamble) omit the section
@@ -52,16 +52,16 @@ const HEARTBEAT_INTERVAL_MIN = 5
 const MAX_ROSTER_SEATS = 8
 const MAX_ROSTER_DESCRIPTION = 100
 
-// Why: the dispatch preamble teaches agents about Argus's CLI commands for
+// Why: the dispatch preamble teaches agents about Lua's CLI commands for
 // structured communication. Behavioral rules (body summary, heartbeat cadence,
 // no-AskUserQuestion) live as inline comments above the relevant CLI example,
 // not as a separate prose block — LLM readers anchor on examples and skim
 // trailing prose, so rules must land at the point of use.
 export function buildDispatchPreamble(params: PreambleParams): string {
-  // Why: in dev mode, agents must use argus-dev to connect to the dev runtime's
+  // Why: in dev mode, agents must use luactl-dev to connect to the dev runtime's
   // socket. Without this, agents inside the dev Electron app would call the
-  // production CLI and talk to the wrong Argus instance (Section 6.4).
-  const cli = params.devMode ? 'argus-dev' : (params.cliCommand ?? 'argus')
+  // production CLI and talk to the wrong Lua instance (Section 6.4).
+  const cli = params.devMode ? 'luactl-dev' : (params.cliCommand ?? 'luactl')
   const postDoneInstructions = buildPostWorkerDoneInstructions({
     cli,
     workerKind: params.workerKind ?? 'prompt-returning-agent'
@@ -70,7 +70,7 @@ export function buildDispatchPreamble(params: PreambleParams): string {
     ? ` --dispatch-capability ${params.dispatchCapability}`
     : ''
 
-  const header = `You are working inside Argus, a multi-agent IDE. You are a dispatched worker.
+  const header = `You are working inside Lua, a multi-agent IDE. You are a dispatched worker.
 Your coordinator's terminal handle is: ${params.coordinatorHandle}
 Your task ID is: ${params.taskId}
 
@@ -192,7 +192,7 @@ function buildProjectAgentSection(
     return `  ${agent.seat} — ${trimmed}`
   })
   const remaining = others.length - listed.length
-  const overflow = remaining > 0 ? `\n  …and ${remaining} more: argus terminal seats --json` : ''
+  const overflow = remaining > 0 ? `\n  …and ${remaining} more: luactl terminal seats --json` : ''
 
   return `
 
@@ -225,7 +225,7 @@ do NOT run a sleep/poll loop, and do NOT keep calling
 completion and expects no further output.
 
 Exit the shell after completion. Bare-shell workers have no idle agent
-prompt for Argus to reuse; if the coordinator has more for you it will
+prompt for Lua to reuse; if the coordinator has more for you it will
 dispatch or prompt another worker with a fresh TASK block.`
   }
 

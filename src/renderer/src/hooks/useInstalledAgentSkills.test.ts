@@ -57,7 +57,7 @@ function deferred<T>(): {
 
 describe('hasInstalledAgentSkill', () => {
   it('matches installed skills by summarized name', () => {
-    expect(hasInstalledAgentSkill([skill({ name: 'argus-cli' })], 'argus-cli')).toBe(true)
+    expect(hasInstalledAgentSkill([skill({ name: 'luactl-cli' })], 'luactl-cli')).toBe(true)
   })
 
   it('matches installed skills by directory name when frontmatter has a display name', () => {
@@ -65,18 +65,18 @@ describe('hasInstalledAgentSkill', () => {
       hasInstalledAgentSkill(
         [
           skill({
-            name: 'Argus CLI',
-            directoryPath: 'C:\\Users\\test\\.agents\\skills\\argus-cli'
+            name: 'Lua CLI',
+            directoryPath: 'C:\\Users\\test\\.agents\\skills\\luactl-cli'
           })
         ],
-        'argus-cli'
+        'luactl-cli'
       )
     ).toBe(true)
   })
 
   it('ignores non-installed discovery entries', () => {
     expect(
-      hasInstalledAgentSkill([skill({ name: 'argus-cli', installed: false })], 'argus-cli')
+      hasInstalledAgentSkill([skill({ name: 'luactl-cli', installed: false })], 'luactl-cli')
     ).toBe(false)
   })
 
@@ -85,24 +85,24 @@ describe('hasInstalledAgentSkill', () => {
       hasInstalledAgentSkill(
         [
           skill({
-            name: 'argus-cli',
+            name: 'luactl-cli',
             sourceKind: 'repo',
             sourceLabel: 'Repo test .agents',
             rootPath: '/repo/.agents/skills',
-            directoryPath: '/repo/.agents/skills/argus-cli',
-            skillFilePath: '/repo/.agents/skills/argus-cli/SKILL.md'
+            directoryPath: '/repo/.agents/skills/luactl-cli',
+            skillFilePath: '/repo/.agents/skills/luactl-cli/SKILL.md'
           }),
           skill({
             id: 'skill-2',
-            name: 'argus-cli',
+            name: 'luactl-cli',
             sourceKind: 'plugin',
             sourceLabel: 'Codex plugin cache',
             rootPath: '/Users/test/.codex/plugins/cache',
-            directoryPath: '/Users/test/.codex/plugins/cache/vendor/argus-cli',
-            skillFilePath: '/Users/test/.codex/plugins/cache/vendor/argus-cli/SKILL.md'
+            directoryPath: '/Users/test/.codex/plugins/cache/vendor/luactl-cli',
+            skillFilePath: '/Users/test/.codex/plugins/cache/vendor/luactl-cli/SKILL.md'
           })
         ],
-        'argus-cli',
+        'luactl-cli',
         { sourceKinds: GLOBAL_AGENT_SKILL_SOURCE_KINDS }
       )
     ).toBe(false)
@@ -110,7 +110,7 @@ describe('hasInstalledAgentSkill', () => {
 
   it('counts home skills when matching global installs', () => {
     expect(
-      hasInstalledAgentSkill([skill({ name: 'argus-cli' })], 'argus-cli', {
+      hasInstalledAgentSkill([skill({ name: 'luactl-cli' })], 'luactl-cli', {
         sourceKinds: GLOBAL_AGENT_SKILL_SOURCE_KINDS
       })
     ).toBe(true)
@@ -120,7 +120,7 @@ describe('hasInstalledAgentSkill', () => {
     expect(
       hasInstalledAgentSkillNamed(
         [skill({ name: 'linear-tickets' })],
-        ['argus-linear', 'linear-tickets']
+        ['luactl-linear', 'linear-tickets']
       )
     ).toBe(true)
   })
@@ -134,7 +134,7 @@ describe('hasInstalledAgentSkill', () => {
             directoryPath: '/Users/test/.agents/skills/linear-tickets'
           })
         ],
-        ['argus-linear', 'linear-tickets']
+        ['luactl-linear', 'linear-tickets']
       )
     ).toBe(true)
   })
@@ -145,16 +145,16 @@ describe('hasInstalledAgentSkill', () => {
         [
           skill({
             name: 'Linear Tickets',
-            directoryPath: 'C:\\Users\\test\\.agents\\skills\\argus-linear'
+            directoryPath: 'C:\\Users\\test\\.agents\\skills\\luactl-linear'
           })
         ],
-        ['argus-linear', 'linear-tickets']
+        ['luactl-linear', 'linear-tickets']
       )
     ).toBe(true)
   })
 
   it('keeps aliases opt-in for unrelated single-name checks', () => {
-    expect(hasInstalledAgentSkill([skill({ name: 'linear-tickets' })], 'argus-linear')).toBe(false)
+    expect(hasInstalledAgentSkill([skill({ name: 'linear-tickets' })], 'luactl-linear')).toBe(false)
   })
 })
 
@@ -219,7 +219,7 @@ describe('discoverInstalledAgentSkills', () => {
 
     expect(discover).toHaveBeenCalledTimes(2)
 
-    const freshResult = discoveryResult([skill({ name: 'argus-cli' })])
+    const freshResult = discoveryResult([skill({ name: 'luactl-cli' })])
     secondScan.resolve(freshResult)
     await expect(forcedRefresh).resolves.toBe(freshResult)
   })
@@ -227,7 +227,7 @@ describe('discoverInstalledAgentSkills', () => {
   it('lets completed-scan broadcasts reuse the cached result', async () => {
     const discover = vi
       .fn<() => Promise<SkillDiscoveryResult>>()
-      .mockResolvedValue(discoveryResult([skill({ name: 'argus-linear' })]))
+      .mockResolvedValue(discoveryResult([skill({ name: 'luactl-linear' })]))
     vi.stubGlobal('window', {
       api: { skills: { discover } },
       dispatchEvent: vi.fn(),
@@ -243,7 +243,7 @@ describe('discoverInstalledAgentSkills', () => {
     expect(discover).toHaveBeenCalledTimes(1)
     for (const pending of fromSubscribers) {
       await expect(pending).resolves.toMatchObject({
-        skills: [expect.objectContaining({ name: 'argus-linear' })]
+        skills: [expect.objectContaining({ name: 'luactl-linear' })]
       })
     }
     expect(discover).toHaveBeenCalledTimes(1)

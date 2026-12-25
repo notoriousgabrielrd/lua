@@ -26,12 +26,12 @@ export function OrcaProfileSignOutConfirmDialog({
       <DialogContent className="sm:max-w-[420px]">
         <DialogHeader>
           <DialogTitle>
-            {translate('auto.components.orca.profiles.signout.confirm.title', 'Sign out of Argus?')}
+            {translate('auto.components.orca.profiles.signout.confirm.title', 'Sign out of Lua?')}
           </DialogTitle>
           <DialogDescription>
             {translate(
               'auto.components.orca.profiles.signout.confirm.description',
-              "Artifacts and Argus Relay will be unavailable until you sign in again. Your local projects and worktrees won't be affected."
+              "Artifacts and Lua Relay will be unavailable until you sign in again. Your local projects and worktrees won't be affected."
             )}
           </DialogDescription>
         </DialogHeader>

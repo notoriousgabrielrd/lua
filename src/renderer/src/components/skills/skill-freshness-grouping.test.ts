@@ -31,13 +31,13 @@ function placement(
 
 describe('groupSkillFreshness', () => {
   it('marks an eligible outdated skill as update-available with one location', () => {
-    const groups = groupSkillFreshness([placement('argus-cli')], ['argus-cli'])
+    const groups = groupSkillFreshness([placement('luactl-cli')], ['luactl-cli'])
     expect(groups).toHaveLength(1)
-    expect(groups[0]).toMatchObject({ name: 'argus-cli', status: 'update-available' })
+    expect(groups[0]).toMatchObject({ name: 'luactl-cli', status: 'update-available' })
     expect(groups[0]?.locations).toEqual([
       {
         id: expect.any(String),
-        path: '/home/.agents/skills/argus-cli',
+        path: '/home/.agents/skills/luactl-cli',
         chip: null,
         participatesInGlobalFreshness: true
       }
@@ -47,8 +47,8 @@ describe('groupSkillFreshness', () => {
   it('hides skills whose every copy is current', () => {
     const groups = groupSkillFreshness(
       [
-        placement('argus-cli', { status: 'current' }),
-        placement('argus-cli', { status: 'current', topology: 'provider-alias' })
+        placement('luactl-cli', { status: 'current' }),
+        placement('luactl-cli', { status: 'current', topology: 'provider-alias' })
       ],
       []
     )
@@ -219,8 +219,8 @@ describe('groupSkillFreshness', () => {
   })
 
   it('raises no group when every finding is project-owned', () => {
-    // Argus's updater only passes --global, so a project copy has no remedy; a row here
-    // would claim Argus considered an update it could never perform.
+    // Lua's updater only passes --global, so a project copy has no remedy; a row here
+    // would claim Lua considered an update it could never perform.
     expect(
       groupSkillFreshness(
         [placement('computer-use', { status: 'unrecognized', topology: 'repo-scope' })],

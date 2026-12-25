@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 
 const OUT_COMMONJS_PACKAGE_JSON = `${JSON.stringify(
   {
-    name: 'argus-compiled-output',
+    name: 'lua-compiled-output',
     type: 'commonjs',
     private: true
   },
@@ -27,23 +27,23 @@ export function verifyPackageCliBin({
 } = {}) {
   const packageJsonPath = path.join(projectDir, 'package.json')
   const packageJson = JSON.parse(readFileSync(packageJsonPath, 'utf8'))
-  const binTarget = packageJson.bin?.argus
+  const binTarget = packageJson.bin?.luactl
   if (typeof binTarget !== 'string' || binTarget.length === 0) {
-    throw new Error('package.json must declare bin.argus')
+    throw new Error('package.json must declare bin.luactl')
   }
 
   const binPath = path.resolve(projectDir, binTarget)
   const stats = statSync(binPath)
   if (!stats.isFile()) {
-    throw new Error(`bin.argus target is not a file: ${binTarget}`)
+    throw new Error(`bin.luactl target is not a file: ${binTarget}`)
   }
   if (stats.size === 0) {
-    throw new Error(`bin.argus target is empty: ${binTarget}`)
+    throw new Error(`bin.luactl target is empty: ${binTarget}`)
   }
 
   const content = readFileSync(binPath, 'utf8')
   if (!content.startsWith('#!/usr/bin/env node\n')) {
-    throw new Error(`bin.argus target must start with a Node shebang: ${binTarget}`)
+    throw new Error(`bin.luactl target must start with a Node shebang: ${binTarget}`)
   }
 
   const outPackageJsonPath = path.join(projectDir, 'out', 'package.json')
@@ -73,7 +73,7 @@ export function verifyPackageCliBin({
 
   if (process.platform !== 'win32' && (stats.mode & 0o111) === 0) {
     if (!fixExecutable) {
-      throw new Error(`bin.argus target is not executable: ${binTarget}`)
+      throw new Error(`bin.luactl target is not executable: ${binTarget}`)
     }
     chmodSync(binPath, stats.mode | 0o755)
   }

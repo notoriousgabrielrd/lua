@@ -1,6 +1,6 @@
-// Why: single source of truth for the commit trailer Argus appends when the
-// "Argus Attribution" toggle (`enableGitHubAttribution`) is on. Used by both
+// Why: single source of truth for the commit trailer Lua appends when the
+// "Lua Attribution" toggle (`enableGitHubAttribution`) is on. Used by both
 // the terminal git/gh shim and the AI commit-message generator so the two
 // code paths agree on the exact string.
 
-export const ORCA_GIT_COMMIT_TRAILER = 'Co-authored-by: Argus <help@stably.ai>'
+export const ORCA_GIT_COMMIT_TRAILER = 'Co-authored-by: Lua <help@stably.ai>'

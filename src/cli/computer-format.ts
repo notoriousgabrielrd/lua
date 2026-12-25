@@ -221,7 +221,7 @@ function formatComputerFollowUpCommand(
   target: ComputerActionFollowUpTarget
 ): string {
   const args = [
-    'argus',
+    'luactl',
     'computer',
     'get-app-state',
     '--app',

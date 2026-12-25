@@ -54,7 +54,7 @@ const tree: ObsidianTreeEntry = {
       name: 'Projects',
       type: 'folder',
       noteCount: 1,
-      children: [{ path: 'Projects/Argus.md', name: 'Argus.md', type: 'note' }]
+      children: [{ path: 'Projects/Lua.md', name: 'Lua.md', type: 'note' }]
     },
     {
       path: 'Archive',
@@ -101,9 +101,9 @@ async function render(): Promise<void> {
   await flush()
 }
 
-async function openArgusNote(): Promise<void> {
+async function openLuaNote(): Promise<void> {
   await act(async () => {
-    buttonWithText('Argus')?.click()
+    buttonWithText('Lua')?.click()
   })
   await flush()
 }
@@ -146,13 +146,13 @@ describe('ObsidianPanel folder tree', () => {
 
   it('expands folders that hold notes and collapses them on click', async () => {
     await render()
-    expect(buttonWithText('Argus')).toBeDefined()
+    expect(buttonWithText('Lua')).toBeDefined()
 
     await act(async () => {
       buttonWithText('Projects')?.click()
     })
     await flush()
-    expect(buttonWithText('Argus')).toBeUndefined()
+    expect(buttonWithText('Lua')).toBeUndefined()
   })
 
   it('leaves an empty folder collapsed until it is opened', async () => {
@@ -170,23 +170,23 @@ describe('ObsidianPanel folder tree', () => {
 describe('ObsidianPanel note activation', () => {
   it('hands the clicked note to the main-area view instead of previewing it inline', async () => {
     await render()
-    await openArgusNote()
+    await openLuaNote()
 
     expect(store.openObsidianNote).toHaveBeenCalledWith({
       vaultId: 'vault-1',
       vaultName: 'Personal',
-      notePath: 'Projects/Argus.md'
+      notePath: 'Projects/Lua.md'
     })
     // The sidebar stays a navigator: no inline editor is mounted here.
     expect(container.querySelector('textarea')).toBeNull()
   })
 
   it('marks the note the main area is showing as the selected row', async () => {
-    store.obsidianOpenNote = { notePath: 'Projects/Argus.md' }
+    store.obsidianOpenNote = { notePath: 'Projects/Lua.md' }
     await render()
 
     const row = [...container.querySelectorAll('button')].find((button) =>
-      button.textContent?.includes('Argus')
+      button.textContent?.includes('Lua')
     )
     expect(row?.getAttribute('data-current')).toBe('true')
   })

@@ -70,7 +70,7 @@ describe('OrcaAccountSettingsPane', () => {
     expect(screen.getByText('Ada Lovelace')).toBeInTheDocument()
     expect(screen.getByText('ada@example.com')).toBeInTheDocument()
     expect(screen.getByText('Artifact sharing')).toBeInTheDocument()
-    expect(screen.getByText('Argus Relay')).toBeInTheDocument()
+    expect(screen.getByText('Lua Relay')).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Sign out' }))
     await user.click(screen.getByRole('button', { name: 'Confirm sign out' }))
@@ -84,10 +84,10 @@ describe('OrcaAccountSettingsPane', () => {
 
     expect(
       screen.getByText(
-        'Sign in to extend Argus with cloud features, including Artifacts and Argus Relay.'
+        'Sign in to extend Lua with cloud features, including Artifacts and Lua Relay.'
       )
     ).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Sign in to Argus' }))
+    await user.click(screen.getByRole('button', { name: 'Sign in to Lua' }))
     expect(mocks.connect).toHaveBeenCalledOnce()
   })
 
@@ -96,6 +96,6 @@ describe('OrcaAccountSettingsPane', () => {
     render(<OrcaAccountSettingsPane />)
 
     expect(mocks.fetchAuthStatus).toHaveBeenCalledOnce()
-    expect(screen.getByRole('button', { name: 'Sign in to Argus' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Sign in to Lua' })).toBeDisabled()
   })
 })

@@ -111,7 +111,7 @@ async function readManifestDir(
     return {
       pluginKey,
       rootDir,
-      error: `requires Argus ${manifest.engines.orca} (this is ${hostVersion})`,
+      error: `requires Lua ${manifest.engines.orca} (this is ${hostVersion})`,
       isDev
     }
   }

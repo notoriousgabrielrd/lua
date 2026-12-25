@@ -88,14 +88,14 @@ describe('ChecksPanelReviewHeader', () => {
     expect(markup).not.toContain('⇧⌘+click')
   })
 
-  // Why: with inverting on and Link Routing off the modifier reaches Argus here, so the
-  // hint must name Argus rather than the destination a plain click already uses.
-  it('names Argus when the modifier inverts toward the built-in browser', () => {
-    expect(renderHeader({ modifierHintDestination: 'orca' })).toContain('⇧⌘+click to open in Argus')
+  // Why: with inverting on and Link Routing off the modifier reaches Lua here, so the
+  // hint must name Lua rather than the destination a plain click already uses.
+  it('names Lua when the modifier inverts toward the built-in browser', () => {
+    expect(renderHeader({ modifierHintDestination: 'orca' })).toContain('⇧⌘+click to open in Lua')
 
     vi.stubGlobal('navigator', { userAgent: 'Windows' })
     expect(renderHeader({ modifierHintDestination: 'orca' })).toContain(
-      'Shift+Ctrl+click to open in Argus'
+      'Shift+Ctrl+click to open in Lua'
     )
   })
 

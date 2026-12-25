@@ -10,7 +10,7 @@ export type BrowserPopupEvent = {
   browserPageId: string
   /** Sanitized to origin/host so auth query params never leak into UI state. */
   origin: string
-  /** Whether Argus opened the target in Argus, opened it externally, or blocked it as unsafe. */
+  /** Whether Lua opened the target in Lua, opened it externally, or blocked it as unsafe. */
   action: 'opened-in-orca' | 'opened-external' | 'blocked'
 }
 

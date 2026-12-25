@@ -201,7 +201,7 @@ describe('execution host registry', () => {
                 reconnectAttempt: 1,
                 lastConnectedAt: 123,
                 lastClose: { code: 1006, reason: '' },
-                lastError: 'Remote Argus runtime closed the connection.'
+                lastError: 'Remote Lua runtime closed the connection.'
               }
             }
           }
@@ -291,7 +291,7 @@ describe('execution host registry', () => {
       settings: { activeRuntimeEnvironmentId: null }
     })
 
-    // No live status means no evidence the Argus server is reachable, so it must
+    // No live status means no evidence the Lua server is reachable, so it must
     // read 'disconnected' rather than defaulting to 'available'/"Connected".
     expect(hosts).toMatchObject([
       { id: 'local', health: 'local' },

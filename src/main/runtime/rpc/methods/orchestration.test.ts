@@ -2088,14 +2088,14 @@ describe('orchestration RPC methods', () => {
 
       expect(send).toHaveBeenCalledWith(
         'term_a',
-        expect.stringContaining('argus-dev orchestration send')
+        expect.stringContaining('luactl-dev orchestration send')
       )
     })
 
     it('uses the target pane CLI command for the returned preamble', async () => {
       setup()
       const task = db.createTask({ spec: 'work' })
-      vi.spyOn(runtime, 'getTerminalOrchestrationCliCommand').mockReturnValue('argus')
+      vi.spyOn(runtime, 'getTerminalOrchestrationCliCommand').mockReturnValue('luactl')
 
       const result = (await call('orchestration.dispatch', {
         task: task.id,
@@ -2104,7 +2104,7 @@ describe('orchestration RPC methods', () => {
       })) as { preamble: string }
 
       expect(runtime.getTerminalOrchestrationCliCommand).toHaveBeenCalledWith('term_wsl')
-      expect(result.preamble).toContain('argus orchestration send')
+      expect(result.preamble).toContain('luactl orchestration send')
     })
 
     it('injects preamble through the agent prompt path instead of raw terminal send', async () => {

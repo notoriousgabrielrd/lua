@@ -15,7 +15,7 @@ import { MIN_WORKTREE_COLUMN_RATIO } from '@/store/slices/worktree-columns'
 /**
  * The workspace body: worktree columns side by side, plus the mounted-but-off-screen surfaces.
  *
- * Argus has always mounted every worktree it has visited — each one gets a full
+ * Lua has always mounted every worktree it has visited — each one gets a full
  * `WorktreeSplitSurface`, and only the active one escaped `hidden`. This lays the visible ones
  * out in a row instead of stacking them.
  *

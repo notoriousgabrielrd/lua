@@ -35,7 +35,7 @@ export type QueueWatchdogSweep = {
   reclaimed: readonly { dispatchId: string; taskId: string; dispatchStatus: DispatchStatus }[]
   /** Silent but provably running — the claim is extended by not touching it. */
   alive: readonly string[]
-  /** Silence Argus cannot explain. Left dispatched on purpose; see the rule below. */
+  /** Silence Lua cannot explain. Left dispatched on purpose; see the rule below. */
   unproven: readonly string[]
   restarted: readonly { dispatchId: string; taskId: string; terminalHandle: string }[]
   restartSkipped: readonly { taskId: string; reason: string; detail?: string }[]

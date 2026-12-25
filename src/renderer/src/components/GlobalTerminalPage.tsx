@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Plus, TerminalSquare, X } from 'lucide-react'
 import { useAppStore } from '@/store'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import TerminalPane from '@/components/terminal-pane/TerminalPane'
+import { useGlobalTerminalTabHostOwnership } from '@/components/terminal-pane/global-terminal-tab-host-ownership'
 import { closeTerminalTab } from '@/components/terminal/terminal-tab-actions'
 import { translate } from '@/i18n/i18n'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../shared/constants'
@@ -88,6 +89,16 @@ export default function GlobalTerminalPage(): React.JSX.Element {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- Why: handleNewTab's identity is stable (only depends on createTab), so omitting it avoids a spurious extra dependency entry without changing behavior.
   }, [tabs, cwd, activeTabId])
+
+  // Why: the floating panel renders these same tabs, and two mounted panes for
+  // one tab means two PTYs over one shared layout — see the ownership module.
+  const ownedTabIds = useGlobalTerminalTabHostOwnership(
+    'docked-page',
+    useMemo(
+      () => tabs.map((tab) => ({ id: tab.id, presenting: pageVisible && tab.id === activeTabId })),
+      [tabs, pageVisible, activeTabId]
+    )
+  )
 
   const handleCloseTab = useCallback(
     (tabId: string): void => {
@@ -175,17 +186,19 @@ export default function GlobalTerminalPage(): React.JSX.Element {
                 className={isActive ? 'absolute inset-0' : 'absolute inset-0 hidden'}
                 aria-hidden={!isActive}
               >
-                <TerminalPane
-                  tabId={tab.id}
-                  worktreeId={FLOATING_TERMINAL_WORKTREE_ID}
-                  cwd={cwd}
-                  isActive={isActive}
-                  isVisible={isActive && pageVisible}
-                  onPtyExit={(ptyId) =>
-                    closeTerminalTab(tab.id, { reason: 'pty-exit', lifecyclePtyId: ptyId })
-                  }
-                  onCloseTab={() => handleCloseTab(tab.id)}
-                />
+                {ownedTabIds.has(tab.id) && (
+                  <TerminalPane
+                    tabId={tab.id}
+                    worktreeId={FLOATING_TERMINAL_WORKTREE_ID}
+                    cwd={cwd}
+                    isActive={isActive}
+                    isVisible={isActive && pageVisible}
+                    onPtyExit={(ptyId) =>
+                      closeTerminalTab(tab.id, { reason: 'pty-exit', lifecyclePtyId: ptyId })
+                    }
+                    onCloseTab={() => handleCloseTab(tab.id)}
+                  />
+                )}
               </div>
             )
           })}

@@ -166,7 +166,7 @@ describe('resolveMarkdownPreviewHttpOpenOptions', () => {
     ).toEqual({ worktreeId: 'wt-1', modifierHeld: true, sourceOwner: { kind: 'local' } })
   })
 
-  it('routes a plain Cmd-click through the worktree so it can open in Argus', () => {
+  it('routes a plain Cmd-click through the worktree so it can open in Lua', () => {
     expect(
       resolveMarkdownPreviewHttpOpenOptions(
         { metaKey: true, ctrlKey: false, shiftKey: false },

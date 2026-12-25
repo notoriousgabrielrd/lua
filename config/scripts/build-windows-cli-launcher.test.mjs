@@ -38,14 +38,14 @@ function itWindows(name, test) {
 
 describe('Windows CLI launcher', () => {
   itCrossHost('fails closed when the Windows launcher cannot be compiled on this host', () => {
-    const outputRoot = mkdtempSync(join(tmpdir(), 'argus cross-host launcher '))
+    const outputRoot = mkdtempSync(join(tmpdir(), 'luactl cross-host launcher '))
     try {
       const result = spawnSync(
         process.execPath,
         [
           'config/scripts/build-windows-cli-launcher.mjs',
           '--output',
-          join(outputRoot, 'argus.exe')
+          join(outputRoot, 'luactl.exe')
         ],
         { cwd: projectRoot, encoding: 'utf8' }
       )
@@ -62,7 +62,7 @@ describe('Windows CLI launcher', () => {
     // Why: both ProcessStartInfo env properties copy the process block into a case-insensitive
     // dictionary that throws when the inherited block holds PATH and Path (stablyai/orca#12046).
     const source = readFileSync(
-      join(projectRoot, 'native', 'windows-cli-launcher', 'ArgusCliLauncher.cs'),
+      join(projectRoot, 'native', 'windows-cli-launcher', 'LuaCliLauncher.cs'),
       'utf8'
     )
     const code = source.replace(/^\s*\/\/.*$/gm, '')
@@ -73,14 +73,14 @@ describe('Windows CLI launcher', () => {
   })
 
   itWindows('preserves a multiline argument from PowerShell through the native launcher', () => {
-    const appRoot = mkdtempSync(join(tmpdir(), 'argus cli launcher '))
+    const appRoot = mkdtempSync(join(tmpdir(), 'luactl cli launcher '))
     try {
       const resourcesPath = join(appRoot, 'resources')
-      const launcherPath = join(resourcesPath, 'bin', 'argus.exe')
+      const launcherPath = join(resourcesPath, 'bin', 'luactl.exe')
       const cliPath = join(resourcesPath, 'app.asar.unpacked', 'out', 'cli', 'index.js')
       mkdirSync(join(resourcesPath, 'bin'), { recursive: true })
       mkdirSync(dirname(cliPath), { recursive: true })
-      copyFileSync(process.execPath, join(appRoot, 'Argus.exe'))
+      copyFileSync(process.execPath, join(appRoot, 'Lua.exe'))
       writeFileSync(
         cliPath,
         `process.stdout.write(JSON.stringify({
@@ -132,10 +132,10 @@ describe('Windows CLI launcher', () => {
   })
 
   itWindows('survives an inherited environment block containing PATH and Path', () => {
-    const appRoot = mkdtempSync(join(tmpdir(), 'argus duplicate path launcher '))
+    const appRoot = mkdtempSync(join(tmpdir(), 'luactl duplicate path launcher '))
     try {
       const resourcesPath = join(appRoot, 'resources')
-      const launcherPath = join(resourcesPath, 'bin', 'argus.exe')
+      const launcherPath = join(resourcesPath, 'bin', 'luactl.exe')
       const cliPath = join(resourcesPath, 'app.asar.unpacked', 'out', 'cli', 'index.js')
       const outputPath = join(appRoot, 'child-result.json')
       const harnessSourcePath = join(
@@ -148,7 +148,7 @@ describe('Windows CLI launcher', () => {
       const harnessPath = join(appRoot, 'DuplicatePathLauncher.exe')
       mkdirSync(dirname(launcherPath), { recursive: true })
       mkdirSync(dirname(cliPath), { recursive: true })
-      copyFileSync(process.execPath, join(appRoot, 'Argus.exe'))
+      copyFileSync(process.execPath, join(appRoot, 'Lua.exe'))
       writeFileSync(
         cliPath,
         `require('node:fs').writeFileSync(process.env.ORCA_TEST_OUTPUT, JSON.stringify({

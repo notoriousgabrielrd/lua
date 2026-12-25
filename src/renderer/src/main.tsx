@@ -44,10 +44,10 @@ function RendererRoot(): React.JSX.Element {
     <RecoverableRenderErrorBoundary
       boundaryId="app.root"
       surface="app-root"
-      title={translate('app.recoverableError.rootTitle', 'Argus hit a renderer error.')}
+      title={translate('app.recoverableError.rootTitle', 'Lua hit a renderer error.')}
       description={translate(
         'app.recoverableError.rootDescription',
-        'The app shell could not finish rendering. Retry to remount it, or relaunch Argus if the error persists.'
+        'The app shell could not finish rendering. Retry to remount it, or relaunch Lua if the error persists.'
       )}
     >
       <App />

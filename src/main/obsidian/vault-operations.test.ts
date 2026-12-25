@@ -28,7 +28,7 @@ function write(relative: string, content: string): void {
 }
 
 beforeEach(() => {
-  root = mkdtempSync(path.join(tmpdir(), 'argus-vault-'))
+  root = mkdtempSync(path.join(tmpdir(), 'lua-vault-'))
   vault = {
     id: `test-${path.basename(root)}`,
     name: 'TestVault',
@@ -38,13 +38,10 @@ beforeEach(() => {
     available: true
   }
   write(
-    'Projects/Argus.md',
-    '---\nstatus: open\ntags: [project, active]\n---\n# Argus\nSee [[Notes/Design]] and [[Missing Note]].\n\n## Now\n- ship the vault index\n'
+    'Projects/Lua.md',
+    '---\nstatus: open\ntags: [project, active]\n---\n# Lua\nSee [[Notes/Design]] and [[Missing Note]].\n\n## Now\n- ship the vault index\n'
   )
-  write(
-    'Notes/Design.md',
-    '---\nstatus: done\n---\n# Design\nBacklink to [[Argus]] here.\n#design\n'
-  )
+  write('Notes/Design.md', '---\nstatus: done\n---\n# Design\nBacklink to [[Lua]] here.\n#design\n')
   write('Notes/Scratch.md', 'plain note with the word marmalade\n')
   write('assets/diagram.png', 'binary-ish')
   write('.obsidian/daily-notes.json', JSON.stringify({ format: 'YYYY-MM-DD', folder: 'Daily' }))
@@ -62,7 +59,7 @@ describe('vault index', () => {
     expect([...index.notes.keys()].sort()).toEqual([
       'Notes/Design.md',
       'Notes/Scratch.md',
-      'Projects/Argus.md'
+      'Projects/Lua.md'
     ])
     expect(index.attachments.map((file) => file.path)).toEqual(['assets/diagram.png'])
   })
@@ -70,12 +67,12 @@ describe('vault index', () => {
   it('resolves links into backlinks and counts the dangling ones', () => {
     const index = getVaultIndex(vault)
     expect(index.backlinks.get('Notes/Design.md')?.map((ref) => ref.path)).toEqual([
-      'Projects/Argus.md'
+      'Projects/Lua.md'
     ])
     expect(index.unresolvedLinks).toBe(1)
   })
 
-  it('picks up an edit made outside Argus on the next read', () => {
+  it('picks up an edit made outside Lua on the next read', () => {
     getVaultIndex(vault)
     write('Notes/Scratch.md', '# Renamed by hand\n')
     expect(getVaultIndex(vault).notes.get('Notes/Scratch.md')?.title).toBe('Renamed by hand')
@@ -109,7 +106,7 @@ describe('vault index', () => {
 describe('reading and querying', () => {
   it('filters notes by tag, folder, and frontmatter property', () => {
     expect(listNotes(vault, { tag: ['project'] }).notes.map((note) => note.path)).toEqual([
-      'Projects/Argus.md'
+      'Projects/Lua.md'
     ])
     expect(listNotes(vault, { folder: 'Notes' }).total).toBe(2)
     expect(listNotes(vault, { property: ['status=done'] }).notes[0].path).toBe('Notes/Design.md')
@@ -117,15 +114,15 @@ describe('reading and querying', () => {
   })
 
   it('reads a note by bare name with frontmatter, links, and backlinks', () => {
-    const note = readNote(vault, { selector: 'Argus' })
-    expect(note.path).toBe('Projects/Argus.md')
+    const note = readNote(vault, { selector: 'Lua' })
+    expect(note.path).toBe('Projects/Lua.md')
     expect(note.frontmatter.status).toBe('open')
-    expect(note.content).toContain('# Argus')
+    expect(note.content).toContain('# Lua')
     expect(note.backlinks.map((backlink) => backlink.path)).toEqual(['Notes/Design.md'])
   })
 
   it('reads a single section when asked', () => {
-    expect(readNote(vault, { selector: 'Argus', section: '## Now' }).content).toBe(
+    expect(readNote(vault, { selector: 'Lua', section: '## Now' }).content).toBe(
       '## Now\n- ship the vault index'
     )
   })
@@ -148,11 +145,11 @@ describe('reading and querying', () => {
   })
 
   it('reports outgoing links, backlinks, and dangling links', () => {
-    const report = noteLinkReport(vault, 'Projects/Argus.md')
+    const report = noteLinkReport(vault, 'Projects/Lua.md')
     expect(report.outgoing.map((link) => link.resolvedPath)).toEqual(['Notes/Design.md', null])
     expect(report.unresolved[0].target).toBe('Missing Note')
     expect(unresolvedVaultLinks(vault)).toEqual([
-      { path: 'Projects/Argus.md', target: 'Missing Note', line: 6 }
+      { path: 'Projects/Lua.md', target: 'Missing Note', line: 6 }
     ])
   })
 })
@@ -182,27 +179,27 @@ describe('writing', () => {
 
   it('appends inside one heading section', () => {
     editNote(vault, {
-      selector: 'Argus',
+      selector: 'Lua',
       content: '- and the CLI',
       mode: 'append',
       heading: '## Now'
     })
-    expect(readNote(vault, { selector: 'Argus', section: '## Now' }).content).toBe(
+    expect(readNote(vault, { selector: 'Lua', section: '## Now' }).content).toBe(
       '## Now\n- ship the vault index\n- and the CLI'
     )
   })
 
   it('sets a frontmatter property without touching the body', () => {
-    setNoteProperty(vault, 'Argus', 'status', 'shipped')
-    const note = readNote(vault, { selector: 'Argus' })
+    setNoteProperty(vault, 'Lua', 'status', 'shipped')
+    const note = readNote(vault, { selector: 'Lua' })
     expect(note.frontmatter.status).toBe('shipped')
     expect(note.content).toContain('- ship the vault index')
   })
 
   it('renames a note and rewrites the links that pointed at it', () => {
     const result = renameNote(vault, { selector: 'Notes/Design.md', to: 'Notes/Architecture.md' })
-    expect(result).toMatchObject({ updatedLinks: 1, updatedNotes: ['Projects/Argus.md'] })
-    expect(readFileSync(path.join(root, 'Projects/Argus.md'), 'utf-8')).toContain(
+    expect(result).toMatchObject({ updatedLinks: 1, updatedNotes: ['Projects/Lua.md'] })
+    expect(readFileSync(path.join(root, 'Projects/Lua.md'), 'utf-8')).toContain(
       '[[Notes/Architecture]]'
     )
   })

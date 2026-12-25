@@ -41,7 +41,7 @@ const ISSUE_TYPES = [
   { id: '10146', name: 'Subtarefa', subtask: true }
 ]
 
-describe('argus jira CLI handlers', () => {
+describe('luactl jira CLI handlers', () => {
   const originalEnv = { ...process.env }
 
   beforeEach(() => {
@@ -99,7 +99,11 @@ describe('argus jira CLI handlers', () => {
   })
 
   it('lists the valid issue types when the requested one does not exist', async () => {
-    queueFixtures(callMock, okFixture('req_projects', PROJECTS), okFixture('req_types', ISSUE_TYPES))
+    queueFixtures(
+      callMock,
+      okFixture('req_projects', PROJECTS),
+      okFixture('req_types', ISSUE_TYPES)
+    )
 
     await main(
       ['jira', 'create', '--project', 'AB', '--type', 'Task', '--title', 'Card'],
@@ -125,7 +129,11 @@ describe('argus jira CLI handlers', () => {
   })
 
   it('resolves everything but creates nothing under --dry-run', async () => {
-    queueFixtures(callMock, okFixture('req_projects', PROJECTS), okFixture('req_types', ISSUE_TYPES))
+    queueFixtures(
+      callMock,
+      okFixture('req_projects', PROJECTS),
+      okFixture('req_types', ISSUE_TYPES)
+    )
 
     await main(
       [

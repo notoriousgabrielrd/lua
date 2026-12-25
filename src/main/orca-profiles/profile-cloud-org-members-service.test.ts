@@ -84,7 +84,7 @@ const roster: OrcaOrgMembersRoster = {
   canManageMembers: true
 }
 
-describe('Argus cloud org members service (configured)', () => {
+describe('Lua cloud org members service (configured)', () => {
   beforeEach(() => {
     userDataPath = mkdtempSync(join(tmpdir(), 'orca-org-members-'))
     runWithFreshOrcaCloudSessionMock.mockReset()
@@ -183,7 +183,7 @@ describe('Argus cloud org members service (configured)', () => {
   })
 })
 
-describe('Argus cloud org members service (dev auth)', () => {
+describe('Lua cloud org members service (dev auth)', () => {
   beforeEach(() => {
     userDataPath = mkdtempSync(join(tmpdir(), 'orca-org-members-dev-'))
     runWithFreshOrcaCloudSessionMock.mockReset()

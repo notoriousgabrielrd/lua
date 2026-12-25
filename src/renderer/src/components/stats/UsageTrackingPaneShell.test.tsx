@@ -35,14 +35,14 @@ function renderEnabled({
           label="Scope"
           value="orca"
           options={[
-            { value: 'orca', label: 'Argus worktrees only' },
+            { value: 'orca', label: 'Lua worktrees only' },
             { value: 'all', label: 'All local usage' }
           ]}
           onValueChange={onScopeChange}
         />,
         <div key="range">Range filter</div>
       ]}
-      selectionSummary="Argus worktrees only • Last 7 days"
+      selectionSummary="Lua worktrees only • Last 7 days"
       emptyMessage="No local Codex usage found yet for this scope."
       onEnabledChange={onEnabledChange}
       onRefresh={onRefresh}
@@ -80,7 +80,7 @@ describe('UsageTrackingPaneShell', () => {
 
     expect(screen.getByText('Updated now')).toBeInTheDocument()
     expect(screen.getByText('Share usage')).toBeInTheDocument()
-    expect(screen.getByText('Argus worktrees only • Last 7 days')).toBeInTheDocument()
+    expect(screen.getByText('Lua worktrees only • Last 7 days')).toBeInTheDocument()
     expect(screen.getByText('No local Codex usage found yet for this scope.')).toBeInTheDocument()
     expect(screen.queryByText('Ready content')).not.toBeInTheDocument()
 

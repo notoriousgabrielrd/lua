@@ -1,4 +1,4 @@
-/* eslint-disable max-lines -- Why: canonical transport-agnostic listener; parser, normalizer, per-CLI extractors, and endpoint writer share invariants that must not drift between Argus's main process and the relay. */
+/* eslint-disable max-lines -- Why: canonical transport-agnostic listener; parser, normalizer, per-CLI extractors, and endpoint writer share invariants that must not drift between Lua's main process and the relay. */
 
 // Why: extracted from src/main/agent-hooks/server.ts so the relay can host the same pipeline without Electron — this file must stay on Node builtins and other shared/ modules, or the relay bundle breaks.
 import type { IncomingMessage } from 'node:http'
@@ -126,7 +126,7 @@ export function normalizeClaudePromptId(value: unknown): string | undefined {
   return CLAUDE_PROMPT_ID_RE.test(normalized) ? normalized : undefined
 }
 
-/** Per-listener-instance caches needing per-PTY teardown; Argus's main process and the relay each get their own, never shared. */
+/** Per-listener-instance caches needing per-PTY teardown; Lua's main process and the relay each get their own, never shared. */
 export type HookListenerState = {
   warnedVersions: Set<string>
   warnedEnvs: Set<string>
@@ -327,7 +327,7 @@ export function warnOnHookEnvOrVersionMismatch(
       state.warnedEnvs.add(key)
       console.warn(
         `[agent-hooks] received ${env} hook on ${expectedEnv} server. ` +
-          'Likely a stale terminal from another Argus install.'
+          'Likely a stale terminal from another Lua install.'
       )
     }
   }
@@ -337,7 +337,7 @@ export type AgentHookEventPayload = {
   paneKey: string
   /** Authenticated hook route that produced this event. */
   source?: AgentHookSource
-  /** Ephemeral Argus launch identity stamped into the PTY env for this process. */
+  /** Ephemeral Lua launch identity stamped into the PTY env for this process. */
   launchToken?: string
   tabId?: string
   worktreeId?: string
@@ -2613,7 +2613,7 @@ export function markClaudeLeadTurnInterrupted(state: HookListenerState, paneKey:
   state.claudeActiveSessionCronPaneKeys.delete(paneKey)
 }
 
-/** Rebuild a pane's working roster from a persisted snapshot; live activity confirms a seed, a complete task inventory may reap an unconfirmed one whose finish hook arrived while Argus was offline. */
+/** Rebuild a pane's working roster from a persisted snapshot; live activity confirms a seed, a complete task inventory may reap an unconfirmed one whose finish hook arrived while Lua was offline. */
 export function seedClaudeSubagentRosterFromSnapshots(
   state: HookListenerState,
   paneKey: string,
@@ -2633,7 +2633,7 @@ export function seedClaudeSubagentRosterFromSnapshots(
       startedAt: snapshot.startedAt,
       agentType: snapshot.agentType,
       description: snapshot.description,
-      // Why: the seed can be a phantom (child finished while Argus was down, SubagentStop lost); let a PRESENT background_tasks list omitting the id remove it, not gate the pane 'working' forever.
+      // Why: the seed can be a phantom (child finished while Lua was down, SubagentStop lost); let a PRESENT background_tasks list omitting the id remove it, not gate the pane 'working' forever.
       backgroundTasksAuthoritative: true,
       // Why: an idle parent never emits that list, so the inventory reap alone can strand the seed; mark it for the liveness reap below.
       restoredFromSnapshot: true
@@ -2642,7 +2642,7 @@ export function seedClaudeSubagentRosterFromSnapshots(
 }
 
 /** Reap this pane's unconfirmed restored seeds because no live agent process backs
- *  the pane any more (its PTY died while Argus was down, so no finish hook could
+ *  the pane any more (its PTY died while Lua was down, so no finish hook could
  *  arrive). Callers must have proven the pane is LOCAL-launched — a remote/SSH
  *  agent runs on the far host and can never appear in a local process index.
  *  Returns whether the roster changed. */

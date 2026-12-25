@@ -111,7 +111,7 @@ export function LinearAgentSkillGuide({
             <p className="text-xs text-muted-foreground">
               {translate(
                 'auto.components.settings.LinearAgentSkillGuide.setupConnectBody',
-                'Personal API key so Argus can list issues and open linked workspaces.'
+                'Personal API key so Lua can list issues and open linked workspaces.'
               )}
             </p>
           </div>
@@ -146,7 +146,7 @@ export function LinearAgentSkillGuide({
               <p className="text-xs text-muted-foreground">
                 {translate(
                   'auto.components.settings.LinearAgentSkillGuide.setupSkillBody',
-                  'Gives coding agents /argus-linear for reading, updates, triage, and attaching pull or merge requests.'
+                  'Gives coding agents /luactl-linear for reading, updates, triage, and attaching pull or merge requests.'
                 )}
               </p>
             </div>

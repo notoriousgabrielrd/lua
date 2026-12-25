@@ -41,7 +41,7 @@ const SNAPSHOT = {
       leafId: 'leaf-1',
       parentPaneKey: 'tab-parent:leaf-parent',
       parentWorktreeId: 'parent-worktree-1',
-      repoName: 'Argus',
+      repoName: 'Lua',
       worktreeName: 'Dashboard',
       hostKind: 'ssh',
       executionHostId: 'ssh:build-box',
@@ -63,7 +63,7 @@ const SNAPSHOT = {
     {
       repoId: 'repo-1',
       worktreeId: 'worktree-1',
-      repoName: 'Argus',
+      repoName: 'Lua',
       worktreeName: 'Dashboard',
       parentWorktreeId: 'parent-worktree-1',
       hostKind: 'ssh',
@@ -78,7 +78,7 @@ const SNAPSHOT = {
   ],
   showIdle: false,
   filterOptions: {
-    projects: [{ id: 'repo-1', label: 'Argus' }],
+    projects: [{ id: 'repo-1', label: 'Lua' }],
     workspaceStatuses: [{ id: 'in-review', label: 'In review', color: 'emerald' }]
   }
 } satisfies DashboardSnapshot

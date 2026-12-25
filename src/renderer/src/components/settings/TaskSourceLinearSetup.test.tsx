@@ -27,8 +27,8 @@ vi.mock('./CliSkillRuntimeSetup', () => ({
 
 vi.mock('@/lib/linear-agent-skill-update-command', () => ({
   getLinearAgentSkillUpdateTarget: () => ({
-    command: 'npx skills update argus-linear --global',
-    skillName: 'argus-linear'
+    command: 'npx skills update luactl-linear --global',
+    skillName: 'luactl-linear'
   })
 }))
 

@@ -27,9 +27,10 @@ import {
 } from './windows-user-path-registry'
 
 const execFileAsync = promisify(execFile)
-const DEFAULT_MAC_COMMAND_PATH = '/usr/local/bin/orca'
-const DEV_COMMAND_NAME = 'argus-dev'
-const LINUX_COMMAND_NAME = 'argus'
+const DEFAULT_MAC_COMMAND_PATH = '/usr/local/bin/luactl'
+const DEV_COMMAND_NAME = 'luactl-dev'
+// Why not `lua`: that is the Lua language interpreter on every platform.
+const PACKAGED_COMMAND_NAME = 'luactl'
 const LEGACY_LINUX_COMMAND_NAME = 'orca'
 const DEV_LAUNCHER_DIR = ['cli', 'bin']
 const WINDOWS_PATH_WRITE_TIMEOUT_MS = 5_000
@@ -87,8 +88,7 @@ export class CliInstaller {
       // Why: development builds must not claim the production shell command.
       return DEV_COMMAND_NAME
     }
-    // Why: packaged Linux uses `argus` to avoid shadowing GNOME Orca's /usr/bin/orca.
-    return this.platform === 'linux' ? LINUX_COMMAND_NAME : 'orca'
+    return PACKAGED_COMMAND_NAME
   }
 
   constructor(options: CliInstallerOptions = {}) {
@@ -110,7 +110,7 @@ export class CliInstaller {
     const candidateMacPath = options.defaultMacCommandPath ?? DEFAULT_MAC_COMMAND_PATH
     this.macCommandPath = existsSync(dirname(candidateMacPath))
       ? candidateMacPath
-      : join(this.homePath, '.local', 'bin', 'orca')
+      : join(this.homePath, '.local', 'bin', PACKAGED_COMMAND_NAME)
     this.privilegedRunner = options.privilegedRunner ?? runMacPrivilegedCommand
     this.userPathReader = options.userPathReader ?? readWindowsUserPathRegistry
     this.userPathMutationReader =
@@ -150,7 +150,7 @@ export class CliInstaller {
         this.isLinuxAppImage() && this.appImagePath
           ? `The AppImage file at ${this.appImagePath} is missing. Move it back or re-run CLI registration from the current AppImage location.`
           : this.isPackaged
-            ? 'The bundled CLI launcher is missing from this Argus build.'
+            ? 'The bundled CLI launcher is missing from this Lua build.'
             : 'Development mode uses a generated launcher for validation only.'
       return {
         platform: this.platform,
@@ -229,7 +229,7 @@ export class CliInstaller {
       throw new Error(`Refusing to remove non-Orca command at ${status.commandPath}.`)
     }
     if (status.state === 'stale') {
-      throw new Error(`Refusing to remove a command not owned by Argus at ${status.commandPath}.`)
+      throw new Error(`Refusing to remove a command not owned by Lua at ${status.commandPath}.`)
     }
 
     if (status.installMethod === 'symlink') {
@@ -340,13 +340,7 @@ export class CliInstaller {
         return join(this.homePath, '.local', 'bin', DEV_COMMAND_NAME)
       }
       if (this.platform === 'win32') {
-        return join(
-          this.localAppDataPath,
-          'Programs',
-          'Argus Dev',
-          'bin',
-          `${DEV_COMMAND_NAME}.cmd`
-        )
+        return join(this.localAppDataPath, 'Programs', 'Lua Dev', 'bin', `${DEV_COMMAND_NAME}.cmd`)
       }
     }
 
@@ -356,8 +350,8 @@ export class CliInstaller {
 
     if (this.platform === 'linux') {
       // Why: Linux lacks a privileged global command flow; ~/.local/bin is the least-surprising user-scoped dir.
-      // Why `argus`: GNOME Orca ships /usr/bin/orca, so avoid shadowing that screen reader.
-      return join(this.homePath, '.local', 'bin', LINUX_COMMAND_NAME)
+      // Why `luactl`: GNOME Orca ships /usr/bin/orca, so avoid shadowing that screen reader.
+      return join(this.homePath, '.local', 'bin', PACKAGED_COMMAND_NAME)
     }
 
     if (this.platform === 'win32') {
@@ -503,7 +497,7 @@ export class CliInstaller {
           supported: true,
           state: 'conflict',
           currentTarget: null,
-          detail: `${commandPath} exists but is not an Argus launcher script.`
+          detail: `${commandPath} exists but is not a Lua launcher script.`
         })
       }
 
@@ -530,7 +524,7 @@ export class CliInstaller {
           supported: true,
           state: 'not_installed',
           currentTarget: null,
-          detail: `Register ${commandPath} to use Argus from the terminal.`
+          detail: `Register ${commandPath} to use Lua from the terminal.`
         })
       }
       throw error
@@ -555,7 +549,7 @@ export class CliInstaller {
               supported: true,
               state: 'stale',
               currentTarget: managedTarget,
-              detail: `${commandPath} contains an older Argus launcher.`
+              detail: `${commandPath} contains an older Lua launcher.`
             })
           }
         }
@@ -567,7 +561,7 @@ export class CliInstaller {
           supported: true,
           state: 'conflict',
           currentTarget: null,
-          detail: `${commandPath} exists but is not an Argus symlink.`
+          detail: `${commandPath} exists but is not a Lua symlink.`
         })
       }
 
@@ -587,7 +581,7 @@ export class CliInstaller {
         detail: isInstalled
           ? `Registered at ${commandPath}.`
           : isManagedStaleTarget
-            ? `${commandPath} points to an older Argus launcher.`
+            ? `${commandPath} points to an older Lua launcher.`
             : `${commandPath} points to a non-Orca launcher.`
       })
     } catch (error) {
@@ -599,7 +593,7 @@ export class CliInstaller {
           supported: true,
           state: 'not_installed',
           currentTarget: null,
-          detail: `Register ${commandPath} to use Argus from the terminal.`
+          detail: `Register ${commandPath} to use Lua from the terminal.`
         })
       }
       throw error
@@ -622,7 +616,7 @@ export class CliInstaller {
     }
 
     if (this.platform === 'darwin') {
-      // Why: reclaim symlinks to an older Argus.app launcher, but never replace arbitrary user-owned symlinks.
+      // Why: reclaim symlinks to an older Lua.app launcher, but never replace arbitrary user-owned symlinks.
       return /(?:^|[/\\])[^/\\]+\.app[/\\]Contents[/\\]Resources[/\\]bin[/\\][^/\\]+$/.test(
         resolvedTarget
       )
@@ -647,7 +641,7 @@ export class CliInstaller {
     const siblingDevUserDataPath = `${packagedUserDataPath}-dev`
     const siblingDevLauncherDir = resolve(siblingDevUserDataPath, ...DEV_LAUNCHER_DIR)
 
-    // Why: dev builds generate launchers under the sibling `*-dev` profile; packaged Argus must reclaim that command.
+    // Why: dev builds generate launchers under the sibling `*-dev` profile; packaged Lua must reclaim that command.
     return (
       basename(siblingDevUserDataPath) === `${basename(packagedUserDataPath)}-dev` &&
       isPathInsideOrEqual(siblingDevLauncherDir, resolvedTarget)
@@ -685,7 +679,7 @@ export class CliInstaller {
           supported: true,
           state: 'conflict',
           currentTarget: null,
-          detail: `${commandPath} exists but is not an Argus launcher script.`
+          detail: `${commandPath} exists but is not a Lua launcher script.`
         })
       }
 
@@ -724,7 +718,7 @@ export class CliInstaller {
           supported: true,
           state: 'not_installed',
           currentTarget: null,
-          detail: `Register ${commandPath} to use Argus from Command Prompt or PowerShell.`
+          detail: `Register ${commandPath} to use Lua from Command Prompt or PowerShell.`
         })
       }
       throw error
@@ -797,7 +791,7 @@ export class CliInstaller {
         pathConfigured,
         state: 'not_installed',
         currentTarget: null,
-        detail: `Register ${status.commandPath} to use Argus from Command Prompt or PowerShell.`
+        detail: `Register ${status.commandPath} to use Lua from Command Prompt or PowerShell.`
       }
     }
 
@@ -808,7 +802,7 @@ export class CliInstaller {
         pathConfigured,
         detail:
           pathProbe.detail ??
-          'The Argus launcher exists, but Argus could not check your Windows user PATH.'
+          'The Lua launcher exists, but Lua could not check your Windows user PATH.'
       }
     }
 
@@ -896,8 +890,8 @@ export class CliInstaller {
       }
       const guidance =
         action === 'add'
-          ? `Add this folder to your PATH manually: ${pathDirectory}. Or run Argus as an administrator and try again.`
-          : `Remove this folder from your PATH manually: ${pathDirectory}. Or run Argus as an administrator and try again.`
+          ? `Add this folder to your PATH manually: ${pathDirectory}. Or run Lua as an administrator and try again.`
+          : `Remove this folder from your PATH manually: ${pathDirectory}. Or run Lua as an administrator and try again.`
       throw new Error(
         `Windows blocked updating your user PATH (access denied). This usually means your PATH environment variable is managed by Group Policy or your organization's device management. ${guidance}`,
         { cause: error }
@@ -1014,7 +1008,7 @@ function extractManagedUnixLauncherTarget(content: string): string | null {
     return null
   }
 
-  // Why: only Argus's compiled CLI entrypoints count as managed; arbitrary Electron-launching scripts stay conflicts.
+  // Why: only Lua's compiled CLI entrypoints count as managed; arbitrary Electron-launching scripts stay conflicts.
   return /(?:^|[/\\])(?:out|app\.asar\.unpacked[/\\]out)[/\\]cli[/\\]index\.js$/.test(cliPath)
     ? cliPath
     : null
@@ -1211,13 +1205,13 @@ export function getBundledLauncherPath(
   resourcesPath: string
 ): string | null {
   if (platform === 'darwin') {
-    return join(resourcesPath, 'bin', 'orca')
+    return join(resourcesPath, 'bin', PACKAGED_COMMAND_NAME)
   }
   if (platform === 'linux') {
-    return join(resourcesPath, 'bin', LINUX_COMMAND_NAME)
+    return join(resourcesPath, 'bin', PACKAGED_COMMAND_NAME)
   }
   if (platform === 'win32') {
-    return join(resourcesPath, 'bin', 'orca.exe')
+    return join(resourcesPath, 'bin', `${PACKAGED_COMMAND_NAME}.exe`)
   }
   return null
 }

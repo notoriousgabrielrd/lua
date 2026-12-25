@@ -72,7 +72,7 @@ describe('worker transcript wire bounds', () => {
             type: 'tool-call',
             name: 'exec_command',
             input: {
-              cmd: `argus orchestration send --dispatch-capability ${capability}`,
+              cmd: `luactl orchestration send --dispatch-capability ${capability}`,
               [capability]: 'secret key'
             }
           },

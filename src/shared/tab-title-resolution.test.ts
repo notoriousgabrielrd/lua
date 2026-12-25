@@ -131,7 +131,7 @@ describe('tab title resolution', () => {
         {
           customTitle: null,
           aiVaultTitle,
-          generatedTitle: 'Argus generated',
+          generatedTitle: 'Lua generated',
           title: 'OC | OpenCode native'
         },
         true
@@ -139,10 +139,10 @@ describe('tab title resolution', () => {
     ).toBe('OC | OpenCode native')
     expect(
       resolveTerminalTabTitle(
-        { customTitle: null, generatedTitle: 'Argus generated', title: '⠋ albacore' },
+        { customTitle: null, generatedTitle: 'Lua generated', title: '⠋ albacore' },
         true
       )
-    ).toBe('Argus generated')
+    ).toBe('Lua generated')
   })
 
   it('uses the same priority for unified tab labels', () => {

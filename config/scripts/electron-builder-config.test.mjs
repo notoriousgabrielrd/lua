@@ -92,8 +92,8 @@ describe('electron-builder config', () => {
     expect(electronBuilderConfig.mac.extraResources).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          from: 'native/computer-use-macos/.build/release/Argus Computer Use.app',
-          to: 'Argus Computer Use.app'
+          from: 'native/computer-use-macos/.build/release/Lua Computer Use.app',
+          to: 'Lua Computer Use.app'
         })
       ])
     )
@@ -112,18 +112,18 @@ describe('electron-builder config', () => {
           to: 'computer-use-windows/runtime.ps1'
         }),
         expect.objectContaining({
-          from: 'native/windows-cli-launcher/.build/argus.exe',
-          to: 'bin/argus.exe'
+          from: 'native/windows-cli-launcher/.build/luactl.exe',
+          to: 'bin/luactl.exe'
         })
       ])
     )
   })
 
   // Why: the Windows CLI shim is delivered only via extraResources to
-  // resources/bin/argus.cmd (beside the native resources/bin/argus.exe). If the
+  // resources/bin/luactl.cmd (beside the native resources/bin/luactl.exe). If the
   // source tree is also packed into app.asar it gets extracted by
-  // asarUnpack:['resources/**'] to app.asar.unpacked/resources/win32/bin/argus.cmd,
-  // a duplicate with no adjacent argus.exe that fails to launch (#7351).
+  // asarUnpack:['resources/**'] to app.asar.unpacked/resources/win32/bin/luactl.cmd,
+  // a duplicate with no adjacent luactl.exe that fails to launch (#7351).
   it('keeps the Windows CLI shim source tree out of app.asar', () => {
     expect(electronBuilderConfig.files).toEqual(
       expect.arrayContaining(['!resources/win32{,/**/*}'])
@@ -132,8 +132,8 @@ describe('electron-builder config', () => {
     expect(electronBuilderConfig.win.extraResources).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          from: 'resources/win32/bin/argus.cmd',
-          to: 'bin/argus.cmd'
+          from: 'resources/win32/bin/luactl.cmd',
+          to: 'bin/luactl.cmd'
         })
       ])
     )
@@ -208,16 +208,16 @@ describe('electron-builder config', () => {
   })
 
   it('matches the Linux desktop entry to Electron window class', () => {
-    expect(electronBuilderConfig.linux.desktop.entry.StartupWMClass).toBe('argus')
+    expect(electronBuilderConfig.linux.desktop.entry.StartupWMClass).toBe('lua-desktop')
   })
 
   it('uses AppImage and deb as local Linux targets without changing existing artifact names', () => {
     expect(electronBuilderConfig.linux.target).toEqual(['AppImage', 'deb'])
-    expect(electronBuilderConfig.appImage.artifactName).toBe('argus-linux.${ext}')
-    expect(electronBuilderConfig.deb.artifactName).toBe('argus_${version}_${arch}.${ext}')
+    expect(electronBuilderConfig.appImage.artifactName).toBe('lua-linux.${ext}')
+    expect(electronBuilderConfig.deb.artifactName).toBe('lua-desktop_${version}_${arch}.${ext}')
     expect(electronBuilderConfig.rpm).toMatchObject({
-      packageName: 'argus',
-      artifactName: 'argus-${version}.${arch}.${ext}'
+      packageName: 'lua-desktop',
+      artifactName: 'lua-desktop-${version}.${arch}.${ext}'
     })
   })
 
@@ -228,7 +228,7 @@ describe('electron-builder config', () => {
       delete require.cache[configPath]
       process.env.ORCA_LINUX_ARM64_RELEASE = '1'
       expect(require('../electron-builder.config.cjs').appImage.artifactName).toBe(
-        'argus-linux-arm64.${ext}'
+        'lua-linux-arm64.${ext}'
       )
     } finally {
       if (original === undefined) {
@@ -293,7 +293,7 @@ describe('electron-builder config', () => {
     }
   })
 
-  it('uses Argus native rebuild hook instead of electron-builder default rebuild', () => {
+  it('uses Lua native rebuild hook instead of electron-builder default rebuild', () => {
     expect(electronBuilderConfig.beforeBuild).toBe(electronBuilderNativeRebuild)
     expect(electronBuilderConfig.npmRebuild).toBe(true)
   })
@@ -530,7 +530,7 @@ describe('electron-builder config', () => {
       const root = await mkdtemp(join(tmpdir(), 'orca-electron-builder-config-'))
       try {
         const resourcesDir = join(root, 'linux-unpacked', 'resources')
-        const launcherPath = join(resourcesDir, 'bin', 'argus')
+        const launcherPath = join(resourcesDir, 'bin', 'luactl')
         await mkdir(join(resourcesDir, 'bin'), { recursive: true })
         await cp(
           join(process.cwd(), 'resources', 'plugins', 'launch'),
@@ -554,7 +554,7 @@ describe('electron-builder config', () => {
           join(unpackedCliDir, 'index.js'),
           [
             'const args = process.argv.slice(2)',
-            "if (args[1] === 'list') console.log(JSON.stringify({ topics: [{ name: 'argus-cli' }, { name: 'computer-use' }] }))",
+            "if (args[1] === 'list') console.log(JSON.stringify({ topics: [{ name: 'luactl-cli' }, { name: 'computer-use' }] }))",
             "else if (args[1] === 'get') console.log(`---\\nname: ${args[2]}\\n---`)",
             'else console.log(JSON.stringify({ executed: false }))'
           ].join('\n'),

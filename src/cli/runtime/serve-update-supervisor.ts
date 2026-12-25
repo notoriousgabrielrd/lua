@@ -30,7 +30,7 @@ export async function resumeInterruptedServeUpdate(
     await recordServeUpdateHandoffFailure(
       args.handoffPath,
       args.handoff,
-      `Timed out waiting for Argus ${args.handoff.targetVersion} to be installed.`
+      `Timed out waiting for Lua ${args.handoff.targetVersion} to be installed.`
     )
   }
   const child = args.spawnChild(args.executable, args.childArgs, args.spawnOptions)
@@ -88,7 +88,7 @@ export async function superviseForegroundServe(
       await recordServeUpdateHandoffFailure(
         args.handoffPath!,
         handoff,
-        `Timed out waiting for Argus ${handoff.targetVersion} to be installed.`
+        `Timed out waiting for Lua ${handoff.targetVersion} to be installed.`
       )
       expectedHandoff = null
     } else {

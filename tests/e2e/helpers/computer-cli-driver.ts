@@ -95,7 +95,7 @@ export function parseJsonOutput<T>(stdout: string): T {
 
 async function getComputerE2eOrcaDevUserDataPath(): Promise<string> {
   if (!orcaDevUserDataPath) {
-    // Why: the shared argus-dev profile can keep an older runtime alive across
+    // Why: the shared lua-dev profile can keep an older runtime alive across
     // local test runs, making computer-use E2E exercise stale provider code.
     orcaDevUserDataPath = await mkdtemp(join(tmpdir(), 'orca-computer-runtime-'))
   }
@@ -130,7 +130,7 @@ async function waitForOrcaRuntimeReady(): Promise<void> {
   ]
     .filter(Boolean)
     .join(' ')
-  throw new Error(`Argus runtime metadata was not ready at ${metadataPath}.${detail}`)
+  throw new Error(`Lua runtime metadata was not ready at ${metadataPath}.${detail}`)
 }
 
 function delay(ms: number): Promise<void> {
@@ -194,6 +194,6 @@ function isMissingRuntimeMetadataError(args: string[], error: unknown): boolean 
   const message = String((error as { message?: unknown }).message)
   return (
     message.includes('"code": "runtime_unavailable"') &&
-    message.includes('Could not read Argus runtime metadata')
+    message.includes('Could not read Lua runtime metadata')
   )
 }

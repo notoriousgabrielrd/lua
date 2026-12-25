@@ -1526,9 +1526,9 @@ describe('daemon-init: runRestartDaemon (7-step sequence)', () => {
       pid: 101,
       startedAtMs: 1_000_000,
       launchNonce: 'socket-owner',
-      entryPath: '/Applications/Argus 2.app/Contents/out/main/daemon-entry.js',
+      entryPath: '/Applications/Lua 2.app/Contents/out/main/daemon-entry.js',
       appVersion: '9.9.9',
-      spawnerExecPath: '/Applications/Argus 2.app/Contents/MacOS/Argus'
+      spawnerExecPath: '/Applications/Lua 2.app/Contents/MacOS/Lua'
     }
     daemonClientMock.mockImplementationOnce(function MockAdoptionClient() {
       return {
@@ -1560,9 +1560,9 @@ describe('daemon-init: runRestartDaemon (7-step sequence)', () => {
         pid: 101,
         startedAtMs: 1_000_000,
         launchNonce: 'socket-owner',
-        entryPath: '/Applications/Argus 2.app/Contents/out/main/daemon-entry.js',
+        entryPath: '/Applications/Lua 2.app/Contents/out/main/daemon-entry.js',
         appVersion: '9.9.9',
-        spawnerExecPath: '/Applications/Argus 2.app/Contents/MacOS/Argus'
+        spawnerExecPath: '/Applications/Lua 2.app/Contents/MacOS/Lua'
       })
       handle.releaseAdoptionLease?.()
     } finally {

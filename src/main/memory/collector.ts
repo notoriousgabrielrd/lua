@@ -5,7 +5,7 @@
  * Memory dashboard collector.
  *
  * One snapshot covers two sources:
- *   - Argus's own Electron processes, via `app.getAppMetrics()`, bucketed
+ *   - Lua's own Electron processes, via `app.getAppMetrics()`, bucketed
  *     into main / renderer / other.
  *   - Each registered PTY's process subtree, enumerated once from a host-
  *     wide process sweep (PowerShell CIM with a Typeperf fallback on Windows).
@@ -307,7 +307,7 @@ function resolveWorktreeNames(
   repoId: string
   repoName: string
 } {
-  // Argus worktree ids look like `${repoId}::${absolutePath}`.
+  // Lua worktree ids look like `${repoId}::${absolutePath}`.
   const parsed = splitWorktreeIdForFilesystem(worktreeId)
   const repoId = parsed?.repoId ?? worktreeId
   const worktreePath = parsed?.worktreePath ?? ''

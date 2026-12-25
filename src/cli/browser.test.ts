@@ -38,7 +38,7 @@ import { main } from './index'
 import { RuntimeClientError } from './runtime-client'
 import { buildWorktree, okFixture, queueFixtures, worktreeListFixture } from './test-fixtures'
 
-describe('argus cli browser page targeting', () => {
+describe('luactl cli browser page targeting', () => {
   beforeEach(() => {
     callMock.mockReset()
   })
@@ -293,7 +293,7 @@ describe('argus cli browser page targeting', () => {
   })
 })
 
-describe('argus cli browser profile management', () => {
+describe('luactl cli browser profile management', () => {
   beforeEach(() => {
     callMock.mockReset()
   })
@@ -371,7 +371,7 @@ describe('argus cli browser profile management', () => {
   })
 })
 
-describe('argus cli browser tab profiles', () => {
+describe('luactl cli browser tab profiles', () => {
   beforeEach(() => {
     callMock.mockReset()
   })
@@ -566,7 +566,7 @@ describe('argus cli browser tab profiles', () => {
   })
 })
 
-describe('argus cli browser cookies', () => {
+describe('luactl cli browser cookies', () => {
   beforeEach(() => {
     callMock.mockReset()
     process.exitCode = undefined
@@ -641,7 +641,7 @@ describe('argus cli browser cookies', () => {
   })
 })
 
-describe('argus cli browser waits and viewport flags', () => {
+describe('luactl cli browser waits and viewport flags', () => {
   beforeEach(() => {
     callMock.mockReset()
     process.exitCode = undefined
@@ -701,18 +701,15 @@ describe('argus cli browser waits and viewport flags', () => {
     )
   })
 
-  it('does not tell users Argus is down for a generic runtime timeout', async () => {
+  it('does not tell users Lua is down for a generic runtime timeout', async () => {
     callMock.mockRejectedValueOnce(
-      new RuntimeClientError(
-        'runtime_timeout',
-        'Timed out waiting for the Argus runtime to respond.'
-      )
+      new RuntimeClientError('runtime_timeout', 'Timed out waiting for the Lua runtime to respond.')
     )
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
 
     await main(['wait', '--selector', '#ready', '--worktree', 'all'], '/tmp/not-an-orca-worktree')
 
-    expect(errorSpy).toHaveBeenCalledWith('Timed out waiting for the Argus runtime to respond.')
+    expect(errorSpy).toHaveBeenCalledWith('Timed out waiting for the Lua runtime to respond.')
   })
 
   it('passes the mobile viewport flag through to browser.viewport', async () => {

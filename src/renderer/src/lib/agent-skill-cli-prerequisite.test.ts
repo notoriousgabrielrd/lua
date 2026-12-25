@@ -23,7 +23,7 @@ function cliStatus(overrides: Partial<CliInstallStatus> = {}): CliInstallStatus 
     commandPath: '/usr/local/bin/orca',
     pathDirectory: '/usr/local/bin',
     pathConfigured: true,
-    launcherPath: '/Applications/Argus.app/Contents/MacOS/orca',
+    launcherPath: '/Applications/Lua.app/Contents/MacOS/orca',
     installMethod: 'symlink',
     supported: true,
     state: 'installed',
@@ -87,7 +87,7 @@ describe('ensureOrcaCliAvailableForAgentSkillTerminal', () => {
     const initial = cliStatus({
       platform: 'win32',
       pathConfigured: null,
-      detail: 'Argus could not read the Windows user PATH registry value.'
+      detail: 'Lua could not read the Windows user PATH registry value.'
     })
     const install = vi.fn()
     vi.stubGlobal('window', {

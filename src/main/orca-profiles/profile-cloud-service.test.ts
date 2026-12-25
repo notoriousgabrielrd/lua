@@ -102,7 +102,7 @@ function mockSuccessfulConnect(expiresAt = futureExpiresAt()): void {
   } satisfies OrcaCloudSessionExchangeResponse)
 }
 
-describe('Argus cloud profile service', () => {
+describe('Lua cloud profile service', () => {
   beforeEach(() => {
     userDataPath = mkdtempSync(join(tmpdir(), 'orca-cloud-service-'))
     beginOrcaCloudPkceFlowMock.mockReset()
@@ -190,7 +190,7 @@ describe('Argus cloud profile service', () => {
       state: 'unconfigured',
       persistence: 'encrypted',
       cloud: cloudSummary,
-      setupMessage: 'Argus Cloud sign-in is not configured for this build.'
+      setupMessage: 'Lua Cloud sign-in is not configured for this build.'
     })
     expect(getCurrentOrcaProfileAuthStatus(userDataPath).organizations).toBeUndefined()
     expect(getCurrentOrcaProfileAuthStatus(userDataPath).capabilities).toBeUndefined()

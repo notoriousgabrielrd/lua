@@ -64,7 +64,7 @@ describe('ImportedWorktreesVisibilityLine', () => {
     )
     expect(markup).toContain('aria-expanded="false"')
     expect(markup).not.toContain('Imported 4 existing worktrees')
-    expect(markup).not.toContain('Argus found 4 worktrees')
+    expect(markup).not.toContain('Lua found 4 worktrees')
     expect(markup).not.toContain('repo options')
     expect(markup).not.toContain('Reveal')
     expect(markup).not.toContain('Always show')
@@ -86,12 +86,12 @@ describe('ImportedWorktreesVisibilityLine', () => {
       {
         id: 'windows-hidden',
         displayName: 'FeatureX',
-        path: 'C:\\Repos\\Argus\\FeatureX'
+        path: 'C:\\Repos\\Lua\\FeatureX'
       }
     ])
 
-    expect(groups).toMatchObject([{ path: 'C:/Repos/Argus' }])
-    expect(groups[0]?.path).not.toBe('C:\\Repos\\Argus')
+    expect(groups).toMatchObject([{ path: 'C:/Repos/Lua' }])
+    expect(groups[0]?.path).not.toBe('C:\\Repos\\Lua')
   })
 
   it('keeps Windows drive roots as parent path labels', () => {

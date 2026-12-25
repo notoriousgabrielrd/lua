@@ -31,7 +31,7 @@ describe('prepareOrchestrationCheckOutput', () => {
     )
 
     expect(prepared.formatted).toContain(
-      '[Reply: argus orchestration reply --id msg_current --body "..."]'
+      '[Reply: luactl orchestration reply --id msg_current --body "..."]'
     )
     expect(prepared.formatted).not.toContain('--from run:run_adopted')
     expect(prepared.formatted).toContain(

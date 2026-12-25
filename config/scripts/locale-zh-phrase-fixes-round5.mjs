@@ -1,21 +1,21 @@
 // Chinese phrase fixes from high-visibility UI audit round 5.
 export const ZH_PHRASE_FIXES_ROUND5 = [
-  { pattern: /Argus集成开发环境/g, replacement: 'Argus IDE', whenEnIncludes: 'Argus IDE' },
-  { pattern: /Argus第一/g, replacement: 'Argus 优先', whenEnIncludes: 'Argus first' },
-  { pattern: /Argus移动/g, replacement: 'Argus Mobile', whenEnIncludes: 'Argus Mobile' },
-  { pattern: /Argus归属/g, replacement: 'Argus 归因', whenEnIncludes: 'Argus Attribution' },
-  { pattern: /Argus标志/g, replacement: 'Argus 标志', whenEnIncludes: 'Argus logo' },
-  { pattern: /喜欢Argus/g, replacement: '喜欢 Argus', whenEnIncludes: 'Enjoying Argus' },
-  { pattern: /认识Argus/g, replacement: '了解 Argus', whenEnIncludes: 'Get to know Argus' },
-  { pattern: /支持Argus/g, replacement: '支持 Argus', whenEnIncludes: 'Support Argus' },
-  { pattern: /展开Argus/g, replacement: '展开 Argus', whenEnIncludes: 'Expand Argus' },
-  { pattern: /来自Argus/g, replacement: '来自 Argus', whenEnIncludes: 'from Argus' },
+  { pattern: /Lua集成开发环境/g, replacement: 'Lua IDE', whenEnIncludes: 'Lua IDE' },
+  { pattern: /Lua第一/g, replacement: 'Lua 优先', whenEnIncludes: 'Lua first' },
+  { pattern: /Lua移动/g, replacement: 'Lua Mobile', whenEnIncludes: 'Lua Mobile' },
+  { pattern: /Lua归属/g, replacement: 'Lua 归因', whenEnIncludes: 'Lua Attribution' },
+  { pattern: /Lua标志/g, replacement: 'Lua 标志', whenEnIncludes: 'Lua logo' },
+  { pattern: /喜欢Lua/g, replacement: '喜欢 Lua', whenEnIncludes: 'Enjoying Lua' },
+  { pattern: /认识Lua/g, replacement: '了解 Lua', whenEnIncludes: 'Get to know Lua' },
+  { pattern: /支持Lua/g, replacement: '支持 Lua', whenEnIncludes: 'Support Lua' },
+  { pattern: /展开Lua/g, replacement: '展开 Lua', whenEnIncludes: 'Expand Lua' },
+  { pattern: /来自Lua/g, replacement: '来自 Lua', whenEnIncludes: 'from Lua' },
   {
-    pattern: /正在重新启动Argus/g,
-    replacement: '正在重启 Argus',
-    whenEnIncludes: 'Restarting Argus'
+    pattern: /正在重新启动Lua/g,
+    replacement: '正在重启 Lua',
+    whenEnIncludes: 'Restarting Lua'
   },
-  { pattern: /Argus([\u4e00-\u9fff])/g, replacement: 'Argus $1', whenEnIncludes: 'Argus' },
+  { pattern: /Lua([\u4e00-\u9fff])/g, replacement: 'Lua $1', whenEnIncludes: 'Lua' },
   { pattern: /Linear([\u4e00-\u9fff])/g, replacement: 'Linear $1', whenEnIncludes: 'Linear' },
   { pattern: /Codex([\u4e00-\u9fff])/g, replacement: 'Codex $1', whenEnIncludes: 'Codex' },
   { pattern: /Claude([\u4e00-\u9fff])/g, replacement: 'Claude $1', whenEnIncludes: 'Claude' },
@@ -50,8 +50,8 @@ export const ZH_PHRASE_FIXES_ROUND5 = [
     whenEnIncludes: 'actionable issues'
   },
   {
-    pattern: /显示 Argus 移动按钮/g,
-    replacement: '显示 Argus Mobile 按钮',
-    whenEnIncludes: 'Show Argus Mobile Button'
+    pattern: /显示 Lua 移动按钮/g,
+    replacement: '显示 Lua Mobile 按钮',
+    whenEnIncludes: 'Show Lua Mobile Button'
   }
 ]

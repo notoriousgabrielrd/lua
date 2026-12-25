@@ -15,7 +15,7 @@ export function CodingGuideChooser(): React.JSX.Element {
   useCodingGuideSession((state) => state.library)
   const guides = summarizeCodingGuideLibrary(useAppStore.getState())
   const { elementRef, position, onPointerDown } = useDraggablePosition<HTMLElement>(
-    'argus.codingGuide.panelPosition'
+    'lua.codingGuide.panelPosition'
   )
   return (
     <section

@@ -4,7 +4,7 @@ import type { PRComment } from '../../../shared/types'
 /** How a comment group should read in the PR sidebar triage UI. */
 export type PRCommentGroupActionState = 'open' | 'conversation' | 'resolved'
 
-/** Whether Argus knows this thread is still open on the host. */
+/** Whether Lua knows this thread is still open on the host. */
 export function getPRCommentGroupActionState(group: PRCommentGroup): PRCommentGroupActionState {
   const root = getPRCommentGroupRoot(group)
   if (root.isResolved === true) {

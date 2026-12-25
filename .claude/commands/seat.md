@@ -1,7 +1,7 @@
 ---
 description: Send a prompt to a project-agent seat in this worktree, seating a fresh Claude if the seat is empty
 argument-hint: <seat> <prompt>
-allowed-tools: Bash(argus:*), Bash(argus-dev:*)
+allowed-tools: Bash(luactl:*), Bash(luactl-dev:*)
 ---
 
 Deliver a prompt to the project agent named by the first word of `$ARGUMENTS`.
@@ -13,8 +13,8 @@ Arguments: `$ARGUMENTS` — the first whitespace-delimited token is the seat nam
 Resolve once and reuse it for every command below:
 
 - `$ORCA_CLI_COMMAND` if set,
-- else `argus-dev` if `$ORCA_DEV_REPO_ROOT` is set (dev checkout),
-- else `argus`.
+- else `luactl-dev` if `$ORCA_DEV_REPO_ROOT` is set (dev checkout),
+- else `luactl`.
 
 ## 1. Check the seat exists and whether it is staffed
 
@@ -24,7 +24,7 @@ Resolve once and reuse it for every command below:
 
 Match `seats[]` on `seat`. Then:
 
-- **No match** — stop. Report the seat names the workspace defines, plus any `chartOnlyAgents` (those are in the org chart but have no `.claude/agents/*.md`, so they cannot be seated). The fix is a `.md` in the project, not an Argus setting. Do not create anything.
+- **No match** — stop. Report the seat names the workspace defines, plus any `chartOnlyAgents` (those are in the org chart but have no `.claude/agents/*.md`, so they cannot be seated). The fix is a `.md` in the project, not a Lua setting. Do not create anything.
 - **Match with a `handle`** — the seat is staffed. Skip to step 3.
 - **Match with `handle: null`** — the seat is vacant. Go to step 2.
 

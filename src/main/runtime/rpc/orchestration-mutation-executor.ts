@@ -80,7 +80,7 @@ export class OrchestrationMutationExecutor {
             ? {
                 requestId,
                 dispatchId: recovery.dispatchId,
-                recoveryCommand: `argus orchestration worker-show --dispatch ${recovery.dispatchId} --json`
+                recoveryCommand: `luactl orchestration worker-show --dispatch ${recovery.dispatchId} --json`
               }
             : { requestId }
         )

@@ -53,7 +53,7 @@ try {
       '-C',
       projectPath,
       '-c',
-      'user.name=Argus Repro',
+      'user.name=Lua Repro',
       '-c',
       'user.email=orca-repro@example.invalid',
       'commit',

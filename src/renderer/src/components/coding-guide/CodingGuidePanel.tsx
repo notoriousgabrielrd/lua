@@ -170,7 +170,7 @@ function CodingGuideWindow(): React.JSX.Element | null {
   const session = useCodingGuideSession((state) => state.session)
   const setMinimized = useCodingGuideSession((state) => state.setMinimized)
   const { elementRef, position, onPointerDown } = useDraggablePosition<HTMLElement>(
-    'argus.codingGuide.panelPosition'
+    'lua.codingGuide.panelPosition'
   )
   const charsPerSecond = useCodingGuideSession((state) => state.charsPerSecond)
   const autoAdvance = useCodingGuideSession((state) => state.autoAdvance)

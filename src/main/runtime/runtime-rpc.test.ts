@@ -921,7 +921,7 @@ describe('OrcaRuntimeRpcServer', () => {
         relayFailure: {
           code: 'relay_provider_unavailable',
           stage: 'provider_missing',
-          message: 'Argus Relay is not available on this desktop'
+          message: 'Lua Relay is not available on this desktop'
         }
       })
       expect(server.getDeviceRegistry()?.getPendingDevice('mobile')).toBeNull()
@@ -5619,7 +5619,7 @@ describe('OrcaRuntimeRpcServer WebSocket bind host (STA-2370)', () => {
     }
   })
 
-  it('binds all interfaces at startup when exposeNetworkByDefault is set (argus serve)', async () => {
+  it('binds all interfaces at startup when exposeNetworkByDefault is set (luactl serve)', async () => {
     const userDataPath = mkdtempSync(join(tmpdir(), 'orca-runtime-rpc-'))
     const server = new OrcaRuntimeRpcServer({
       runtime: new OrcaRuntimeService(),

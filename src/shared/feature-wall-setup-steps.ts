@@ -32,10 +32,10 @@ export const FEATURE_WALL_SETUP_STEPS: readonly FeatureWallSetupStep[] = [
   },
   {
     id: 'browser',
-    name: "Use Argus's browser",
-    subtitle: "Use Argus's browser",
+    name: "Use Lua's browser",
+    subtitle: "Use Lua's browser",
     description:
-      'Browse your web app without leaving Argus. Grab any element and send its exact source and styles to an agent with one click.'
+      'Browse your web app without leaving Lua. Grab any element and send its exact source and styles to an agent with one click.'
   },
   {
     id: 'notifications',
@@ -51,10 +51,10 @@ export const FEATURE_WALL_SETUP_STEPS: readonly FeatureWallSetupStep[] = [
   },
   {
     id: 'agent-capabilities',
-    name: 'Enable Argus CLI',
-    subtitle: 'Enable Argus CLI',
+    name: 'Enable Lua CLI',
+    subtitle: 'Enable Lua CLI',
     description:
-      'Register the Argus shell command and install agent skills for browser, computer, and orchestration workflows.'
+      'Register the Lua shell command and install agent skills for browser, computer, and orchestration workflows.'
   },
   {
     id: 'task-sources',
@@ -74,7 +74,7 @@ export const FEATURE_WALL_SETUP_STEPS: readonly FeatureWallSetupStep[] = [
     name: 'Start work in multiple repos',
     subtitle: 'Start work in multiple repos',
     description:
-      'Bring your key repos into Argus so you can start agent work without hunting for folders.'
+      'Bring your key repos into Lua so you can start agent work without hunting for folders.'
   }
 ] as const
 

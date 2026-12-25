@@ -43,10 +43,10 @@ describe('parseDaemonPidFile spawnerExecPath', () => {
       serializeDaemonPidFile({
         pid: 123,
         startedAtMs: 1,
-        spawnerExecPath: '/Applications/Argus.app/Contents/MacOS/Argus'
+        spawnerExecPath: '/Applications/Lua.app/Contents/MacOS/Lua'
       })
     )
-    expect(parsed?.spawnerExecPath).toBe('/Applications/Argus.app/Contents/MacOS/Argus')
+    expect(parsed?.spawnerExecPath).toBe('/Applications/Lua.app/Contents/MacOS/Lua')
   })
 
   it('reads legacy records without a spawner exec path as null', () => {
@@ -99,7 +99,7 @@ describe('macOS daemon TCC attribution health', () => {
       return
     }
     await withDaemonLikeProcess(async (writePidFile) => {
-      writePidFile({ spawnerExecPath: join(dir, 'deleted-bundle', 'Argus') })
+      writePidFile({ spawnerExecPath: join(dir, 'deleted-bundle', 'Lua') })
       expect(await getMacDaemonTccAttributionHealth(dir, socketPath, tokenPath, '1.2.3')).toBe(
         'severed'
       )
@@ -111,7 +111,7 @@ describe('macOS daemon TCC attribution health', () => {
       return
     }
     await withDaemonLikeProcess(async (writePidFile) => {
-      const spawnerPath = join(dir, 'Argus')
+      const spawnerPath = join(dir, 'Lua')
       writeFileSync(spawnerPath, '', 'utf8')
       writePidFile({ spawnerExecPath: spawnerPath })
       expect(await getMacDaemonTccAttributionHealth(dir, socketPath, tokenPath, '1.2.3')).toBe(
@@ -125,7 +125,7 @@ describe('macOS daemon TCC attribution health', () => {
       return
     }
     await withDaemonLikeProcess(async (writePidFile) => {
-      const spawnerPath = join(dir, 'Argus')
+      const spawnerPath = join(dir, 'Lua')
       writeFileSync(spawnerPath, '', 'utf8')
       writePidFile({ spawnerExecPath: spawnerPath, appVersion: '1.2.2' })
       expect(await getMacDaemonTccAttributionHealth(dir, socketPath, tokenPath, '1.2.3')).toBe(

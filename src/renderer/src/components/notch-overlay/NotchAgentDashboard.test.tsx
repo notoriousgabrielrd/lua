@@ -75,7 +75,7 @@ describe('NotchAgentDashboard', () => {
 
   it('opens an agent by its row and names the lesser actions', () => {
     render(<NotchAgentDashboard rows={rows} guides={[]} summary={summary} now={0} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Open Cart fix in Argus' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Open Cart fix in Lua' }))
     expect(api.notchOverlay.revealAgent).toHaveBeenCalledWith(
       expect.objectContaining({ tabId: 'tab-b' })
     )

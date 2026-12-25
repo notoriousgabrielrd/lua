@@ -203,9 +203,9 @@ try {
     ['orca (no args)', [], {}],
     ['unknown command', ['no-such-command'], {}],
     ['unknown flag', ['worktree', 'list', '--nope'], {}],
-    ['argus agent-context --json', ['agent-context', '--json'], {}],
-    ['argus status --json', ['status', '--json'], isolated],
-    ['argus worktree list --json', ['worktree', 'list', '--json'], isolated]
+    ['luactl agent-context --json', ['agent-context', '--json'], {}],
+    ['luactl status --json', ['status', '--json'], isolated],
+    ['luactl worktree list --json', ['worktree', 'list', '--json'], isolated]
   ]
 
   // Why: a semantically broken arm that prints nothing would look fastest.

@@ -30,7 +30,7 @@ function createServices(): PluginHostServices {
     resolveActiveWorktreeContext: vi.fn().mockResolvedValue({
       worktreeId: WORKTREE_ID,
       branch: 'main',
-      displayName: 'Argus',
+      displayName: 'Lua',
       path: '/Users/private/orca'
     }),
     listWorktreeTerminals: vi
@@ -151,7 +151,7 @@ describe('plugin host main/relay conformance', () => {
         ok: true,
         value: {
           branch: 'main',
-          displayName: 'Argus',
+          displayName: 'Lua',
           terminals: [{ id: TERMINAL_ID }]
         }
       })

@@ -45,18 +45,18 @@ const INSTALLED_CLI_STATUS: CliInstallStatus = {
   commandPath: '/usr/local/bin/orca',
   pathDirectory: '/usr/local/bin',
   pathConfigured: true,
-  launcherPath: '/Applications/Argus.app/Contents/MacOS/Argus',
+  launcherPath: '/Applications/Lua.app/Contents/MacOS/Lua',
   installMethod: 'symlink',
   supported: true,
   state: 'installed',
-  currentTarget: '/Applications/Argus.app/Contents/MacOS/Argus',
+  currentTarget: '/Applications/Lua.app/Contents/MacOS/Lua',
   unsupportedReason: null,
   detail: null
 }
 
 const GRANTED_COMPUTER_USE_STATUS: ComputerUsePermissionStatusResult = {
   platform: 'darwin',
-  helperAppPath: '/Applications/Argus Computer Use.app',
+  helperAppPath: '/Applications/Lua Computer Use.app',
   helperUnavailableReason: null,
   permissions: [
     { id: 'accessibility', status: 'granted' },
@@ -66,7 +66,7 @@ const GRANTED_COMPUTER_USE_STATUS: ComputerUsePermissionStatusResult = {
 
 const OPENED_COMPUTER_USE_SETUP: ComputerUsePermissionSetupResult = {
   platform: 'darwin',
-  helperAppPath: '/Applications/Argus.app',
+  helperAppPath: '/Applications/Lua.app',
   openedSettings: true,
   launchedHelper: true
 }
@@ -125,7 +125,7 @@ describe('onboarding feature setup runner', () => {
 
     expect(text).toBe(ALL_SKILL_INSTALL_COMMAND)
     expect(text).toBe(
-      'npx skills add https://github.com/notoriousgabrielrd/argus --skill argus-cli --skill computer-use --skill orchestration --skill argus-linear --global'
+      'npx skills add https://github.com/notoriousgabrielrd/lua --skill luactl-cli --skill computer-use --skill orchestration --skill luactl-linear --global'
     )
   })
 
@@ -238,7 +238,7 @@ describe('onboarding feature setup runner', () => {
       getComputerUsePermissionStatus: vi.fn(
         async (): Promise<ComputerUsePermissionStatusResult> => ({
           platform: 'darwin',
-          helperAppPath: '/Applications/Argus Computer Use.app',
+          helperAppPath: '/Applications/Lua Computer Use.app',
           helperUnavailableReason: null,
           permissions: [
             { id: 'accessibility', status: 'not-granted' },
@@ -353,7 +353,7 @@ describe('onboarding feature setup runner', () => {
     const unavailableStatus: ComputerUsePermissionStatusResult = {
       platform: 'darwin',
       helperAppPath: null,
-      helperUnavailableReason: 'Argus Computer Use.app was not found',
+      helperUnavailableReason: 'Lua Computer Use.app was not found',
       permissions: [
         { id: 'accessibility', status: 'not-granted' },
         { id: 'screenshots', status: 'not-granted' }
@@ -374,7 +374,7 @@ describe('onboarding feature setup runner', () => {
     expect(openComputerUsePermissionSetup).not.toHaveBeenCalled()
     expect(result.warnings).toContainEqual({
       featureId: 'computerUse',
-      message: 'Argus Computer Use.app was not found'
+      message: 'Lua Computer Use.app was not found'
     })
   })
 
@@ -411,7 +411,7 @@ describe('onboarding feature setup runner', () => {
       ...INSTALLED_CLI_STATUS,
       platform: 'win32',
       pathConfigured: null,
-      detail: 'Argus could not read the Windows user PATH registry value.'
+      detail: 'Lua could not read the Windows user PATH registry value.'
     }
     const deps = createDeps({ getCliStatus: vi.fn(async () => unknownStatus) })
 

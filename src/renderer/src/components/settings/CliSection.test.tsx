@@ -80,7 +80,7 @@ describe('CliSection project runtime defaults', () => {
   it('exposes freshness only for a resolved local host runtime', () => {
     const settings = getDefaultSettings('/tmp')
     renderToStaticMarkup(<CliSection currentPlatform="darwin" settings={settings} />)
-    expect(capturedPanel.props?.freshnessSkillName).toBe('argus-cli')
+    expect(capturedPanel.props?.freshnessSkillName).toBe('luactl-cli')
 
     capturedPanel.canUseLocalSkillFreshness = false
     renderToStaticMarkup(<CliSection currentPlatform="darwin" settings={settings} />)
@@ -134,7 +134,7 @@ describe('CliSection project runtime defaults', () => {
     await capturedPanel.props?.onBeforeOpenTerminal()
 
     expect(capturedPanel.useInstalledAgentSkill).toHaveBeenCalledWith(
-      'argus-cli',
+      'luactl-cli',
       expect.objectContaining({
         discoveryTarget: { runtime: 'wsl', wslDistro: 'Ubuntu' },
         sourceKinds: ['global']
@@ -155,16 +155,16 @@ describe('CliSection project runtime defaults', () => {
     const getInstallStatus = vi.fn().mockResolvedValue({
       platform: 'win32',
       commandName: 'orca',
-      commandPath: 'C:\\Program Files\\Argus\\resources\\bin\\orca.exe',
-      pathDirectory: 'C:\\Program Files\\Argus\\resources\\bin',
+      commandPath: 'C:\\Program Files\\Lua\\resources\\bin\\orca.exe',
+      pathDirectory: 'C:\\Program Files\\Lua\\resources\\bin',
       pathConfigured: null,
-      launcherPath: 'C:\\Program Files\\Argus\\resources\\bin\\orca.exe',
+      launcherPath: 'C:\\Program Files\\Lua\\resources\\bin\\orca.exe',
       installMethod: 'wrapper',
       supported: true,
       state: 'installed',
-      currentTarget: 'C:\\Program Files\\Argus\\resources\\bin\\orca.exe',
+      currentTarget: 'C:\\Program Files\\Lua\\resources\\bin\\orca.exe',
       unsupportedReason: null,
-      detail: 'Argus could not read the Windows user PATH registry value.'
+      detail: 'Lua could not read the Windows user PATH registry value.'
     })
     Object.assign(window, {
       api: {

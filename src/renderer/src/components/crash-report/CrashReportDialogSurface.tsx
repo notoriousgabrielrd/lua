@@ -44,8 +44,8 @@ function getDialogTitle(report: CrashReportRecord | null): string {
     return 'Report a crash'
   }
   return report && isReactErrorBoundaryReport(report)
-    ? 'Argus hit a recoverable UI error'
-    : 'Argus closed unexpectedly'
+    ? 'Lua hit a recoverable UI error'
+    : 'Lua closed unexpectedly'
 }
 
 function getDialogDescription(report: CrashReportRecord | null): string {
@@ -63,7 +63,7 @@ function getNotesPlaceholder(report: CrashReportRecord | null): string {
   }
   return report && isReactErrorBoundaryReport(report)
     ? 'Optional: what were you doing before this UI error?'
-    : 'Optional: what were you doing before Argus closed?'
+    : 'Optional: what were you doing before Lua closed?'
 }
 
 type CrashReportDialogSurfaceProps = {
@@ -248,7 +248,7 @@ export function CrashReportDialogSurface({
                 <div className="font-medium text-foreground">{formatSummary(report)}</div>
                 <div className="mt-1 text-muted-foreground">
                   {new Date(report.createdAt).toLocaleString()} · {report.platform} {report.arch} ·
-                  {translate('auto.components.crash.report.CrashReportDialog.835037edc9', 'Argus')}{' '}
+                  {translate('auto.components.crash.report.CrashReportDialog.835037edc9', 'Lua')}{' '}
                   {report.appVersion}
                 </div>
               </div>
