@@ -29,7 +29,19 @@ createHelperApp()
 
 function buildUniversalBinary() {
   const builtBinaries = universalTriples.map((triple) => {
-    run('swift', ['build', '-c', 'release', '--package-path', packagePath, '--triple', triple])
+    // Why: Swift 6.4 defaults to the swiftbuild system, which writes every triple to one
+    // shared .build/out directory; the per-triple layout below needs the native one.
+    run('swift', [
+      'build',
+      '--build-system',
+      'native',
+      '-c',
+      'release',
+      '--package-path',
+      packagePath,
+      '--triple',
+      triple
+    ])
     return path.join(packagePath, '.build', triple, 'release', 'orca-computer-use-macos')
   })
   mkdirSync(path.dirname(binaryPath), { recursive: true })
