@@ -80,6 +80,27 @@ describe('adoptLegacyUserDataDir', () => {
     expect(existsSync(legacy)).toBe(true)
   })
 
+  it('stays on the legacy profile while its terminal daemon outlives the app', () => {
+    // The daemon was started with absolute paths into this directory; moving it away
+    // would leave the daemon writing into a second, half-empty profile.
+    mkdirSync(join(legacy, 'daemon'), { recursive: true })
+    writeFileSync(join(legacy, 'daemon', 'daemon-v33.pid'), JSON.stringify({ pid: LIVE_PID }))
+
+    expect(adoptLegacyUserDataDir(current, ['argus'], isLivePid)).toEqual({
+      userDataPath: legacy,
+      outcome: 'legacy-in-use'
+    })
+    expect(existsSync(current)).toBe(false)
+  })
+
+  it('moves a profile whose daemon record is stale', () => {
+    mkdirSync(join(legacy, 'daemon'), { recursive: true })
+    writeFileSync(join(legacy, 'daemon', 'daemon-v33.pid'), JSON.stringify({ pid: 999_999 }))
+
+    expect(adoptLegacyUserDataDir(current, ['argus'], isLivePid).outcome).toBe('adopted')
+    expect(existsSync(join(current, 'daemon', 'daemon-v33.pid'))).toBe(true)
+  })
+
   it('moves a profile whose recorded owner has exited', () => {
     mkdirSync(legacy)
     writeFileSync(join(legacy, 'orca-runtime.json'), JSON.stringify({ pid: 1717 }))

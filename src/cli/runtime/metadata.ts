@@ -7,6 +7,7 @@ import {
   type RuntimeMetadata
 } from '../../shared/runtime-bootstrap'
 import { RuntimeClientError } from './types'
+import { resolvePackagedUserDataDir } from '../../shared/packaged-user-data-dir'
 
 export function readMetadata(userDataPath: string): RuntimeMetadata {
   const metadataPath = getRuntimeMetadataPath(userDataPath)
@@ -51,7 +52,7 @@ export function getDefaultUserDataPath(
     return process.env.ORCA_USER_DATA_PATH
   }
   if (platform === 'darwin') {
-    return join(homeDir, 'Library', 'Application Support', 'lua')
+    return resolvePackagedUserDataDir(join(homeDir, 'Library', 'Application Support'))
   }
   if (platform === 'win32') {
     const appData = process.env.APPDATA
@@ -61,10 +62,10 @@ export function getDefaultUserDataPath(
         'APPDATA is not set, so the Lua runtime metadata path cannot be resolved.'
       )
     }
-    return join(appData, 'lua')
+    return resolvePackagedUserDataDir(appData)
   }
   // Why: the CLI must find the same metadata file Electron writes in packaged
   // runs, so this mirrors Electron's default userData base instead of inventing
   // a CLI-specific config path.
-  return join(process.env.XDG_CONFIG_HOME || join(homeDir, '.config'), 'lua')
+  return resolvePackagedUserDataDir(process.env.XDG_CONFIG_HOME || join(homeDir, '.config'))
 }

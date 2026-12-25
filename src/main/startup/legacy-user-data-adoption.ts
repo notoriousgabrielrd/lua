@@ -1,10 +1,9 @@
-import { existsSync, readFileSync, readlinkSync, renameSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, readlinkSync, renameSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { getRuntimeMetadataPath } from '../../shared/runtime-bootstrap'
 
-// Why: userData is named after the app, so a rename would otherwise open an empty
-// profile beside the real one. Append on every rename; never remove.
-export const LEGACY_PACKAGED_USER_DATA_DIR_NAMES = ['argus'] as const
+export { LEGACY_PACKAGED_USER_DATA_DIR_NAMES } from '../../shared/packaged-user-data-dir'
+// Why: see LEGACY_PACKAGED_USER_DATA_DIR_NAMES. Append on every rename; never remove.
 export const LEGACY_DEV_USER_DATA_DIR_NAMES = ['argus-dev'] as const
 
 export type LegacyUserDataAdoption = {
@@ -44,23 +43,43 @@ function readRuntimeMetadataPid(userDataPath: string): number | null {
   }
 }
 
-// Why two signals: dev runs skip the single-instance lock, so only the runtime
-// metadata records their pid.
+function readDaemonPids(userDataPath: string): number[] {
+  try {
+    const daemonDir = join(userDataPath, 'daemon')
+    return readdirSync(daemonDir)
+      .filter((name) => /^daemon-v\d+\.pid$/.test(name))
+      .map((name) => {
+        try {
+          return Number(JSON.parse(readFileSync(join(daemonDir, name), 'utf8'))?.pid)
+        } catch {
+          return Number.NaN
+        }
+      })
+  } catch {
+    return []
+  }
+}
+
+// Why the runtime metadata: dev runs skip the single-instance lock, so only it records
+// their pid. Why the daemon: it outlives the app and was started with absolute paths
+// into this directory, so a move under it would split the profile in two.
 function isHeldByLiveInstance(
   userDataPath: string,
   processAlive: (pid: number) => boolean
 ): boolean {
-  return [readSingletonLockPid(userDataPath), readRuntimeMetadataPid(userDataPath)].some(
-    (pid) => pid !== null && processAlive(pid)
-  )
+  return [
+    readSingletonLockPid(userDataPath),
+    readRuntimeMetadataPid(userDataPath),
+    ...readDaemonPids(userDataPath)
+  ].some((pid) => pid !== null && processAlive(pid))
 }
 
 /**
  * Move a pre-rename profile directory to its current name.
  *
- * When the legacy directory cannot be moved — an older build is still running on it, or
- * the rename fails — the legacy path is returned so the launch keeps using the real
- * profile; the next launch retries.
+ * When the legacy directory cannot be moved — an older build or its terminal daemon is
+ * still running on it, or the rename fails — the legacy path is returned so the launch
+ * keeps using the real profile; the next launch retries.
  */
 export function adoptLegacyUserDataDir(
   currentPath: string,
