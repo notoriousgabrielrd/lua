@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, renameSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, renameSync } from 'node:fs'
 import path from 'node:path'
 
 // Keep in sync with src/main/startup/legacy-user-data-adoption.ts.
@@ -24,6 +24,23 @@ function readRuntimePid(userDataPath) {
   }
 }
 
+function readDaemonPids(userDataPath) {
+  try {
+    const daemonDir = path.join(userDataPath, 'daemon')
+    return readdirSync(daemonDir)
+      .filter((name) => /^daemon-v\d+\.pid$/.test(name))
+      .map((name) => {
+        try {
+          return JSON.parse(readFileSync(path.join(daemonDir, name), 'utf8')).pid
+        } catch {
+          return null
+        }
+      })
+  } catch {
+    return []
+  }
+}
+
 // Why here as well as in the main process: the dev launcher creates the profile directory
 // before Electron starts, which would hide a pre-rename profile from the main-process move.
 export function adoptLegacyDevUserDataDir(currentPath, processAlive = isProcessAlive) {
@@ -35,7 +52,8 @@ export function adoptLegacyDevUserDataDir(currentPath, processAlive = isProcessA
     if (!existsSync(legacyPath)) {
       continue
     }
-    if (processAlive(readRuntimePid(legacyPath))) {
+    // Why the daemon: it outlives the app and holds absolute paths into this directory.
+    if ([readRuntimePid(legacyPath), ...readDaemonPids(legacyPath)].some(processAlive)) {
       return legacyPath
     }
     try {

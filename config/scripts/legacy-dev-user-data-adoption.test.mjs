@@ -39,6 +39,14 @@ describe('adoptLegacyDevUserDataDir', () => {
     expect(existsSync(current)).toBe(false)
   })
 
+  it('keeps using the legacy profile while its terminal daemon is still alive', () => {
+    mkdirSync(path.join(legacy, 'daemon'), { recursive: true })
+    writeFileSync(path.join(legacy, 'daemon', 'daemon-v33.pid'), JSON.stringify({ pid: LIVE_PID }))
+
+    expect(adoptLegacyDevUserDataDir(current, isLivePid)).toBe(legacy)
+    expect(existsSync(current)).toBe(false)
+  })
+
   it('leaves both directories alone once the current profile exists', () => {
     mkdirSync(legacy)
     mkdirSync(current)
