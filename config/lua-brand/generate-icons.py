@@ -1,14 +1,10 @@
 #!/usr/bin/env python3
 """Generate every Lua icon asset from lua-logo-source.png.
 
-The source is a **finished tile**: a black squircle carrying the gold laurel mark, with
-transparent corners and its own soft shadow. Earlier revisions took a white-on-white glyph
-and built the tile here (squircle mask, gradient fill, synthetic shadow); that pipeline is
-gone, because recolouring a finished tile would throw away the gold it exists for.
-
-So the tile ships as authored, and the only thing still derived is the **silhouette** — the
+The source is a **finished tile**: a black squircle carrying the white cat, with transparent
+corners. The tile ships as authored; the only thing derived is the **silhouette** — the
 menu-bar template and the in-app mark are monochrome by contract, and the mark separates
-from the tile by *saturation*: the laurel is chromatic and the ground is not.
+from the tile by *brightness*: the cat is near-white and the ground near-black.
 
 Re-applicable: run after any upstream merge that clobbers resources/, or after swapping the
 source art. Requires Pillow; the .icns step shells out to iconutil (macOS only — skip with
@@ -35,32 +31,27 @@ SOURCE = BRAND_DIR / "lua-logo-source.png"
 # Proportions measured off the upstream icon so the two read as one family.
 TILE = 1024
 MARGIN = 0.10  # empty ring around the tile, as a fraction of the canvas
-# Why saturation and not luminance: the squircle carries a specular rim along its top edge at
-# roughly the same brightness as the laurel's darkest shading, so any luminance cut either
-# swallows that rim or eats the leaves. The rim is neutral (S~8) and the gold is not (S~150),
-# which separates them completely — and keeps more of the mark than a luminance cut did.
-MARK_SATURATION = 64  # of 255
-MARK_VALUE = 90  # of 255; drops the near-black ground without touching the darkest gold
+# Why 112: the art is bimodal — under 1% of opaque pixels sit between V 64 and V 190 — so the
+# cut lands in the empty middle. Pupils and brow lines fall below it and read as cut-outs.
+MARK_VALUE = 112  # of 255
+SOLID_ALPHA = 128  # of 255; what counts as tile rather than stray edge pixels
 SMOOTH = 1.5  # px of blur before the final threshold, to round the contours
 
 
 def source_tile() -> Image.Image:
-    """The authored icon, trimmed to its own bounds so the margin below is exact."""
+    """The authored icon, trimmed to its solid bounds so the margin below is exact."""
     art = Image.open(SOURCE).convert("RGBA")
-    return art.crop(art.getbbox())
+    # Why not getbbox(): faint stray pixels reach the canvas edge and would shrink the tile.
+    solid = art.split()[3].point(lambda v: 255 if v >= SOLID_ALPHA else 0)
+    return art.crop(solid.getbbox())
 
 
 def mark_alpha() -> Image.Image:
-    """Alpha mask of the laurel mark, cut out of the finished tile by saturation."""
+    """Alpha mask of the cat mark, cut out of the finished tile by brightness."""
     art = source_tile()
-    _, saturation, value = art.convert("RGB").convert("HSV").split()
-    chromatic = ImageChops.multiply(
-        saturation.point(lambda v: 255 if v >= MARK_SATURATION else 0),
-        value.point(lambda v: 255 if v >= MARK_VALUE else 0),
-    )
-    # Why the alpha term: the tile's anti-aliased edge blends toward the transparent corners,
-    # and those partial pixels can read as chromatic.
-    mask = ImageChops.multiply(chromatic, art.split()[3].point(lambda v: 255 if v >= 128 else 0))
+    value = art.convert("RGB").convert("HSV").split()[2]
+    bright = value.point(lambda v: 255 if v >= MARK_VALUE else 0)
+    mask = ImageChops.multiply(bright, art.split()[3].point(lambda v: 255 if v >= SOLID_ALPHA else 0))
     mask = mask.filter(ImageFilter.GaussianBlur(SMOOTH)).point(lambda v: 255 if v >= 128 else 0)
     return mask.crop(mask.getbbox())
 
