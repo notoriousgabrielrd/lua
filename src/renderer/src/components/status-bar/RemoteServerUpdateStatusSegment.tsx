@@ -35,7 +35,7 @@ export function RemoteServerUpdateStatusSegment({
         ),
         tooltip: translate(
           'auto.components.status.bar.RemoteServerUpdateStatusSegment.updatingTooltip',
-          'Remote Argus Server updates are in progress'
+          'Remote Lua Server updates are in progress'
         )
       }
     : failed > 0
@@ -54,7 +54,7 @@ export function RemoteServerUpdateStatusSegment({
                 ),
           tooltip: translate(
             'auto.components.status.bar.RemoteServerUpdateStatusSegment.failedTooltip',
-            'Open Remote Argus Server updates to review and retry'
+            'Open Remote Lua Server updates to review and retry'
           )
         }
       : {
@@ -72,7 +72,7 @@ export function RemoteServerUpdateStatusSegment({
                 ),
           tooltip: translate(
             'auto.components.status.bar.RemoteServerUpdateStatusSegment.updatedTooltip',
-            'Remote Argus Server updates completed'
+            'Remote Lua Server updates completed'
           )
         }
 

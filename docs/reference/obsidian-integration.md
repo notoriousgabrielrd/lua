@@ -1,21 +1,21 @@
 # Obsidian integration
 
-Argus reads and writes an Obsidian vault directly as Markdown files on the host that runs
-Argus. Obsidian does not need to be open, and no community plugin is involved. That keeps the
+Lua reads and writes an Obsidian vault directly as Markdown files on the host that runs
+Lua. Obsidian does not need to be open, and no community plugin is involved. That keeps the
 integration working headless, over SSH, and inside automations — the places a plugin bridge
 would break.
 
-The one command that needs the desktop app is `argus obsidian open`, which hands a note to
+The one command that needs the desktop app is `luactl obsidian open`, which hands a note to
 Obsidian through its own `obsidian://` URI.
 
 ## Surfaces
 
 | Surface     | Entry point                                                       |
 | ----------- | ----------------------------------------------------------------- |
-| Agents/CLI  | `argus obsidian ...` (`src/cli/specs/obsidian*.ts`, `src/cli/handlers/obsidian*.ts`) |
+| Agents/CLI  | `luactl obsidian ...` (`src/cli/specs/obsidian*.ts`, `src/cli/handlers/obsidian*.ts`) |
 | Host RPC    | `obsidian.*` methods (`src/main/runtime/rpc/methods/obsidian.ts`)  |
 | Renderer    | Obsidian right-sidebar panel (`ObsidianPanel.tsx`, `obsidian:*` IPC) |
-| Skill       | `skills/argus-obsidian` stub, full guide via `argus skills get argus-obsidian` |
+| Skill       | `skills/luactl-obsidian` stub, full guide via `luactl skills get luactl-obsidian` |
 
 All four go through one command class, `RuntimeObsidianCommands`
 (`src/main/runtime/orca-runtime-obsidian.ts`), so the panel and the CLI cannot drift apart.
@@ -31,7 +31,7 @@ Obsidian records every vault it has opened in a single `obsidian.json`:
 | Linux    | `$XDG_CONFIG_HOME/obsidian/obsidian.json`, plus the Flatpak and snap roots |
 
 Vaults found there need no setup. Extra folders are registered in
-`<userData>/obsidian-vaults.json` by `argus obsidian vault-add`, which is also where an
+`<userData>/obsidian-vaults.json` by `luactl obsidian vault-add`, which is also where an
 explicit default vault is pinned.
 
 Identity is a hash of the folder path, not Obsidian's own vault id, so the same folder
@@ -88,5 +88,5 @@ agents can branch on them. They are added, never renamed.
 4. Add the CLI spec, handler, and formatter; register the handler key in
    `src/cli/handler-group-manifest.ts` — the parity tests fail if any of these is missed.
 5. Add the channel to `src/main/ipc/obsidian.ts` and the preload API only if the panel needs it.
-6. Update `skill-guides/argus-obsidian.md`, then run
+6. Update `skill-guides/luactl-obsidian.md`, then run
    `pnpm generate:bundled-skill-guides` and `pnpm generate:skill-bundle-manifest`.

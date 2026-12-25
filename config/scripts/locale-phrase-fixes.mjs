@@ -169,11 +169,11 @@ export const LOCALE_PHRASE_FIXES = {
       whenEnIncludes: 'Listening for shortcut'
     },
     { pattern: /寻找捷径/g, replacement: '搜索快捷键', whenEnIncludes: 'Find shortcuts' },
-    { pattern: /连接到Argus/g, replacement: '连接到 Argus', whenEnIncludes: 'Connect to Argus' },
+    { pattern: /连接到Lua/g, replacement: '连接到 Lua', whenEnIncludes: 'Connect to Lua' },
     {
-      pattern: /开始使用Argus/g,
-      replacement: '开始使用 Argus',
-      whenEnIncludes: 'get started with Argus'
+      pattern: /开始使用Lua/g,
+      replacement: '开始使用 Lua',
+      whenEnIncludes: 'get started with Lua'
     },
     { pattern: /本机桌面/g, replacement: '原生桌面', whenEnIncludes: 'Native desktop' },
     { pattern: /当前的/g, replacement: '当前', whenEnIncludes: 'Current' },

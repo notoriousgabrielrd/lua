@@ -115,7 +115,7 @@ async function loadClientModule(options: SafeStorageMockOptions = {}) {
 }
 
 beforeEach(() => {
-  tempHome = mkdtempLike('argus-linear-client-')
+  tempHome = mkdtempLike('luactl-linear-client-')
   fixtures = new Map([
     [
       'token-alpha',

@@ -1,8 +1,8 @@
 export function computerProviderUnavailableMessage(platform: NodeJS.Platform): string {
   if (platform === 'darwin') {
     return [
-      'computer-use has no native provider for darwin because Argus Computer Use.app was not found or this macOS version is unsupported.',
-      'For local development, run pnpm build:computer-macos and restart Argus from this worktree.'
+      'computer-use has no native provider for darwin because Lua Computer Use.app was not found or this macOS version is unsupported.',
+      'For local development, run pnpm build:computer-macos and restart Lua from this worktree.'
     ].join(' ')
   }
   if (platform === 'linux' || platform === 'win32') {

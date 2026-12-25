@@ -11543,8 +11543,8 @@ describe('Store', () => {
   // ── Telemetry cohort migration ─────────────────────────────────────
   // Why: keys on `existsSync(dataFile)`, not the new `telemetry` field, so pre-telemetry installs aren't misclassified as fresh and flipped default-on.
 
-  it('classifies a truly fresh install as new-user cohort (file absent → optedIn=null, Argus fails closed)', async () => {
-    // No data file written — truly fresh install. Argus fork: consent defaults to pending, never on.
+  it('classifies a truly fresh install as new-user cohort (file absent → optedIn=null, Lua fails closed)', async () => {
+    // No data file written — truly fresh install. Lua fork: consent defaults to pending, never on.
     const store = await createStore()
     const t = store.getSettings().telemetry
     expect(t).toBeDefined()

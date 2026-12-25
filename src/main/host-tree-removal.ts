@@ -1,4 +1,4 @@
-// Why: every recursive host delete Argus performs (worktrees, terminal history, quarantined recovery
+// Why: every recursive host delete Lua performs (worktrees, terminal history, quarantined recovery
 // generations) hits the same Windows stickiness — AV/indexers/late handle releases surface transient
 // EBUSY/ENOTEMPTY/EPERM on a tree Node just emptied. One helper so no call site forgets the retries.
 
@@ -50,7 +50,7 @@ function getRecursiveRemove(): RecursiveRemove {
 }
 
 export function toHostRemovalPath(targetPath: string): string {
-  // Why: Git for Windows can fail long recursive deletes even after Argus has
+  // Why: Git for Windows can fail long recursive deletes even after Lua has
   // proven the worktree target; Node's host deletion should use Win32 long paths.
   return process.platform === 'win32' ? win32.toNamespacedPath(targetPath) : targetPath
 }

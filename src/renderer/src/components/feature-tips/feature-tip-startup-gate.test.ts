@@ -31,7 +31,7 @@ function makeCliStatus(overrides: Partial<CliInstallStatus> = {}): CliInstallSta
     commandPath: '/usr/local/bin/orca',
     pathDirectory: '/usr/local/bin',
     pathConfigured: true,
-    launcherPath: '/Applications/Argus.app/Contents/MacOS/orca',
+    launcherPath: '/Applications/Lua.app/Contents/MacOS/orca',
     installMethod: 'symlink',
     currentTarget: null,
     unsupportedReason: null,
@@ -54,7 +54,7 @@ describe('feature tip startup gate', () => {
         settings: makeSettings(),
         suppressedByOnboardingThisSession: false
       })
-    ).toEqual({ kind: 'open', tipId: 'argus-cli' })
+    ).toEqual({ kind: 'open', tipId: 'luactl-cli' })
   })
 
   it('suppresses feature tips for first-time users while onboarding is showing', () => {
@@ -102,7 +102,7 @@ describe('feature tip startup gate', () => {
         settings: makeSettings(),
         suppressedByOnboardingThisSession: false
       })
-    ).toEqual({ kind: 'open', tipId: 'argus-cli' })
+    ).toEqual({ kind: 'open', tipId: 'luactl-cli' })
   })
 
   it('opens the CLI tip after voice dictation is already enabled', () => {
@@ -118,7 +118,7 @@ describe('feature tip startup gate', () => {
         settings: makeSettings(true),
         suppressedByOnboardingThisSession: false
       })
-    ).toEqual({ kind: 'open', tipId: 'argus-cli' })
+    ).toEqual({ kind: 'open', tipId: 'luactl-cli' })
   })
 
   it('opens the command palette tip after the CLI tip was marked seen', () => {
@@ -126,7 +126,7 @@ describe('feature tip startup gate', () => {
       getFeatureTipsAppOpenDecision({
         activeModal: 'none',
         cliInstalled: true,
-        featureTipsSeenIds: ['argus-cli'],
+        featureTipsSeenIds: ['luactl-cli'],
         featureInteractions: {},
         onboarding: existingUserOnboarding,
         persistedUIReady: true,
@@ -142,7 +142,7 @@ describe('feature tip startup gate', () => {
       getFeatureTipsAppOpenDecision({
         activeModal: 'none',
         cliInstalled: false,
-        featureTipsSeenIds: ['voice-dictation', 'argus-cli', 'cmd-j-palette'],
+        featureTipsSeenIds: ['voice-dictation', 'luactl-cli', 'cmd-j-palette'],
         featureInteractions: {},
         onboarding: existingUserOnboarding,
         persistedUIReady: true,

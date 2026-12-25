@@ -395,7 +395,7 @@ describe('buildNewWorkspaceProjectOptions', () => {
         kind: 'project',
         id: 'orca',
         projectId: 'orca',
-        displayName: 'Argus',
+        displayName: 'Lua',
         badgeColor: '#111111',
         detail: 'stablyai/orca'
       },

@@ -1,26 +1,26 @@
 ---
 name: computer-use
 description: >-
-  Use Argus's computer-use CLI to inspect and operate local desktop app windows
+  Use Lua's computer-use CLI to inspect and operate local desktop app windows
   through accessibility trees, screenshots, and safe UI actions. Use for
   desktop app interaction: list apps/windows, get app state, read visible UI,
   click controls, type, press keys, scroll, drag, set values, or perform
-  accessibility actions. Also use for browser windows, webviews, Argus app UI,
-  or other desktop UI. Triggers include "computer use", "argus computer", "read
+  accessibility actions. Also use for browser windows, webviews, Lua app UI,
+  or other desktop UI. Triggers include "computer use", "luactl computer", "read
   Spotify", "read Slack", "control/click/read in a desktop app", and "get app
   state".
 ---
 
 # Computer Use
 
-Use this skill for desktop UI through `argus computer`. When the requested target is a website or web app, operate the desktop browser app/window that contains the page.
+Use this skill for desktop UI through `luactl computer`. When the requested target is a website or web app, operate the desktop browser app/window that contains the page.
 
 ## Preconditions
 
-- Choose the Argus executable once: use the `ORCA_CLI_COMMAND` environment value when set;
-  otherwise use `argus-dev` in a dev session exposing `ORCA_DEV_REPO_ROOT`, `argus` on
-  Linux outside an Argus-managed terminal, and `orca` everywhere else. Never try bare
-  `orca` first on unmanaged Linux because it normally resolves to the GNOME screen reader.
+- Choose the Lua executable once: use the `ORCA_CLI_COMMAND` environment value when set;
+  otherwise use `luactl-dev` in a dev session exposing `ORCA_DEV_REPO_ROOT`, and `luactl`
+  everywhere else. Never run bare `orca` or `lua`: those are
+  the GNOME screen reader and the Lua language interpreter.
 - In every command example, `ORCA` is a documentation placeholder — including examples that
   name a specific shell. Replace it with that chosen executable before running the command;
   do not create a shell variable or run `ORCA` literally. Blocks that name no shell are
@@ -134,7 +134,7 @@ Slack: the accessibility tree may be shallow while the screenshot contains usefu
 
 ## Errors
 
-- `app_not_found`: run `list-apps` and retry with the bundle ID. If the target is a web app such as Gmail, choose the desktop browser app/window that contains it; do not retry `ORCA computer ... --app Gmail` unchanged because `argus computer` app selectors refer to desktop apps, not website names.
+- `app_not_found`: run `list-apps` and retry with the bundle ID. If the target is a web app such as Gmail, choose the desktop browser app/window that contains it; do not retry `ORCA computer ... --app Gmail` unchanged because `luactl computer` app selectors refer to desktop apps, not website names.
 - `app_blocked`: stop; the target is intentionally blocked from computer-use.
 - `window_not_found` / `window_stale`: run `list-windows`, choose a current selector, then rerun `get-app-state`.
 - `window_not_focused`: retry once with `--restore-window`; if the message says restore was already requested, stop retrying restore and bring the app forward manually or check permissions. For editable fields prefer `set-value`, then inspect before assuming keyboard input worked.
@@ -152,4 +152,4 @@ Slack: the accessibility tree may be shallow while the screenshot contains usefu
 
 ## Next Action
 
-Confirm Argus status unless already checked, then run `ORCA computer capabilities --json`. For website or web-app targets such as Gmail, identify the desktop browser app/window that contains the page, then get that target app state with `ORCA computer get-app-state --app <app> --json`.
+Confirm Lua status unless already checked, then run `ORCA computer capabilities --json`. For website or web-app targets such as Gmail, identify the desktop browser app/window that contains the page, then get that target app state with `ORCA computer get-app-state --app <app> --json`.

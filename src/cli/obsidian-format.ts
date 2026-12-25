@@ -28,7 +28,7 @@ function humanBytes(bytes: number): string {
 
 export function formatObsidianVaults(result: { vaults: ObsidianVault[] }): string {
   if (result.vaults.length === 0) {
-    return 'No Obsidian vaults found. Add one with `argus obsidian vault-add <path>`.'
+    return 'No Obsidian vaults found. Add one with `luactl obsidian vault-add <path>`.'
   }
   return result.vaults
     .map((vault) => {

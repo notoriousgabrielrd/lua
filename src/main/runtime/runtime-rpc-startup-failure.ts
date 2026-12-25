@@ -70,24 +70,24 @@ const GUIDANCE_BY_ERROR_CLASS: Readonly<
   permission_denied: {
     key: 'runtimeRpc.startupFailure.guidance.permissionDenied',
     fallback:
-      "Argus couldn't write its runtime file. Check permissions on Argus's data folder, then restart."
+      "Lua couldn't write its runtime file. Check permissions on Lua's data folder, then restart."
   },
   storage_unavailable: {
     key: 'runtimeRpc.startupFailure.guidance.storageUnavailable',
-    fallback: 'Your disk may be full or read-only. Free up space, then restart Argus.'
+    fallback: 'Your disk may be full or read-only. Free up space, then restart Lua.'
   },
   invalid_path: {
     key: 'runtimeRpc.startupFailure.guidance.invalidPath',
     fallback:
-      "Argus's data folder may be missing, moved, or at a path that is too long. Restore it or use a shorter path, then restart Argus."
+      "Lua's data folder may be missing, moved, or at a path that is too long. Restore it or use a shorter path, then restart Lua."
   },
   address_in_use: {
     key: 'runtimeRpc.startupFailure.guidance.addressInUse',
-    fallback: 'Another process may be holding the port. Restart Argus to try again.'
+    fallback: 'Another process may be holding the port. Restart Lua to try again.'
   },
   unknown: {
     key: 'runtimeRpc.startupFailure.guidance.unknown',
-    fallback: 'Restart Argus to try again.'
+    fallback: 'Restart Lua to try again.'
   }
 }
 
@@ -100,14 +100,14 @@ function createRuntimeRpcStartupFailureDialogOptions(error: unknown): MessageBox
     defaultId: 0,
     cancelId: 0,
     noLink: true,
-    title: translateMain('runtimeRpc.startupFailure.title', 'Argus CLI unavailable'),
+    title: translateMain('runtimeRpc.startupFailure.title', 'Lua CLI unavailable'),
     message: translateMain(
       'runtimeRpc.startupFailure.message',
-      "Argus couldn't start its local command transport."
+      "Lua couldn't start its local command transport."
     ),
     detail: translateMain(
       'runtimeRpc.startupFailure.detail',
-      'Argus will continue to work, but commands such as argus status, argus terminal, and orchestration are unavailable for this session.\n\n{{guidance}}\n\nCause: {{cause}}',
+      'Lua will continue to work, but commands such as luactl status, luactl terminal, and orchestration are unavailable for this session.\n\n{{guidance}}\n\nCause: {{cause}}',
       { cause, guidance: translateMain(key, fallback) }
     )
   }

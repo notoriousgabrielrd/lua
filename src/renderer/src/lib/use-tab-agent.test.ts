@@ -402,7 +402,7 @@ describe('resolveTabAgentFromSignals', () => {
       resolveTabAgentFromSignals({
         hasObservedAgentSignal: false,
         isRemote: false,
-        title: '. Compare Opencode Vs Argus',
+        title: '. Compare Opencode Vs Lua',
         hookAgent: null,
         launchAgent: 'opencode'
       })

@@ -666,12 +666,12 @@ function deferHeadlessServeInstall(phase: 'download' | 'install', version: strin
       { phase, version: version || null },
       {
         level: 'warn',
-        message: 'Update install deferred while hosting argus serve'
+        message: 'Update install deferred while hosting luactl serve'
       }
     )
   }
   sendErrorStatus(
-    'This argus serve process was not started by an update-capable supervisor. Keep it running and update Argus through its service manager.',
+    'This luactl serve process was not started by an update-capable supervisor. Keep it running and update Lua through its service manager.',
     true
   )
   return true
@@ -762,7 +762,7 @@ async function performQuitAndInstall(): Promise<void> {
           }
         )
         sendErrorStatus(
-          'Could not prepare the supervised server restart. Argus remains running.',
+          'Could not prepare the supervised server restart. Lua remains running.',
           true
         )
         resetQuitForUpdateState()
@@ -867,7 +867,7 @@ async function performQuitAndInstall(): Promise<void> {
         // A synchronous throw out of quitAndInstall carries the same installer text the 'error' event would have.
         message: quitAndInstallNativeInvokedBeforeReset
           ? withInstallFailureCause(getPreCommitInstallFailureMessage(), error)
-          : 'Could not restart to install the update. Quit and reopen Argus, then try again.'
+          : 'Could not restart to install the update. Quit and reopen Lua, then try again.'
       }
     )
   }
@@ -889,8 +889,8 @@ function resetQuitForUpdateState(): void {
  */
 function getPreCommitInstallFailureMessage(): string {
   return process.platform === 'darwin'
-    ? 'Could not restart to install the update. Quit and reopen Argus, then try again.'
-    : 'Could not start the update installer. Argus remains open.'
+    ? 'Could not restart to install the update. Quit and reopen Lua, then try again.'
+    : 'Could not start the update installer. Lua remains open.'
 }
 
 /**
@@ -1250,7 +1250,7 @@ function scheduleAutomaticUpdateCheck(delayMs: number): void {
     clearTimeout(autoUpdateCheckTimer)
   }
   autoUpdateCheckTimer = setTimeout(() => {
-    // Why: Argus runs for days, so keep the next background check scheduled in the main process rather than tying it to relaunches or renderer lifetime.
+    // Why: Lua runs for days, so keep the next background check scheduled in the main process rather than tying it to relaunches or renderer lifetime.
     if (!runBackgroundUpdateCheck()) {
       // Why: a deferred check reaches no outcome handler, so re-arm here or one deferral ends automatic checks for the process lifetime.
       scheduleAutomaticUpdateCheck(AUTO_UPDATE_CHECK_INTERVAL_MS)
@@ -1813,16 +1813,16 @@ const LINUX_PACKAGE_RECOVERY_MESSAGES: Record<LinuxPackageRecoveryUnavailableRea
   'not-regular':
     'The downloaded package is no longer a valid file in the update cache. Download the update again, or get it from the official release page.',
   'hash-mismatch':
-    'The downloaded package no longer matches the verified release, so Argus will not hand it to a package manager. Download the update again, or get it from the official release page.',
+    'The downloaded package no longer matches the verified release, so Lua will not hand it to a package manager. Download the update again, or get it from the official release page.',
   'read-failed':
-    'Argus could not read the downloaded package. Download the update again, or get it from the official release page.',
+    'Lua could not read the downloaded package. Download the update again, or get it from the official release page.',
   'no-sudo':
-    'No sudo command was found in the system directories, so Argus cannot build a safe install command. Show the package and install it with your package manager.',
+    'No sudo command was found in the system directories, so Lua cannot build a safe install command. Show the package and install it with your package manager.',
   'no-package-manager':
-    'No supported package manager was found in the system directories, so Argus cannot build a safe install command. Show the package and install it with your package manager.',
+    'No supported package manager was found in the system directories, so Lua cannot build a safe install command. Show the package and install it with your package manager.',
   // Defensive: capture only ever tracks absolute cache paths, so this reports a bug rather than a machine state.
   'invalid-package-path':
-    'The downloaded package is not at a usable path, so Argus cannot build a safe install command. Show the package and install it with your package manager.'
+    'The downloaded package is not at a usable path, so Lua cannot build a safe install command. Show the package and install it with your package manager.'
 }
 
 // Why: clearing the artifact alone would leave the renderer's actions enabled; the status must lose its recovery too.
@@ -2178,10 +2178,10 @@ export function setupAutoUpdater(
   if (is.dev) {
     return
   }
-  // Why: Argus fork must never contact stablyai release infrastructure (release feed,
+  // Why: Lua fork must never contact stablyai release infrastructure (release feed,
   // nudge poll, changelog). Status APIs above stay wired so the UI reports idle.
-  // Set ARGUS_ENABLE_UPDATER=1 only after repointing the feed to an Argus repo.
-  if (process.env.ARGUS_ENABLE_UPDATER !== '1') {
+  // Set LUA_ENABLE_UPDATER=1 only after repointing the feed to a Lua repo.
+  if (process.env.LUA_ENABLE_UPDATER !== '1') {
     return
   }
 

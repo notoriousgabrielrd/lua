@@ -42,7 +42,7 @@ function mockJsonResponse(value: unknown, init: { ok?: boolean; status?: number 
   })
 }
 
-describe('Argus cloud org members client', () => {
+describe('Lua cloud org members client', () => {
   beforeEach(() => {
     fetchMock.mockReset()
     vi.stubGlobal('fetch', fetchMock)

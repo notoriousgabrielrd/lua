@@ -13,7 +13,7 @@ let installed = false
 
 /**
  * Make Monaco's context-menu / command-palette Paste read the clipboard through
- * Argus's trusted IPC bridge instead of the sandbox-blocked navigator.clipboard.
+ * Lua's trusted IPC bridge instead of the sandbox-blocked navigator.clipboard.
  * Idempotent and safe to call once during Monaco setup.
  */
 export function installMonacoContextMenuPaste(monaco: typeof Monaco): void {

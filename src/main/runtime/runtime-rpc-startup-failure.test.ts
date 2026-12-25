@@ -153,10 +153,10 @@ describe('runtime RPC startup failure reporting', () => {
       parentWindow,
       expect.objectContaining({
         type: 'error',
-        title: 'Argus CLI unavailable',
-        message: "Argus couldn't start its local command transport.",
+        title: 'Lua CLI unavailable',
+        message: "Lua couldn't start its local command transport.",
         detail: expect.stringMatching(
-          /argus status.*argus terminal.*orchestration.*Cause: metadata write failed/s
+          /luactl status.*luactl terminal.*orchestration.*Cause: metadata write failed/s
         )
       })
     )
@@ -165,13 +165,13 @@ describe('runtime RPC startup failure reporting', () => {
   // Why: a bare "restart" is only true for address_in_use — the other classes need the user to
   // change something, so each must reach the dialog with its own remediation.
   it.each([
-    ['EACCES', "Check permissions on Argus's data folder"],
-    ['EPERM', "Check permissions on Argus's data folder"],
+    ['EACCES', "Check permissions on Lua's data folder"],
+    ['EPERM', "Check permissions on Lua's data folder"],
     ['ENOSPC', 'Your disk may be full or read-only'],
     ['EROFS', 'Your disk may be full or read-only'],
     ['EINVAL', 'at a path that is too long'],
     ['ENAMETOOLONG', 'at a path that is too long'],
-    ['ENOENT', "Argus's data folder may be missing"],
+    ['ENOENT', "Lua's data folder may be missing"],
     ['EADDRINUSE', 'Another process may be holding the port']
   ] as const)('guides the user on how to fix %s', async (code, guidance) => {
     const error = Object.assign(new Error('metadata write failed'), { code })
@@ -187,8 +187,8 @@ describe('runtime RPC startup failure reporting', () => {
     await showRuntimeRpcStartupFailureDialog(createParentWindow(), new Error('mystery'))
 
     const detail = showMessageBoxMock.mock.calls[0]?.[1]?.detail as string
-    expect(detail).toContain('Restart Argus to try again.')
-    expect(detail).not.toContain("Check permissions on Argus's data folder")
+    expect(detail).toContain('Restart Lua to try again.')
+    expect(detail).not.toContain("Check permissions on Lua's data folder")
   })
 
   it('truncates a runaway cause instead of pasting it whole into the dialog', async () => {

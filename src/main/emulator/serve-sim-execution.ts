@@ -62,7 +62,7 @@ function getServeSimEnv(executable: ServeSimExecutable): NodeJS.ProcessEnv {
     : { ...process.env }
   const openShimDir = ensureMacOpenShim()
   if (openShimDir) {
-    // Why: serve-sim needs Simulator.app attached for display/rotation, but Argus embeds the stream.
+    // Why: serve-sim needs Simulator.app attached for display/rotation, but Lua embeds the stream.
     env.PATH = `${openShimDir}${delimiter}${env.PATH ?? ''}`
   }
   return env
@@ -209,7 +209,7 @@ export async function execServeSimCommand(
             reject(
               new EmulatorError(
                 'emulator_no_active',
-                'No active emulator for this worktree — use argus emulator list/attach or open the pane'
+                'No active emulator for this worktree — use luactl emulator list/attach or open the pane'
               )
             )
             return

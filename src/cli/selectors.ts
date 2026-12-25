@@ -5,7 +5,7 @@ import type {
   RuntimeWorktreeListResult,
   RuntimeWorktreeRecord
 } from '../shared/runtime-types'
-import { parseSeatSelector } from '../shared/argus/terminal-seat'
+import { parseSeatSelector } from '../shared/lua/terminal-seat'
 import { isPathInsideOrEqual } from '../shared/cross-platform-path'
 import type { RuntimeClient } from './runtime-client'
 import { RuntimeClientError } from './runtime/types'
@@ -52,7 +52,7 @@ export async function resolveCurrentWorktreeSelector(
   assertLocalCwdWorktreeSelector('current', client)
 
   const currentPath = resolvePath(cwd)
-  // Why the flag: a folder workspace is an Argus-managed checkout with no repo row, so
+  // Why the flag: a folder workspace is a Lua-managed checkout with no repo row, so
   // without it `active` could not name the workspace the cwd actually sits in. An older
   // host strips the field and answers with git worktrees only, as it always did.
   const worktrees = await client.call<RuntimeWorktreeListResult>('worktree.list', {
@@ -160,14 +160,14 @@ export function isSelfTerminalSelector(selector: string): boolean {
  *
  * Why not just omit `--terminal`: that resolves the pane the user last focused, which is
  * the caller only by coincidence. `ORCA_PANE_KEY` is the pane's own identity, exported
- * into every Argus-managed terminal, so a background agent can name itself exactly.
+ * into every Lua-managed terminal, so a background agent can name itself exactly.
  */
 async function resolveSelfTerminalHandle(client: RuntimeClient): Promise<string> {
   const paneKey = process.env.ORCA_PANE_KEY
   if (!paneKey) {
     throw new RuntimeClientError(
       'invalid_environment',
-      '--terminal self only works inside an Argus terminal (ORCA_PANE_KEY is unset). Pass a handle from `argus terminal list --json` instead.'
+      '--terminal self only works inside a Lua terminal (ORCA_PANE_KEY is unset). Pass a handle from `luactl terminal list --json` instead.'
     )
   }
   try {
@@ -178,7 +178,7 @@ async function resolveSelfTerminalHandle(client: RuntimeClient): Promise<string>
     if (error instanceof RuntimeClientError && error.code === 'method_not_found') {
       throw new RuntimeClientError(
         'unsupported_runtime',
-        'This Argus runtime predates `--terminal self`. Update Argus, or pass a handle from `argus terminal list --json`.'
+        'This Lua runtime predates `--terminal self`. Update Lua, or pass a handle from `luactl terminal list --json`.'
       )
     }
     throw error
@@ -187,7 +187,7 @@ async function resolveSelfTerminalHandle(client: RuntimeClient): Promise<string>
 
 // Why: mirrors browser's implicit active-tab targeting. When --terminal is
 // omitted, resolve the active terminal in the current worktree so commands
-// like `argus terminal send --text "hello" --enter` Just Work.
+// like `luactl terminal send --text "hello" --enter` Just Work.
 export async function getTerminalHandle(
   flags: Map<string, string | boolean>,
   cwd: string,
@@ -272,7 +272,7 @@ export async function getComputerCommandTarget(
 export type EmulatorCliTarget = {
   worktree?: string
   device?: string
-  emulator?: string // Argus id from list
+  emulator?: string // Lua id from list
 }
 
 export async function getEmulatorWorktreeSelector(

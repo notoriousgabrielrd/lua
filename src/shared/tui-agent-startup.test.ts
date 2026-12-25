@@ -251,7 +251,7 @@ describe('tui agent startup plans', () => {
     expect(unwrapPosixShellScript(plan?.launchCommand)).toContain("'--profile' 'chat'")
   })
 
-  it('keeps Argus ownership of the Hermes startup query and TUI mode', () => {
+  it('keeps Lua ownership of the Hermes startup query and TUI mode', () => {
     const plan = buildAgentStartupPlan({
       agent: 'hermes',
       prompt: 'automation prompt',
@@ -407,7 +407,7 @@ describe('tui agent startup plans', () => {
     expect(plan?.followupPrompt).toBeNull()
   })
 
-  it('does not launch Codex with the Argus profile when agent status hooks are enabled', () => {
+  it('does not launch Codex with the Lua profile when agent status hooks are enabled', () => {
     const plan = buildAgentStartupPlan({
       agent: 'codex',
       prompt: 'fix it',
@@ -437,7 +437,7 @@ describe('tui agent startup plans', () => {
     })
   })
 
-  it('launches Claude without Argus settings injection', () => {
+  it('launches Claude without Lua settings injection', () => {
     const plan = buildAgentStartupPlan({
       agent: 'claude',
       prompt: 'fix it',
@@ -449,7 +449,7 @@ describe('tui agent startup plans', () => {
     expect(plan?.launchCommand).not.toContain('--settings')
   })
 
-  it('uses the Linux Argus CLI command for Claude Agent Teams launches', () => {
+  it('uses the Linux Lua CLI command for Claude Agent Teams launches', () => {
     const plan = buildAgentStartupPlan({
       agent: 'claude-agent-teams',
       prompt: '',
@@ -458,13 +458,13 @@ describe('tui agent startup plans', () => {
       allowEmptyPromptLaunch: true
     })
 
-    expect(plan?.launchCommand).toBe('argus claude-teams')
+    expect(plan?.launchCommand).toBe('luactl claude-teams')
   })
 
   it('uses the plain orca shim for Claude Agent Teams on Linux SSH remotes', () => {
     // Why: the SSH relay deploys the CLI shim as `orca` (not the local-only
-    // `argus` GNOME-screen-reader workaround), so a remote launch must not
-    // emit `argus claude-teams` — that name is not on the remote PATH and
+    // `luactl` GNOME-screen-reader workaround), so a remote launch must not
+    // emit `luactl claude-teams` — that name is not on the remote PATH and
     // `claude-teams` is rejected by the relay's CLI switch (issue #6500).
     const plan = buildAgentStartupPlan({
       agent: 'claude-agent-teams',
@@ -475,11 +475,11 @@ describe('tui agent startup plans', () => {
       allowEmptyPromptLaunch: true
     })
 
-    expect(plan?.launchCommand).toBe('argus claude-teams')
+    expect(plan?.launchCommand).toBe('luactl claude-teams')
   })
 
-  it('keeps the Windows argus.cmd shim for Claude Agent Teams on SSH remotes', () => {
-    // Why: the Windows remote shim is also `argus.cmd`, matching the local
+  it('keeps the Windows luactl.cmd shim for Claude Agent Teams on SSH remotes', () => {
+    // Why: the Windows remote shim is also `luactl.cmd`, matching the local
     // win32 override, so remoteness must not alter the Windows command.
     const plan = buildAgentStartupPlan({
       agent: 'claude-agent-teams',
@@ -490,11 +490,11 @@ describe('tui agent startup plans', () => {
       allowEmptyPromptLaunch: true
     })
 
-    expect(plan?.launchCommand).toBe('argus.cmd claude-teams')
+    expect(plan?.launchCommand).toBe('luactl.cmd claude-teams')
   })
 
-  it('keeps the Linux argus wrapper for local (non-remote) Claude Agent Teams', () => {
-    // Why: the `argus` rename is still required for a local Linux desktop
+  it('keeps the Linux luactl wrapper for local (non-remote) Claude Agent Teams', () => {
+    // Why: the `luactl` rename is still required for a local Linux desktop
     // install (avoids shadowing the GNOME Orca screen reader), so an explicit
     // isRemote:false must preserve it.
     const plan = buildAgentStartupPlan({
@@ -506,7 +506,7 @@ describe('tui agent startup plans', () => {
       allowEmptyPromptLaunch: true
     })
 
-    expect(plan?.launchCommand).toBe('argus claude-teams')
+    expect(plan?.launchCommand).toBe('luactl claude-teams')
   })
 
   it('launches OpenClaude as a distinct argv agent', () => {

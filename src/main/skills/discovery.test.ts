@@ -265,11 +265,11 @@ describe('skill discovery', () => {
   it('discovers skill packages through symlinked skill directories', async () => {
     const root = await mkdtemp(join(tmpdir(), 'orca-skills-'))
     const home = join(root, 'home')
-    const realSkill = join(root, 'central-skills', 'argus-cli')
-    const linkedSkill = join(home, '.agents', 'skills', 'argus-cli')
+    const realSkill = join(root, 'central-skills', 'luactl-cli')
+    const linkedSkill = join(home, '.agents', 'skills', 'luactl-cli')
     await mkdir(realSkill, { recursive: true })
     await mkdir(join(home, '.agents', 'skills'), { recursive: true })
-    await writeFile(join(realSkill, 'SKILL.md'), '# Argus CLI\n\nUse the Argus CLI.')
+    await writeFile(join(realSkill, 'SKILL.md'), '# Lua CLI\n\nUse the Lua CLI.')
     await symlink(realSkill, linkedSkill, process.platform === 'win32' ? 'junction' : 'dir')
 
     const result = await discoverSkills({
@@ -277,7 +277,7 @@ describe('skill discovery', () => {
       cwd: join(root, 'missing-cwd')
     })
 
-    const skill = result.skills.find((entry) => entry.name === 'Argus CLI')
+    const skill = result.skills.find((entry) => entry.name === 'Lua CLI')
     expect(skill?.sourceKind).toBe('home')
     expect(skill?.directoryPath).toBe(linkedSkill)
   })
@@ -333,11 +333,11 @@ describe('skill discovery', () => {
   it('keeps home classification when cwd points at the same directory as home', async () => {
     const root = await mkdtemp(join(tmpdir(), 'orca-skills-'))
     const home = join(root, 'home')
-    const skillDir = join(home, '.agents', 'skills', 'argus-cli')
+    const skillDir = join(home, '.agents', 'skills', 'luactl-cli')
     await mkdir(skillDir, { recursive: true })
     await writeFile(
       join(skillDir, 'SKILL.md'),
-      ['---', 'name: argus-cli', 'description: Use the Argus CLI.', '---', ''].join('\n')
+      ['---', 'name: luactl-cli', 'description: Use the Lua CLI.', '---', ''].join('\n')
     )
 
     const result = await discoverSkills({
@@ -346,7 +346,7 @@ describe('skill discovery', () => {
       repos: []
     })
 
-    expect(result.skills.filter((entry) => entry.name === 'argus-cli')).toMatchObject([
+    expect(result.skills.filter((entry) => entry.name === 'luactl-cli')).toMatchObject([
       {
         sourceKind: 'home',
         sourceLabel: 'Agent skills home',

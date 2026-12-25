@@ -1,19 +1,19 @@
 import { isSkillsCliAgentKeyShaped } from './skills-cli-agent-keys'
 
-// The repository `skills add` clones to install these skills. It must be the Argus repo:
+// The repository `skills add` clones to install these skills. It must be the Lua repo:
 // pointing it upstream installs that project's skills — whose topic names differ — over
 // the ones this build bundles, so the freshness check can never converge and the update
 // dialog reports "still out of date" after every run.
 // Why no env override here: this module is imported by the renderer, where `process` does
 // not exist — reading it at module scope throws during import and takes the whole React
 // tree down with it. A per-machine override belongs in the main process, not in shared.
-export const ARGUS_SKILLS_REPOSITORY_URL = 'https://github.com/notoriousgabrielrd/argus'
+export const LUA_SKILLS_REPOSITORY_URL = 'https://github.com/notoriousgabrielrd/lua'
 
-export const ORCA_CLI_SKILL_NAME = 'argus-cli'
+export const ORCA_CLI_SKILL_NAME = 'luactl-cli'
 export const COMPUTER_USE_SKILL_NAME = 'computer-use'
 export const ORCHESTRATION_SKILL_NAME = 'orchestration'
-export const EPHEMERAL_VMS_SKILL_NAME = 'argus-per-workspace-env'
-export const ORCA_LINEAR_SKILL_NAME = 'argus-linear'
+export const EPHEMERAL_VMS_SKILL_NAME = 'luactl-per-workspace-env'
+export const ORCA_LINEAR_SKILL_NAME = 'luactl-linear'
 export const LINEAR_TICKETS_SKILL_NAME = 'linear-tickets'
 export const LINEAR_AGENT_SKILL_NAMES = [ORCA_LINEAR_SKILL_NAME, LINEAR_TICKETS_SKILL_NAME] as const
 
@@ -51,7 +51,7 @@ export function buildAgentFeatureSkillInstallArgs(
   return [
     'skills',
     'add',
-    ARGUS_SKILLS_REPOSITORY_URL,
+    LUA_SKILLS_REPOSITORY_URL,
     ...skillArgs,
     ...(global ? ['--global'] : []),
     // Why: an explicit --agent stops `skills add` calling its own detection, whose

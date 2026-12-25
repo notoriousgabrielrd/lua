@@ -65,9 +65,9 @@ async function runBuiltCli(
   }
 }
 
-describeIfBuilt('argus orchestration check --wait subprocess (§3.4)', () => {
+describeIfBuilt('luactl orchestration check --wait subprocess (§3.4)', () => {
   it('emits newline-flushed JSON keepalives to stderr while waiting', async () => {
-    const userDataPath = mkdtempSync(join(tmpdir(), 'argus-cli-sub-'))
+    const userDataPath = mkdtempSync(join(tmpdir(), 'luactl-cli-sub-'))
     const runtime = new OrcaRuntimeService()
     const db = new OrchestrationDb(':memory:')
     runtime.setOrchestrationDb(db)
@@ -192,9 +192,9 @@ describeIfBuilt('argus orchestration check --wait subprocess (§3.4)', () => {
   }, 30_000)
 })
 
-describeIfBuilt('argus orchestration reset subprocess', () => {
+describeIfBuilt('luactl orchestration reset subprocess', () => {
   it('validates reset scopes against an isolated runtime through the built CLI', async () => {
-    const userDataPath = mkdtempSync(join(tmpdir(), 'argus-cli-reset-'))
+    const userDataPath = mkdtempSync(join(tmpdir(), 'luactl-cli-reset-'))
     const runtime = new OrcaRuntimeService()
     const db = new OrchestrationDb(':memory:')
     runtime.setOrchestrationDb(db)

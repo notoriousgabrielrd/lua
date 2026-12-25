@@ -600,7 +600,7 @@ export class AgentHookServer {
   private server: ReturnType<typeof createServer> | null = null
   private port = 0
   private token = ''
-  // Why: identifies this Argus instance so the server can detect dev vs. prod cross-talk; set at start() from packaged-build knowledge.
+  // Why: identifies this Lua instance so the server can detect dev vs. prod cross-talk; set at start() from packaged-build knowledge.
   private env = 'production'
   private onAgentStatus: ((payload: EnrichedAgentHookEventPayload) => void) | null = null
   private onClaudeStatusLine: ((event: ClaudeStatusLineRateLimits) => void) | null = null
@@ -1840,7 +1840,7 @@ export class AgentHookServer {
     }
     // Why: the OSC 9999 wire payload has no providerSession field at all, so an OSC observation is
     // never evidence that the session ended — yet overwriting the row dropped the cached identity.
-    // That erased it from persisted rows (lost across restart) and from headless `argus serve`, which
+    // That erased it from persisted rows (lost across restart) and from headless `luactl serve`, which
     // serves these rows to mobile directly instead of the renderer store, blanking Chat UI (#10630).
     // A new turn after `done` still starts clean so a reused pane cannot inherit a finished session.
     // Why: mirror resolveAgentStatusIdentity, which treats a literal 'unknown' exactly like an
@@ -2245,7 +2245,7 @@ export class AgentHookServer {
       clearTimeout(timer)
     }
     this.codexSubagentPollTimers.clear()
-    // Why: don't unlink the endpoint file — a stale file matches fail-open and avoids a TOCTOU race with a concurrent Argus.
+    // Why: don't unlink the endpoint file — a stale file matches fail-open and avoids a TOCTOU race with a concurrent Lua.
     this.endpointDir = null
     this.endpointFilePathCache = null
     this.endpointFileWritten = false
@@ -2479,7 +2479,7 @@ export class AgentHookServer {
   }
 
   /** Second reap path for restored Claude subagent rows: drop the ones whose pane
-   *  has no live local agent process behind it any more. A PTY that dies while Argus
+   *  has no live local agent process behind it any more. A PTY that dies while Lua
    *  is down never runs the teardown that clears pane state, so hydrate rebuilds a
    *  roster nothing can ever retire — the inventory reap needs the parent to emit a
    *  complete `background_tasks` list and an idle parent never does. The row then

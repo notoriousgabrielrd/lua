@@ -871,7 +871,7 @@ function App(): React.JSX.Element {
     }
 
     featureTipsPromptedThisSessionRef.current = true
-    if (featureTipsDecision.tipId === 'argus-cli') {
+    if (featureTipsDecision.tipId === 'luactl-cli') {
       trackOrcaCliFeatureTipShown('app_open')
     } else if (featureTipsDecision.tipId === 'cmd-j-palette') {
       trackCmdJPaletteFeatureTipShown('app_open')
@@ -2112,10 +2112,10 @@ function App(): React.JSX.Element {
                 <ContextMenuTrigger asChild>
                   <div
                     className="titlebar-app-name"
-                    aria-label={translate('auto.App.5096cbbc86', 'Argus')}
+                    aria-label={translate('auto.App.5096cbbc86', 'Lua')}
                   >
                     <span className="titlebar-app-name-main">
-                      {translate('auto.App.5096cbbc86', 'Argus')}
+                      {translate('auto.App.5096cbbc86', 'Lua')}
                     </span>
                   </div>
                 </ContextMenuTrigger>
@@ -2431,7 +2431,7 @@ function App(): React.JSX.Element {
                                   )}
                                   description={translate(
                                     'auto.App.03a14f6b5b',
-                                    'Retry the page or navigate to another Argus surface.'
+                                    'Retry the page or navigate to another Lua surface.'
                                   )}
                                 >
                                   <GlobalTerminalPage />
@@ -2447,7 +2447,7 @@ function App(): React.JSX.Element {
                               title={translate('auto.App.b7a714db1e', 'This page hit an error.')}
                               description={translate(
                                 'auto.App.03a14f6b5b',
-                                'Retry the page or navigate to another Argus surface.'
+                                'Retry the page or navigate to another Lua surface.'
                               )}
                             >
                               {activeView === 'settings' ? <Settings /> : null}

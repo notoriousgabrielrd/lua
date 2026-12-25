@@ -21,7 +21,7 @@ export function pluginInstallErrorMessage(cause: unknown): string {
   if (detail.includes('requires orca')) {
     return translate(
       'auto.components.settings.pluginError.incompatible',
-      'This plugin requires a different Argus version.'
+      'This plugin requires a different Lua version.'
     )
   }
   if (/(symlink|outside|absolute|path traversal|drive prefix)/.test(detail)) {
@@ -33,13 +33,13 @@ export function pluginInstallErrorMessage(cause: unknown): string {
   if (/(exceeds|too many)/.test(detail)) {
     return translate(
       'auto.components.settings.pluginError.installLimit',
-      "The plugin exceeds Argus's install size or file-count limits."
+      "The plugin exceeds Lua's install size or file-count limits."
     )
   }
   if (/(git|repository|fetch|clone|checkout|remote)/.test(detail)) {
     return translate(
       'auto.components.settings.pluginError.installGit',
-      'Argus could not fetch the pinned Git revision. Check the URL, #ref, access, and system Git setup.'
+      'Lua could not fetch the pinned Git revision. Check the URL, #ref, access, and system Git setup.'
     )
   }
   return translate(
@@ -71,7 +71,7 @@ export function invalidPluginErrorMessage(detailValue: string): string {
   if (detail.includes('requires orca')) {
     return translate(
       'auto.components.settings.pluginError.incompatible',
-      'This plugin requires a different Argus version.'
+      'This plugin requires a different Lua version.'
     )
   }
   return translate(

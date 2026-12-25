@@ -24,7 +24,7 @@ export function IntegrationsPane(): React.JSX.Element {
           <p className="text-xs text-muted-foreground">
             {translate(
               'auto.components.settings.IntegrationsPane.1683acbac4',
-              'Connect the source hosts Argus can use for pull requests, merge requests, checks, and review status.'
+              'Connect the source hosts Lua can use for pull requests, merge requests, checks, and review status.'
             )}
           </p>
         </div>
@@ -45,7 +45,7 @@ export function IntegrationsPane(): React.JSX.Element {
           <p className="text-xs text-muted-foreground">
             {translate(
               'auto.components.settings.IntegrationsPane.3ba07f933b',
-              'Connect issue trackers Argus can use to browse tasks and start workspaces with linked context.'
+              'Connect issue trackers Lua can use to browse tasks and start workspaces with linked context.'
             )}
           </p>
         </div>
@@ -66,7 +66,7 @@ export function IntegrationsPane(): React.JSX.Element {
           <p className="text-xs text-muted-foreground">
             {translate(
               'auto.components.settings.IntegrationsPane.knowledgeBasesDescription',
-              'Connect the note vaults Argus and its agents can read, search, and write.'
+              'Connect the note vaults Lua and its agents can read, search, and write.'
             )}
           </p>
         </div>

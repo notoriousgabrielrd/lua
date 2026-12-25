@@ -51,9 +51,9 @@ describe('convergableSkillNames', () => {
   // source, sees no work, exits 0 and writes nothing — forever.
   it('drops a skill whose lock records a revision the disk does not have', () => {
     const result = convergableSkillNames(
-      [placement('argus-linear', 1)],
-      new Map([['argus-linear', '091d9bcc']]),
-      { 'argus-linear': [PRE_STUB, STUB] }
+      [placement('luactl-linear', 1)],
+      new Map([['luactl-linear', '091d9bcc']]),
+      { 'luactl-linear': [PRE_STUB, STUB] }
     )
     expect([...result]).toEqual([])
   })
@@ -62,29 +62,29 @@ describe('convergableSkillNames', () => {
   // has simply moved ahead of what this build bundles. The update really can converge.
   it('keeps a skill whose lock matches disk even when it is outdated', () => {
     const result = convergableSkillNames(
-      [placement('argus-cli', 1)],
-      new Map([['argus-cli', 'aaaa1111']]),
-      { 'argus-cli': [revision(1, 'aaaa1111')] }
+      [placement('luactl-cli', 1)],
+      new Map([['luactl-cli', 'aaaa1111']]),
+      { 'luactl-cli': [revision(1, 'aaaa1111')] }
     )
-    expect([...result]).toEqual(['argus-cli'])
+    expect([...result]).toEqual(['luactl-cli'])
   })
 
   it('keeps a skill whose disk content matches no known revision', () => {
     const result = convergableSkillNames(
-      [placement('argus-cli', null)],
-      new Map([['argus-cli', 'aaaa1111']]),
-      { 'argus-cli': [revision(1, 'bbbb2222')] }
+      [placement('luactl-cli', null)],
+      new Map([['luactl-cli', 'aaaa1111']]),
+      { 'luactl-cli': [revision(1, 'bbbb2222')] }
     )
-    expect([...result]).toEqual(['argus-cli'])
+    expect([...result]).toEqual(['luactl-cli'])
   })
 
   it('keeps a skill with no observable placement', () => {
     const result = convergableSkillNames(
-      [placement('argus-cli', null, 'canonical-copy', null)],
-      new Map([['argus-cli', 'aaaa1111']]),
-      { 'argus-cli': [revision(1, 'aaaa1111')] }
+      [placement('luactl-cli', null, 'canonical-copy', null)],
+      new Map([['luactl-cli', 'aaaa1111']]),
+      { 'luactl-cli': [revision(1, 'aaaa1111')] }
     )
-    expect([...result]).toEqual(['argus-cli'])
+    expect([...result]).toEqual(['luactl-cli'])
   })
 
   // Why: a sidecar an agent CLI dropped beside the official files makes the folder
@@ -93,9 +93,9 @@ describe('convergableSkillNames', () => {
   // already placed this copy at the pre-stub revision; the gate must honour that.
   it('drops a stale skill whose folder holds files no revision lists', () => {
     const result = convergableSkillNames(
-      [placement('argus-linear', 1, 'canonical-copy', 'digest-with-sidecar')],
-      new Map([['argus-linear', '091d9bcc']]),
-      { 'argus-linear': [PRE_STUB, STUB] }
+      [placement('luactl-linear', 1, 'canonical-copy', 'digest-with-sidecar')],
+      new Map([['luactl-linear', '091d9bcc']]),
+      { 'luactl-linear': [PRE_STUB, STUB] }
     )
     expect([...result]).toEqual([])
   })
@@ -103,21 +103,21 @@ describe('convergableSkillNames', () => {
   // One placement still matching the lock means the command has an anchor to write.
   it('keeps a skill when any placement still matches the lock', () => {
     const result = convergableSkillNames(
-      [placement('argus-cli', 1), placement('argus-cli', 2)],
-      new Map([['argus-cli', 'aaaa1111']]),
-      { 'argus-cli': [revision(1, 'aaaa1111'), revision(2, 'f3727995')] }
+      [placement('luactl-cli', 1), placement('luactl-cli', 2)],
+      new Map([['luactl-cli', 'aaaa1111']]),
+      { 'luactl-cli': [revision(1, 'aaaa1111'), revision(2, 'f3727995')] }
     )
-    expect([...result]).toEqual(['argus-cli'])
+    expect([...result]).toEqual(['luactl-cli'])
   })
 
   // A lock hash we cannot place is not evidence the command is stuck.
   it('keeps a skill whose lock names no revision we know', () => {
     const result = convergableSkillNames(
-      [placement('argus-cli', 1)],
-      new Map([['argus-cli', 'not-a-known-tree']]),
-      { 'argus-cli': [revision(1, 'f3727995')] }
+      [placement('luactl-cli', 1)],
+      new Map([['luactl-cli', 'not-a-known-tree']]),
+      { 'luactl-cli': [revision(1, 'f3727995')] }
     )
-    expect([...result]).toEqual(['argus-cli'])
+    expect([...result]).toEqual(['luactl-cli'])
   })
 
   // Why: `diskTreeShas` silently drops placements that resolved to nothing, so a
@@ -125,11 +125,11 @@ describe('convergableSkillNames', () => {
   // unknown half could be anything, including a copy the command would converge.
   it('keeps a skill when one placement is stale but another is unidentifiable', () => {
     const result = convergableSkillNames(
-      [placement('argus-cli', 1), placement('argus-cli', null)],
-      new Map([['argus-cli', '091d9bcc']]),
-      { 'argus-cli': [PRE_STUB, STUB] }
+      [placement('luactl-cli', 1), placement('luactl-cli', null)],
+      new Map([['luactl-cli', '091d9bcc']]),
+      { 'luactl-cli': [PRE_STUB, STUB] }
     )
-    expect([...result]).toEqual(['argus-cli'])
+    expect([...result]).toEqual(['luactl-cli'])
   })
 
   // Why: copies the command never writes must not defeat the gate. An
@@ -137,9 +137,9 @@ describe('convergableSkillNames', () => {
   // placement and re-arm the unwinnable update on the drifted canonical.
   it('ignores an unidentifiable plugin-cache copy when judging the canonical', () => {
     const result = convergableSkillNames(
-      [placement('argus-linear', 1), placement('argus-linear', null, 'plugin-cache')],
-      new Map([['argus-linear', '091d9bcc']]),
-      { 'argus-linear': [PRE_STUB, STUB] }
+      [placement('luactl-linear', 1), placement('luactl-linear', null, 'plugin-cache')],
+      new Map([['luactl-linear', '091d9bcc']]),
+      { 'luactl-linear': [PRE_STUB, STUB] }
     )
     expect([...result]).toEqual([])
   })
@@ -148,25 +148,25 @@ describe('convergableSkillNames', () => {
   // the command only writes the canonical, which is still drifted.
   it('ignores a plugin-cache copy that matches the lock', () => {
     const result = convergableSkillNames(
-      [placement('argus-linear', 1), placement('argus-linear', 2, 'plugin-cache')],
-      new Map([['argus-linear', '091d9bcc']]),
-      { 'argus-linear': [PRE_STUB, STUB] }
+      [placement('luactl-linear', 1), placement('luactl-linear', 2, 'plugin-cache')],
+      new Map([['luactl-linear', '091d9bcc']]),
+      { 'luactl-linear': [PRE_STUB, STUB] }
     )
     expect([...result]).toEqual([])
   })
 
   it('judges each locked skill independently', () => {
     const result = convergableSkillNames(
-      [placement('argus-linear', 1), placement('argus-cli', 1)],
+      [placement('luactl-linear', 1), placement('luactl-cli', 1)],
       new Map([
-        ['argus-linear', '091d9bcc'],
-        ['argus-cli', 'aaaa1111']
+        ['luactl-linear', '091d9bcc'],
+        ['luactl-cli', 'aaaa1111']
       ]),
       {
-        'argus-linear': [PRE_STUB, STUB],
-        'argus-cli': [revision(1, 'aaaa1111')]
+        'luactl-linear': [PRE_STUB, STUB],
+        'luactl-cli': [revision(1, 'aaaa1111')]
       }
     )
-    expect([...result]).toEqual(['argus-cli'])
+    expect([...result]).toEqual(['luactl-cli'])
   })
 })

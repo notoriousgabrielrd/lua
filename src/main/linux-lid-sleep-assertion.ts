@@ -71,7 +71,7 @@ export class LinuxLidSleepAssertion {
         'systemd-inhibit',
         [
           '--what=sleep:handle-lid-switch',
-          '--who=Argus',
+          '--who=Lua',
           '--why=Agents are working',
           '--mode=block',
           'sleep',

@@ -17,13 +17,13 @@ function makeProjectWithCli(
   content,
   { mode = 0o755, rootPackageType, writeOutPackageJson = true } = {}
 ) {
-  const projectDir = mkdtempSync(path.join(tmpdir(), 'argus-cli-bin-'))
+  const projectDir = mkdtempSync(path.join(tmpdir(), 'luactl-cli-bin-'))
   const cliPath = path.join(projectDir, 'out', 'cli', 'index.js')
   const outPackageJsonPath = path.join(projectDir, 'out', 'package.json')
   mkdirSync(path.dirname(cliPath), { recursive: true })
   writeFileSync(
     path.join(projectDir, 'package.json'),
-    JSON.stringify({ bin: { argus: './out/cli/index.js' }, type: rootPackageType }),
+    JSON.stringify({ bin: { luactl: './out/cli/index.js' }, type: rootPackageType }),
     'utf8'
   )
   if (writeOutPackageJson) {
@@ -50,7 +50,7 @@ describe('verifyPackageCliBin', () => {
   it('rejects an empty package bin target', () => {
     const { projectDir } = makeProjectWithCli('')
 
-    expect(() => verifyPackageCliBin({ projectDir })).toThrow('bin.argus target is empty')
+    expect(() => verifyPackageCliBin({ projectDir })).toThrow('bin.luactl target is empty')
   })
 
   it('rejects package bin targets without a Node shebang', () => {
@@ -71,7 +71,7 @@ describe('verifyPackageCliBin', () => {
     verifyPackageCliBin({ projectDir, fixPackageJson: true, runHelp: true })
 
     expect(JSON.parse(readFileSync(outPackageJsonPath, 'utf8'))).toEqual({
-      name: 'argus-compiled-output',
+      name: 'lua-compiled-output',
       type: 'commonjs',
       private: true
     })

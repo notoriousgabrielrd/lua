@@ -174,9 +174,9 @@ export function formatTerminalSeatClear(result: { seat: RuntimeTerminalSeatAssig
 export function formatProjectAgentSeats(result: { seats: RuntimeProjectAgentSeatList }): string {
   const { seats, roster, chartOnlyAgents } = result.seats
   if (seats.length === 0 && !chartOnlyAgents?.length) {
-    // Why not "define some": Argus ships a baseline, so an empty list means every layer was
+    // Why not "define some": Lua ships a baseline, so an empty list means every layer was
     // empty — an old host, or a project that disabled the roles it was offered.
-    return `No seats available for ${result.seats.worktreePath}. Argus ships a baseline roster, so this means the host predates it or argus.agents.json disabled every role.`
+    return `No seats available for ${result.seats.worktreePath}. Lua ships a baseline roster, so this means the host predates it or lua.agents.json disabled every role.`
   }
   const sections: string[] = []
   if (roster) {

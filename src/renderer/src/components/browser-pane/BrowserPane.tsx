@@ -2045,7 +2045,7 @@ function RemoteBrowserPagePane({
                     >
                       {translate(
                         'auto.components.browser.pane.BrowserPane.b5b87d6cbb',
-                        'Open Link In Argus Browser'
+                        'Open Link In Lua Browser'
                       )}
                     </button>
                     <button
@@ -4700,7 +4700,7 @@ function BrowserPagePane({
                     >
                       {translate(
                         'auto.components.browser.pane.BrowserPane.b5b87d6cbb',
-                        'Open Link In Argus Browser'
+                        'Open Link In Lua Browser'
                       )}
                     </button>
                     <button

@@ -54,7 +54,7 @@ function shouldKeepPhysicalResizeAnchor(terminal: Terminal): boolean {
     return false
   }
   // Why: xterm disables reflow only when an explicit legacy build is present;
-  // Argus's backend-only fallback for an unknown Windows build still reflows.
+  // Lua's backend-only fallback for an unknown Windows build still reflows.
   return windowsPty.backend !== 'conpty' || windowsPty.buildNumber < 21376
 }
 

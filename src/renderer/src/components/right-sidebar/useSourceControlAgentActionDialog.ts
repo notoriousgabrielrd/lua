@@ -182,7 +182,7 @@ export function useSourceControlAgentActionDialog({
       promptDelivery,
       launchPlatform,
       // Why: an SSH host runs the plain `orca` shim; keep the previewed command
-      // label aligned with the real remote launch (no `argus` rename).
+      // label aligned with the real remote launch (no `luactl` rename).
       isRemote: typeof connectionId === 'string',
       launchSource,
       connectionUnavailable,

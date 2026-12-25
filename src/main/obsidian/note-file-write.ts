@@ -27,7 +27,7 @@ export function writeNoteFile(
 ): ObsidianNoteWriteResult {
   assertWritableSize(content)
   mkdirSync(path.dirname(absolutePath), { recursive: true })
-  const tempPath = `${absolutePath}.argus-tmp`
+  const tempPath = `${absolutePath}.lua-tmp`
   try {
     writeFileSync(tempPath, content, 'utf-8')
     renameSync(tempPath, absolutePath)

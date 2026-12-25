@@ -66,7 +66,7 @@ export function verifyRemotePairingRuntimeStatus(
     return {
       ok: false,
       kind: 'access-link-invalid',
-      message: 'This link grants mobile-only access. Generate a link for another Argus client.'
+      message: 'This link grants mobile-only access. Generate a link for another Lua client.'
     }
   }
   const versionFields = [
@@ -99,8 +99,8 @@ export function verifyRemotePairingRuntimeStatus(
       kind: 'protocol-incompatible',
       message:
         compatibility.reason === 'client-too-old'
-          ? 'Update this Argus client before adding the remote host.'
-          : 'Update Argus on the remote host before adding it.'
+          ? 'Update this Lua client before adding the remote host.'
+          : 'Update Lua on the remote host before adding it.'
     }
   }
   if (!hasValidRuntimeStatusShape(status)) {

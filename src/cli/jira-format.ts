@@ -7,11 +7,13 @@ import type {
 
 export function formatJiraStatus(status: JiraConnectionStatus): string {
   if (!status.connected) {
-    return 'Jira not connected. Connect it in the Argus Tasks panel.'
+    return 'Jira not connected. Connect it in the Lua Tasks panel.'
   }
   const lines = [`connected: yes`]
   if (status.viewer) {
-    lines.push(`account: ${status.viewer.displayName ?? status.viewer.email ?? status.viewer.accountId}`)
+    lines.push(
+      `account: ${status.viewer.displayName ?? status.viewer.email ?? status.viewer.accountId}`
+    )
   }
   const active = status.sites?.find((site) => site.id === status.activeSiteId) ?? status.sites?.[0]
   if (active) {

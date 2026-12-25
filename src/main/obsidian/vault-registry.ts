@@ -111,7 +111,7 @@ export class ObsidianVaultRegistry {
     if (vaults.length === 0) {
       throw new ObsidianError(
         'obsidian_no_vault',
-        'No Obsidian vault is known to Argus. Add one with `argus obsidian vault-add <path>`.'
+        'No Obsidian vault is known to Lua. Add one with `luactl obsidian vault-add <path>`.'
       )
     }
     const wanted = selector?.trim()

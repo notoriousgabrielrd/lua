@@ -35,7 +35,7 @@ type RecipeCatalogEntry = Awaited<
 // Why: the pane leans on the skill, so the nudge is one line — the skill carries
 // provider choice, prerequisites, the snapshot build, agent auth, and validation.
 const AGENT_PROMPT =
-  'Use the argus-per-workspace-env skill to set up a per-workspace environment for this repo.'
+  'Use the luactl-per-workspace-env skill to set up a per-workspace environment for this repo.'
 
 export function EphemeralVmsPane(): React.JSX.Element {
   const openModal = useAppStore((state) => state.openModal)
@@ -199,7 +199,7 @@ export function EphemeralVmsPane(): React.JSX.Element {
           <WhatItem
             text={translate(
               'auto.components.settings.EphemeralVmsPane.whatScaffold',
-              'Writes the recipe & scripts for your provider — connected over an Argus server or SSH.'
+              'Writes the recipe & scripts for your provider — connected over a Lua server or SSH.'
             )}
           />
           <WhatItem

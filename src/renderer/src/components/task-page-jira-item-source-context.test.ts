@@ -30,7 +30,7 @@ const SITES: JiraSite[] = [
 const ISSUE = {
   key: 'ORCA-123',
   siteId: 'site-b',
-  project: { key: 'ARGUS' }
+  project: { key: 'LUA' }
 } as JiraIssue
 
 describe('TaskPage Jira item source context', () => {
@@ -48,7 +48,7 @@ describe('TaskPage Jira item source context', () => {
         provider: 'jira',
         siteId: 'site-b',
         siteUrl: 'https://b.atlassian.net/jira',
-        projectKey: 'ARGUS'
+        projectKey: 'LUA'
       }
     })
   })

@@ -79,7 +79,7 @@ function getHostSetupAvailability(host: ExecutionHostRegistryEntry): {
       isAvailable: false,
       detail: translate(
         'auto.components.settings.RepositoryPane.hostSetupBlockedVersion',
-        'Argus server version is incompatible'
+        'Lua server version is incompatible'
       )
     }
   }
@@ -102,7 +102,7 @@ function getHostSetupAvailability(host: ExecutionHostRegistryEntry): {
         isAvailable: false,
         detail: translate(
           'auto.components.settings.RepositoryPane.hostSetupMissingCapability',
-          'Update Argus on this host to set up projects'
+          'Update Lua on this host to set up projects'
         )
       }
     }

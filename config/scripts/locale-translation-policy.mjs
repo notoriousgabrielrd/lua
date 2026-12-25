@@ -62,7 +62,7 @@ export const NEVER_TRANSLATE_VALUES = new Set([
   'OpenClaw',
   'OpenCode',
   'OpenCode Go',
-  'Argus',
+  'Lua',
   'Pi',
   'PostHog',
   'Qwen Code',
@@ -329,7 +329,7 @@ function applyCjkLatinTermSpacing(localeValue, locale) {
     )
   if (locale === 'ko') {
     // Korean particles attach to the noun (no space) only when the particle is a complete token at a
-    // boundary — re-glue "Argus 에"/"PR 을"/"에서는" but keep "Jira 이슈"/"Argus 로고"/"agent 에뮬레이터".
+    // boundary — re-glue "Lua 에"/"PR 을"/"에서는" but keep "Jira 이슈"/"Lua 로고"/"agent 에뮬레이터".
     result = result.replace(
       new RegExp(
         `(${CJK_LATIN_SPACED_TERM_PATTERN}) ((?:에서|에게|에는|에선|으로|로서|로써|부터|까지|보다|처럼|은|는|이|가|을|를|와|과|의|에|로|도|만)+)(?=$|[\\s.,!?…·:;)\\]}"'」』])`,
@@ -407,11 +407,11 @@ export function repairTranslatedValue({ key, enValue, localeValue, locale }) {
     result = result.replace(/虎鲸:\/\//g, 'orca://')
   }
 
-  if (enValue === 'Argus' || enValue.startsWith('Argus ')) {
+  if (enValue === 'Lua' || enValue.startsWith('Lua ')) {
     result = result
-      .replaceAll('虎鲸', 'Argus')
-      .replaceAll('逆戟鲸', 'Argus')
-      .replaceAll('シャチ', 'Argus')
+      .replaceAll('虎鲸', 'Lua')
+      .replaceAll('逆戟鲸', 'Lua')
+      .replaceAll('シャチ', 'Lua')
   }
 
   if (enValue.includes('orca://')) {
@@ -478,22 +478,22 @@ export function repairCatalog(enCatalog, localeCatalog, locale) {
 
   if (localeCatalog.menu) {
     if (locale === 'zh') {
-      if (localeCatalog.menu.exploreOrca !== '探索 Argus') {
-        localeCatalog.menu.exploreOrca = '探索 Argus'
+      if (localeCatalog.menu.exploreOrca !== '探索 Lua') {
+        localeCatalog.menu.exploreOrca = '探索 Lua'
         repaired += 1
       }
-      if (localeCatalog.menu.gettingStarted !== 'Argus 入门') {
-        localeCatalog.menu.gettingStarted = 'Argus 入门'
+      if (localeCatalog.menu.gettingStarted !== 'Lua 入门') {
+        localeCatalog.menu.gettingStarted = 'Lua 入门'
         repaired += 1
       }
     }
     if (locale === 'ko') {
-      if (localeCatalog.menu.exploreOrca !== 'Argus 둘러보기') {
-        localeCatalog.menu.exploreOrca = 'Argus 둘러보기'
+      if (localeCatalog.menu.exploreOrca !== 'Lua 둘러보기') {
+        localeCatalog.menu.exploreOrca = 'Lua 둘러보기'
         repaired += 1
       }
-      if (localeCatalog.menu.gettingStarted !== 'Argus 시작하기') {
-        localeCatalog.menu.gettingStarted = 'Argus 시작하기'
+      if (localeCatalog.menu.gettingStarted !== 'Lua 시작하기') {
+        localeCatalog.menu.gettingStarted = 'Lua 시작하기'
         repaired += 1
       }
     }

@@ -6,19 +6,19 @@ import { dirname, join, resolve } from 'node:path'
 
 if (process.platform !== 'win32') {
   // Why: electron-builder treats a skipped native build like success and can
-  // continue toward a Windows package whose declared argus.exe does not exist.
+  // continue toward a Windows package whose declared luactl.exe does not exist.
   throw new Error(
     'Windows CLI launcher compilation requires a Windows host; refusing to package without it.'
   )
 }
 
 const repoRoot = resolve(import.meta.dirname, '../..')
-const sourcePath = join(repoRoot, 'native', 'windows-cli-launcher', 'ArgusCliLauncher.cs')
+const sourcePath = join(repoRoot, 'native', 'windows-cli-launcher', 'LuaCliLauncher.cs')
 const outputPath = readArg('--output') ?? defaultOutputPath(repoRoot)
 const compilerPath = findFrameworkCompiler(process.env)
 
 if (!compilerPath) {
-  throw new Error('Unable to find the .NET Framework C# compiler required for argus.exe.')
+  throw new Error('Unable to find the .NET Framework C# compiler required for luactl.exe.')
 }
 
 mkdirSync(dirname(outputPath), { recursive: true })
@@ -39,7 +39,7 @@ if (result.status !== 0) {
 }
 
 function defaultOutputPath(projectRoot) {
-  return join(projectRoot, 'native', 'windows-cli-launcher', '.build', 'argus.exe')
+  return join(projectRoot, 'native', 'windows-cli-launcher', '.build', 'luactl.exe')
 }
 
 function findFrameworkCompiler(env) {

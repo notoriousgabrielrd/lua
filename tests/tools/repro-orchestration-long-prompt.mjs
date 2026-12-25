@@ -474,12 +474,12 @@ async function main() {
     console.log(`Usage:
   node tests/tools/repro-orchestration-long-prompt.mjs [--mode codex-like|wire] [--size-kb 80]
 
-The parent mode requires a running Argus runtime and creates temporary Argus
+The parent mode requires a running Lua runtime and creates temporary Lua
 terminals. The fake worker records whether orchestration dispatch delivered a
 long prompt in a safe agent-input contract.
 
 Options:
-  --cli <path>         Argus CLI command (default: ORCA_REPRO_CLI or orca)
+  --cli <path>         Lua CLI command (default: ORCA_REPRO_CLI or orca)
   --worktree <path>   Worktree path for temporary terminals (default: cwd)
   --timeout-ms <n>    Wait budget for terminal/report operations
   --keep-terminals    Leave temporary terminals open for inspection

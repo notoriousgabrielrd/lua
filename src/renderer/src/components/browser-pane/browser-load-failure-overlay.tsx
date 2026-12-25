@@ -104,7 +104,7 @@ function formatCertificateProceedFailure(
   if (reason === 'request-failed') {
     return translate(
       'browser.loadFailure.certificateProceedFailed',
-      'Argus could not approve this certificate request. Retry the page and try again.'
+      'Lua could not approve this certificate request. Retry the page and try again.'
     )
   }
   return translate(

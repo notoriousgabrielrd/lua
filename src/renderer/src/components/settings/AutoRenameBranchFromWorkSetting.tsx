@@ -159,7 +159,7 @@ export function AutoRenameBranchFromWorkSetting({
           <p className="text-xs text-muted-foreground">
             {translate(
               'auto.components.settings.AutoRenameBranchFromWorkSetting.12ea4a408d',
-              'When an agent starts working in a new workspace, Argus renames its auto-generated branch (e.g.'
+              'When an agent starts working in a new workspace, Lua renames its auto-generated branch (e.g.'
             )}{' '}
             <code>
               {translate(
@@ -169,7 +169,7 @@ export function AutoRenameBranchFromWorkSetting({
             </code>
             {translate(
               'auto.components.settings.AutoRenameBranchFromWorkSetting.d9b65054ef',
-              ') to a short name summarizing the task. Only branches Argus named itself are renamed, and never after they have been pushed.'
+              ') to a short name summarizing the task. Only branches Lua named itself are renamed, and never after they have been pushed.'
             )}
           </p>
         </div>
@@ -227,7 +227,7 @@ export function AutoRenameBranchFromWorkSetting({
                   </code>{' '}
                   {translate(
                     'auto.components.settings.AutoRenameBranchFromWorkSetting.69bf4830c2',
-                    "to include Argus's"
+                    "to include Lua's"
                   )}{' '}
                   <Popover>
                     <PopoverTrigger asChild>
@@ -275,7 +275,7 @@ export function AutoRenameBranchFromWorkSetting({
                   </code>
                   {translate(
                     'auto.components.settings.AutoRenameBranchFromWorkSetting.5d569f5199',
-                    '. Argus generates only the final segment, like'
+                    '. Lua generates only the final segment, like'
                   )}{' '}
                   <code className="font-mono">
                     {translate(

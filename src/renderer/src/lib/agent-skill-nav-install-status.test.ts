@@ -64,15 +64,15 @@ describe('getAgentSkillNavInstallStatus', () => {
   it('keeps loading and missing states ahead of freshness', () => {
     expect(
       getAgentSkillNavInstallStatus({
-        name: 'argus-linear',
+        name: 'luactl-linear',
         installed: true,
         loading: true,
-        inventory: inventory([placement('argus-linear', 'current')])
+        inventory: inventory([placement('luactl-linear', 'current')])
       })
     ).toBe('checking')
     expect(
       getAgentSkillNavInstallStatus({
-        name: 'argus-linear',
+        name: 'luactl-linear',
         installed: false,
         loading: false,
         inventory: null
@@ -82,15 +82,15 @@ describe('getAgentSkillNavInstallStatus', () => {
 })
 
 describe('getLinearAgentSkillNavInstallStatus', () => {
-  it('reports canonical installs under argus-linear', () => {
-    const skills = [skill('argus-linear')]
+  it('reports canonical installs under luactl-linear', () => {
+    const skills = [skill('luactl-linear')]
 
     expect(
       getLinearAgentSkillNavInstallStatus({
         skills,
         installed: true,
         loading: false,
-        inventory: inventory([placement('argus-linear', 'current')])
+        inventory: inventory([placement('luactl-linear', 'current')])
       })
     ).toBe('up-to-date')
     expect(
@@ -98,7 +98,7 @@ describe('getLinearAgentSkillNavInstallStatus', () => {
         skills,
         installed: true,
         loading: false,
-        inventory: inventory([placement('argus-linear', 'outdated')], ['argus-linear'])
+        inventory: inventory([placement('luactl-linear', 'outdated')], ['luactl-linear'])
       })
     ).toBe('update-available')
   })
@@ -117,11 +117,11 @@ describe('getLinearAgentSkillNavInstallStatus', () => {
   it('prefers canonical freshness when both names are installed', () => {
     expect(
       getLinearAgentSkillNavInstallStatus({
-        skills: [skill('argus-linear'), skill('linear-tickets')],
+        skills: [skill('luactl-linear'), skill('linear-tickets')],
         installed: true,
         loading: false,
         inventory: inventory(
-          [placement('argus-linear', 'current'), placement('linear-tickets', 'outdated')],
+          [placement('luactl-linear', 'current'), placement('linear-tickets', 'outdated')],
           ['linear-tickets']
         )
       })
@@ -131,7 +131,7 @@ describe('getLinearAgentSkillNavInstallStatus', () => {
   it('falls back to presence-only status when freshness does not apply', () => {
     expect(
       getLinearAgentSkillNavInstallStatus({
-        skills: [skill('argus-linear')],
+        skills: [skill('luactl-linear')],
         installed: true,
         loading: false,
         inventory: null

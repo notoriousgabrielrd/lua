@@ -25,10 +25,10 @@ describe('locale-translation-policy es PR glossary', () => {
   it('rewrites PR inside longer sentences', () => {
     expect(
       repairEs(
-        'Add Argus attribution to commits, PRs, and issues.',
-        'Agregue la atribución de Argus a commits, relaciones públicas y problemas.'
+        'Add Lua attribution to commits, PRs, and issues.',
+        'Agregue la atribución de Lua a commits, relaciones públicas y problemas.'
       )
-    ).toBe('Agregue la atribución de Argus a commits, PR y problemas.')
+    ).toBe('Agregue la atribución de Lua a commits, PR y problemas.')
     expect(
       repairEs(
         'Open the PR details to view current reviewers.',

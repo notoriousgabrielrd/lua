@@ -85,7 +85,7 @@ export function registerUIHandlers(
     if (!isTrustedUIRenderer(event.sender)) {
       return
     }
-    // Why: coordinated renderer paste falls back here only after no Argus owner
+    // Why: coordinated renderer paste falls back here only after no Lua owner
     // claims the app-menu action; paste back into the requesting window only.
     const webContents = BrowserWindow.fromWebContents(event.sender)?.webContents
     if (options?.mode === 'paste-and-match-style') {

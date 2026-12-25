@@ -779,7 +779,7 @@ describe('registerMobileHandlers', () => {
       firewallEnvironment: {
         platform: 'win32',
         isPackaged: true,
-        executablePath: 'C:\\Program Files\\Argus\\Argus.exe',
+        executablePath: 'C:\\Program Files\\Lua\\Lua.exe',
         runPowerShell
       }
     })
@@ -801,7 +801,7 @@ describe('registerMobileHandlers', () => {
       firewallEnvironment: {
         platform: 'win32',
         isPackaged: true,
-        executablePath: 'C:\\Program Files\\Argus\\Argus.exe',
+        executablePath: 'C:\\Program Files\\Lua\\Lua.exe',
         runPowerShell
       }
     })

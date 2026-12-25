@@ -1,5 +1,5 @@
 import type { TuiAgent } from './types'
-import { getOrcaCliCommandNameForPlatform } from './argus-cli-command-name'
+import { getOrcaCliCommandNameForPlatform } from './luactl-cli-command-name'
 
 export type AgentPromptInjectionMode =
   | 'argv'
@@ -56,14 +56,14 @@ export const TUI_AGENT_CONFIG: Record<TuiAgent, TuiAgentConfig> = {
     draftPromptFlag: '--prefill'
   },
   'claude-agent-teams': {
-    // Why: an Orca-provided launch mode, not a separate binary; detection follows the Argus CLI.
-    detectCmd: 'argus',
-    detectCmdAliases: ['argus-dev', 'orca', 'orca-ide'],
-    // Why: require Claude too so fresh installs (Argus shim always present) don't report Agent Teams without an agent CLI.
+    // Why: an Orca-provided launch mode, not a separate binary; detection follows the Lua CLI.
+    detectCmd: 'luactl',
+    detectCmdAliases: ['luactl-dev', 'argus', 'argus-dev', 'orca', 'orca-ide'],
+    // Why: require Claude too so fresh installs (Lua shim always present) don't report Agent Teams without an agent CLI.
     detectRequiredCommands: ['claude'],
-    // Why: Windows/WSL use Claude's in-process Agent Teams fallback, not this Argus native-pane/tmux-shim wrapper.
+    // Why: Windows/WSL use Claude's in-process Agent Teams fallback, not this Lua native-pane/tmux-shim wrapper.
     detectUnsupportedRuntimes: ['win32', 'wsl'],
-    launchCmd: 'argus claude-teams',
+    launchCmd: 'luactl claude-teams',
     launchCmdByPlatform: {
       linux: `${getOrcaCliCommandNameForPlatform('linux')} claude-teams`,
       win32: `${getOrcaCliCommandNameForPlatform('win32')} claude-teams`
@@ -286,7 +286,7 @@ export const TUI_AGENT_CONFIG: Record<TuiAgent, TuiAgentConfig> = {
   },
   hermes: {
     detectCmd: 'hermes',
-    // Why: bare `hermes` opens the classic REPL; `--tui` starts the full-screen agent UI Argus hosts.
+    // Why: bare `hermes` opens the classic REPL; `--tui` starts the full-screen agent UI Lua hosts.
     launchCmd: 'hermes --tui',
     expectedProcess: 'hermes',
     // Why: Hermes delivers the prompt via its startup-query contract, submitting only after the composer is ready.
@@ -343,7 +343,7 @@ export function getTuiAgentLaunchCommand(
   platform: NodeJS.Platform,
   opts?: { isRemote?: boolean }
 ): string {
-  // Why: local-only argus rename (avoids GNOME Orca clash) must not leak to Linux remotes, whose relay shim is always `orca`.
+  // Why: local-only luactl rename (avoids GNOME Orca clash) must not leak to Linux remotes, whose relay shim is always `orca`.
   if (opts?.isRemote && platform === 'linux') {
     return config.launchCmd
   }

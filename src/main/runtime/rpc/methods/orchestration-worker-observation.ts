@@ -49,7 +49,7 @@ export function resolvePinnedFederatedServer(
   if (server.peerFingerprint !== federated.peer_fingerprint) {
     throw new OrchestrationError(
       'peer_changed',
-      `Saved environment ${federated.environment_name} now identifies a different Argus server.`
+      `Saved environment ${federated.environment_name} now identifies a different Lua server.`
     )
   }
   return server

@@ -13,7 +13,7 @@ export function CodingGuideBubble({
   onOpen: () => void
 }): React.JSX.Element {
   const { elementRef, position, onPointerDown, consumeDrag } =
-    useDraggablePosition<HTMLButtonElement>('argus.codingGuide.bubblePosition')
+    useDraggablePosition<HTMLButtonElement>('lua.codingGuide.bubblePosition')
   return (
     <button
       ref={elementRef}

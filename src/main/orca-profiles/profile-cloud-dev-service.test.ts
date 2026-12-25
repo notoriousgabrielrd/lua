@@ -49,7 +49,7 @@ import {
   signOutCurrentOrcaProfile
 } from './profile-cloud-service'
 
-describe('Argus cloud dev auth service', () => {
+describe('Lua cloud dev auth service', () => {
   beforeEach(() => {
     userDataPath = mkdtempSync(join(tmpdir(), 'orca-cloud-dev-auth-'))
     beginOrcaCloudPkceFlowMock.mockReset()

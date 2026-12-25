@@ -162,8 +162,8 @@ export function classifyWorktreeOwnership(args: {
   }
 
   if (canClassifyAsExternal(args.worktree.path, args.knownOrcaLayouts)) {
-    // Why: a plain `git worktree add` can target Argus's nested workspace
-    // folder. Only metadata proves Argus created it.
+    // Why: a plain `git worktree add` can target Lua's nested workspace
+    // folder. Only metadata proves Lua created it.
     return 'external'
   }
 

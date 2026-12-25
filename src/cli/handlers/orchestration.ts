@@ -110,11 +110,15 @@ type OrchestrationSendResult =
       lifecycle?: LifecycleSendResult
     }
 
-function resolveCompatibilityCliCommand(): 'argus' | 'argus-dev' | 'orca' | 'orca-ide' {
+type CompatibilityCliCommand = 'luactl' | 'luactl-dev' | 'argus' | 'argus-dev' | 'orca' | 'orca-ide'
+
+function resolveCompatibilityCliCommand(): CompatibilityCliCommand {
   const configured = process.env.ORCA_CLI_COMMAND
   // Why the legacy values stay accepted: a shim installed before the rename still exports
   // the old name, and rejecting it would strand that terminal mid-orchestration.
   if (
+    configured === 'luactl' ||
+    configured === 'luactl-dev' ||
     configured === 'argus' ||
     configured === 'argus-dev' ||
     configured === 'orca' ||
@@ -122,20 +126,20 @@ function resolveCompatibilityCliCommand(): 'argus' | 'argus-dev' | 'orca' | 'orc
   ) {
     return configured
   }
-  return 'argus'
+  return 'luactl'
 }
 
-function resolvePackagedWindowsCompatibilityCommand(): 'argus' | 'orca' | undefined {
+function resolvePackagedWindowsCompatibilityCommand(): 'luactl' | 'argus' | 'orca' | undefined {
   if (process.env.ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER !== '1') {
     return undefined
   }
   const command = process.env.ORCA_CLI_COMMAND
-  if (command === 'argus' || command === 'orca') {
+  if (command === 'luactl' || command === 'argus' || command === 'orca') {
     return command
   }
   throw new RuntimeClientError(
     'invalid_argument',
-    'The packaged Argus launcher did not provide a valid resume command. No question was created.'
+    'The packaged Lua launcher did not provide a valid resume command. No question was created.'
   )
 }
 
@@ -355,16 +359,14 @@ function throwNoActiveSenderTerminal(): never {
   throw new RuntimeClientError(
     'no_active_sender_terminal',
     'Could not determine the sender terminal for this orchestration command. ' +
-      'Pass --from <terminal-handle> or run the command inside a live Argus terminal with ORCA_TERMINAL_HANDLE set.'
+      'Pass --from <terminal-handle> or run the command inside a live Lua terminal with ORCA_TERMINAL_HANDLE set.'
   )
 }
 
 function isDevCliInvocation(): boolean {
   return (
     process.env.ORCA_DEV_CLI_INVOCATION === '1' ||
-    // Why still `orca-dev`: the dev userData directory keeps its upstream name so the
-    // rename does not orphan existing dev profiles. Only the command was renamed.
-    (process.env.ORCA_USER_DATA_PATH?.includes('orca-dev') ?? false)
+    (process.env.ORCA_USER_DATA_PATH?.includes('lua-dev') ?? false)
   )
 }
 
@@ -871,7 +873,7 @@ export const ORCHESTRATION_HANDLERS: Record<string, CommandHandler> = {
       ) {
         throw new RuntimeClientError(
           'incompatible_runtime',
-          'The connected Argus runtime does not support worker model or effort overrides. Update or restart Argus and try again.'
+          'The connected Lua runtime does not support worker model or effort overrides. Update or restart Lua and try again.'
         )
       }
     }

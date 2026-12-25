@@ -4,7 +4,7 @@ import { generateKeyPair, publicKeyToBase64 } from './e2ee-crypto'
 import { openRemoteRuntimeWebSocket } from './remote-runtime-request-websocket'
 
 describe('openRemoteRuntimeWebSocket', () => {
-  it('detaches Argus callback listeners when cleaned up', () => {
+  it('detaches Lua callback listeners when cleaned up', () => {
     const keyPair = generateKeyPair()
     const opened = openRemoteRuntimeWebSocket(
       {

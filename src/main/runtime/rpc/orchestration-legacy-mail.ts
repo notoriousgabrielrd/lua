@@ -105,7 +105,7 @@ export async function handleLegacyCheck(args: {
                 : supportedLegacyHints(
                     message,
                     principal,
-                    params.compatibilityCliCommand ?? 'argus'
+                    params.compatibilityCliCommand ?? 'luactl'
                   )
             })
           )

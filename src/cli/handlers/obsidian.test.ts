@@ -80,14 +80,14 @@ describe('obsidian read handlers', () => {
     const call = await runRead(
       'obsidian read',
       [
-        ['note', 'Argus'],
+        ['note', 'Lua'],
         ['no-content', true],
         ['no-backlinks', true]
       ],
-      { path: 'Projects/Argus.md', tags: [], frontmatter: {}, backlinks: [], links: [] }
+      { path: 'Projects/Lua.md', tags: [], frontmatter: {}, backlinks: [], links: [] }
     )
     expect(call).toHaveBeenCalledWith('obsidian.readNote', {
-      note: 'Argus',
+      note: 'Lua',
       includeContent: false,
       includeBacklinks: false
     })
@@ -99,19 +99,19 @@ describe('obsidian read handlers', () => {
   })
 
   it('routes `links <note>` to the per-note report', async () => {
-    const call = await runRead('obsidian links', [['note', 'Argus']], {
-      path: 'Projects/Argus.md',
+    const call = await runRead('obsidian links', [['note', 'Lua']], {
+      path: 'Projects/Lua.md',
       outgoing: [],
       backlinks: [],
       unresolved: []
     })
-    expect(call).toHaveBeenCalledWith('obsidian.noteLinks', { note: 'Argus' })
+    expect(call).toHaveBeenCalledWith('obsidian.noteLinks', { note: 'Lua' })
   })
 })
 
 describe('obsidian write handlers', () => {
   it('reads note content from a file relative to the working directory', async () => {
-    const cwd = await mkdtemp(join(tmpdir(), 'argus-obsidian-cli-'))
+    const cwd = await mkdtemp(join(tmpdir(), 'luactl-obsidian-cli-'))
     await writeFile(join(cwd, 'body.md'), '# Kickoff\n', 'utf8')
     const call = harness({ path: 'Meetings/Kickoff.md', created: true, bytes: 10 })
 
@@ -140,7 +140,7 @@ describe('obsidian write handlers', () => {
         client: { call } as never,
         cwd: '/tmp',
         flags: new Map<string, string | boolean>([
-          ['note', 'Argus'],
+          ['note', 'Lua'],
           ['content', 'a'],
           ['content-file', 'b.md']
         ]),
@@ -161,13 +161,13 @@ describe('obsidian write handlers', () => {
         client: { call } as never,
         cwd: '/tmp',
         flags: new Map<string, string | boolean>([
-          ['note', 'Argus'],
+          ['note', 'Lua'],
           ['content', 'text']
         ]),
         json: true
       })
       expect(call).toHaveBeenCalledWith('obsidian.editNote', {
-        note: 'Argus',
+        note: 'Lua',
         content: 'text',
         mode
       })

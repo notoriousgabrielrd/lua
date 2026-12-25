@@ -89,7 +89,7 @@ function revealCard(card: DashboardCard): void {
 
 /**
  * One agent, readable without clicking: who it is, its state, and what it last said or asked.
- * The row itself opens the agent in Argus; the lesser actions are named buttons, not bare icons.
+ * The row itself opens the agent in Lua; the lesser actions are named buttons, not bare icons.
  */
 export function NotchAgentRow({
   card,
@@ -122,7 +122,7 @@ export function NotchAgentRow({
         onClick={() => revealCard(card)}
         aria-label={translate(
           'auto.components.notchOverlay.NotchOverlayRoot.openAgent',
-          'Open {{name}} in Argus',
+          'Open {{name}} in Lua',
           { name }
         )}
         className="flex min-w-0 flex-1 flex-col items-start gap-0.5 text-left focus-visible:outline-none"

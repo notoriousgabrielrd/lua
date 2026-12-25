@@ -16,8 +16,8 @@ describe('resolveAgentStatusTerminalTitle', () => {
 
   it('keeps descriptive completed titles that are already non-working', () => {
     expect(
-      resolveAgentStatusTerminalTitle({ agentType: 'cursor', state: 'done' }, 'Argus Cursor Done')
-    ).toBe('Argus Cursor Done')
+      resolveAgentStatusTerminalTitle({ agentType: 'cursor', state: 'done' }, 'Lua Cursor Done')
+    ).toBe('Lua Cursor Done')
   })
 
   it('uses permission titles for synthetic agents waiting on user input', () => {

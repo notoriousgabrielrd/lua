@@ -132,7 +132,7 @@ export function ObsidianIntegrationCard(): React.JSX.Element {
             <p className="text-xs text-muted-foreground">
               {translate(
                 'auto.components.settings.obsidian.defaultHint',
-                'The default vault is the one the sidebar panel and `argus obsidian` commands use when no vault is named.'
+                'The default vault is the one the sidebar panel and `luactl obsidian` commands use when no vault is named.'
               )}
             </p>
             {vaults.map((vault) => (
@@ -192,7 +192,7 @@ export function ObsidianIntegrationCard(): React.JSX.Element {
         <p className="text-xs text-muted-foreground">
           {translate(
             'auto.components.settings.obsidian.editorHint',
-            'Opening a note from the sidebar registers its vault folder as an Argus project so the note can open in the center editor.'
+            'Opening a note from the sidebar registers its vault folder as a Lua project so the note can open in the center editor.'
           )}
         </p>
       </IntegrationCardDetails>

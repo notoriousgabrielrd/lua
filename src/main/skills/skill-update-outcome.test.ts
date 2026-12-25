@@ -46,46 +46,46 @@ function placement(
 describe('skillUpdateFailedNames', () => {
   it('treats a convergent copy that is now current as landed', () => {
     expect(
-      skillUpdateFailedNames(['argus-cli'], [placement('argus-cli', 'current')], noLocks)
+      skillUpdateFailedNames(['luactl-cli'], [placement('luactl-cli', 'current')], noLocks)
     ).toEqual([])
   })
 
   it('reports a copy the run left outdated', () => {
     expect(
-      skillUpdateFailedNames(['argus-cli'], [placement('argus-cli', 'outdated')], noLocks)
-    ).toEqual(['argus-cli'])
+      skillUpdateFailedNames(['luactl-cli'], [placement('luactl-cli', 'outdated')], noLocks)
+    ).toEqual(['luactl-cli'])
   })
 
   it('reports a half-written bundle instead of reading it as success', () => {
     // The old "still eligible?" test passed here: an unrecognized copy is not
     // eligible either, so a corrupt write looked identical to a clean update.
     expect(
-      skillUpdateFailedNames(['argus-cli'], [placement('argus-cli', 'unrecognized')], noLocks)
-    ).toEqual(['argus-cli'])
+      skillUpdateFailedNames(['luactl-cli'], [placement('luactl-cli', 'unrecognized')], noLocks)
+    ).toEqual(['luactl-cli'])
   })
 
   it('reports an unreadable copy', () => {
     expect(
-      skillUpdateFailedNames(['argus-cli'], [placement('argus-cli', 'inaccessible')], noLocks)
-    ).toEqual(['argus-cli'])
+      skillUpdateFailedNames(['luactl-cli'], [placement('luactl-cli', 'inaccessible')], noLocks)
+    ).toEqual(['luactl-cli'])
   })
 
   it('reports a skill the run removed outright', () => {
-    expect(skillUpdateFailedNames(['argus-cli'], [], noLocks)).toEqual(['argus-cli'])
+    expect(skillUpdateFailedNames(['luactl-cli'], [], noLocks)).toEqual(['luactl-cli'])
   })
 
   it('accepts a revision newer than this build ships', () => {
     // The CLI pulls from the source repo, which runs ahead of the bundled manifest.
     expect(
-      skillUpdateFailedNames(['argus-cli'], [placement('argus-cli', 'newer-known')], noLocks)
+      skillUpdateFailedNames(['luactl-cli'], [placement('luactl-cli', 'newer-known')], noLocks)
     ).toEqual([])
   })
 
   it('ignores placements the update command never writes to', () => {
     expect(
       skillUpdateFailedNames(
-        ['argus-cli'],
-        [placement('argus-cli', 'current'), placement('argus-cli', 'outdated', 'plugin-cache')],
+        ['luactl-cli'],
+        [placement('luactl-cli', 'current'), placement('luactl-cli', 'outdated', 'plugin-cache')],
         noLocks
       )
     ).toEqual([])
@@ -94,18 +94,18 @@ describe('skillUpdateFailedNames', () => {
   it('fails the name when any convergent alias was left behind', () => {
     expect(
       skillUpdateFailedNames(
-        ['argus-cli'],
-        [placement('argus-cli', 'current'), placement('argus-cli', 'outdated', 'provider-alias')],
+        ['luactl-cli'],
+        [placement('luactl-cli', 'current'), placement('luactl-cli', 'outdated', 'provider-alias')],
         noLocks
       )
-    ).toEqual(['argus-cli'])
+    ).toEqual(['luactl-cli'])
   })
 
   it('judges each requested name independently', () => {
     expect(
       skillUpdateFailedNames(
-        ['argus-cli', 'orchestration'],
-        [placement('argus-cli', 'current'), placement('orchestration', 'outdated')],
+        ['luactl-cli', 'orchestration'],
+        [placement('luactl-cli', 'current'), placement('orchestration', 'outdated')],
         noLocks
       )
     ).toEqual(['orchestration'])
@@ -116,9 +116,9 @@ describe('skillUpdateFailedNames', () => {
     // the CLI's own record of what it wrote.
     expect(
       skillUpdateFailedNames(
-        ['argus-cli'],
-        [placement('argus-cli', 'unrecognized', 'canonical-copy', 'ahead-of-bundle')],
-        new Map([['argus-cli', 'ahead-of-bundle']])
+        ['luactl-cli'],
+        [placement('luactl-cli', 'unrecognized', 'canonical-copy', 'ahead-of-bundle')],
+        new Map([['luactl-cli', 'ahead-of-bundle']])
       )
     ).toEqual([])
   })
@@ -126,45 +126,45 @@ describe('skillUpdateFailedNames', () => {
   it('still reports unrecognized content whose bytes do not match the lock', () => {
     expect(
       skillUpdateFailedNames(
-        ['argus-cli'],
-        [placement('argus-cli', 'unrecognized', 'canonical-copy', 'half-written-bytes')],
-        new Map([['argus-cli', 'ahead-of-bundle']])
+        ['luactl-cli'],
+        [placement('luactl-cli', 'unrecognized', 'canonical-copy', 'half-written-bytes')],
+        new Map([['luactl-cli', 'ahead-of-bundle']])
       )
-    ).toEqual(['argus-cli'])
+    ).toEqual(['luactl-cli'])
   })
 
   it('still reports unrecognized content when the skill has no lock entry', () => {
     expect(
       skillUpdateFailedNames(
-        ['argus-cli'],
-        [placement('argus-cli', 'unrecognized', 'canonical-copy', 'ahead-of-bundle')],
+        ['luactl-cli'],
+        [placement('luactl-cli', 'unrecognized', 'canonical-copy', 'ahead-of-bundle')],
         noLocks
       )
-    ).toEqual(['argus-cli'])
+    ).toEqual(['luactl-cli'])
   })
 
   it('never forgives an outdated copy, even at the lock hash', () => {
     // Lock == disk on an outdated copy means the command provably wrote nothing.
     expect(
       skillUpdateFailedNames(
-        ['argus-cli'],
-        [placement('argus-cli', 'outdated', 'canonical-copy', 'locked-revision')],
-        new Map([['argus-cli', 'locked-revision']])
+        ['luactl-cli'],
+        [placement('luactl-cli', 'outdated', 'canonical-copy', 'locked-revision')],
+        new Map([['luactl-cli', 'locked-revision']])
       )
-    ).toEqual(['argus-cli'])
+    ).toEqual(['luactl-cli'])
   })
 
   it('does not let a lock-matching canonical copy excuse a degraded alias', () => {
     expect(
       skillUpdateFailedNames(
-        ['argus-cli'],
+        ['luactl-cli'],
         [
-          placement('argus-cli', 'unrecognized', 'canonical-copy', 'ahead-of-bundle'),
-          placement('argus-cli', 'inaccessible', 'provider-alias')
+          placement('luactl-cli', 'unrecognized', 'canonical-copy', 'ahead-of-bundle'),
+          placement('luactl-cli', 'inaccessible', 'provider-alias')
         ],
-        new Map([['argus-cli', 'ahead-of-bundle']])
+        new Map([['luactl-cli', 'ahead-of-bundle']])
       )
-    ).toEqual(['argus-cli'])
+    ).toEqual(['luactl-cli'])
   })
 })
 
@@ -182,12 +182,12 @@ describe('skillUpdateFailedNames over a real inventory', () => {
     const root = await mkdtemp(join(tmpdir(), 'orca-skill-outcome-'))
     temporaryDirectories.push(root)
     const homeDir = join(root, 'home')
-    const skillDir = join(homeDir, '.agents', 'skills', 'argus-cli')
+    const skillDir = join(homeDir, '.agents', 'skills', 'luactl-cli')
     await mkdir(skillDir, { recursive: true })
     // Current bytes plus one upstream edit: content no snapshot in this build's
     // registry has ever seen, exactly what `skills update` installs after the
     // source repo moves past the release cut.
-    const current = await readFile(join(repoRoot, 'skills', 'argus-cli', 'SKILL.md'))
+    const current = await readFile(join(repoRoot, 'skills', 'luactl-cli', 'SKILL.md'))
     await writeFile(
       join(skillDir, 'SKILL.md'),
       Buffer.concat([current, Buffer.from('\nUpstream edit published after this build.\n')])
@@ -201,9 +201,9 @@ describe('skillUpdateFailedNames over a real inventory', () => {
       JSON.stringify({
         version: 3,
         skills: {
-          'argus-cli': {
+          'luactl-cli': {
             skillFolderHash,
-            skillPath: 'skills/argus-cli',
+            skillPath: 'skills/luactl-cli',
             source: 'github.com/stablyai/orca'
           }
         }
@@ -227,13 +227,13 @@ describe('skillUpdateFailedNames over a real inventory', () => {
     // come from the lock — the scan now reclassifies that match to 'newer-known'
     // (the #11220 scan half), and the verdict accepts it either way.
     const canonical = inventory.installations.filter(
-      (entry) => entry.name === 'argus-cli' && entry.topology === 'canonical-copy'
+      (entry) => entry.name === 'luactl-cli' && entry.topology === 'canonical-copy'
     )
     expect(canonical).toHaveLength(1)
     expect(canonical[0].status).toBe('newer-known')
     expect(canonical[0].installedReleaseRevision).toBeNull()
 
-    expect(skillUpdateFailedNames(['argus-cli'], inventory.installations, locks)).toEqual([])
+    expect(skillUpdateFailedNames(['luactl-cli'], inventory.installations, locks)).toEqual([])
   })
 
   it('keeps failing the same content when the lock names different bytes', async () => {
@@ -248,8 +248,8 @@ describe('skillUpdateFailedNames over a real inventory', () => {
     })
     const locks = await readGloballyUpdatableSkillLocks({ homeDir })
 
-    expect(skillUpdateFailedNames(['argus-cli'], inventory.installations, locks)).toEqual([
-      'argus-cli'
+    expect(skillUpdateFailedNames(['luactl-cli'], inventory.installations, locks)).toEqual([
+      'luactl-cli'
     ])
   })
 })

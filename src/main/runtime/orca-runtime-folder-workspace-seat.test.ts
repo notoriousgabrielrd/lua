@@ -3,17 +3,17 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { WorkspaceSessionState } from '../../shared/types'
-import { clearProjectAgentCache, PROJECT_AGENTS_DIR } from '../argus/project-agent-definitions'
+import { clearProjectAgentCache, PROJECT_AGENTS_DIR } from '../lua/project-agent-definitions'
 import { OrcaRuntimeService } from './orca-runtime'
 
 vi.mock('electron', () => ({
   BrowserWindow: { fromId: vi.fn(() => null) },
   webContents: { fromId: vi.fn(() => null) },
   ipcMain: { on: vi.fn(), removeListener: vi.fn() },
-  // Why an app path with no resources/argus/agents: these cases are about what the
-  // *workspace* defines, and the baseline Argus ships would otherwise seat six roles
+  // Why an app path with no resources/lua/agents: these cases are about what the
+  // *workspace* defines, and the baseline Lua ships would otherwise seat six roles
   // into every assertion. Layer precedence has its own suite.
-  app: { getPath: vi.fn(() => '/tmp'), getAppPath: vi.fn(() => '/tmp/argus-no-bundle') }
+  app: { getPath: vi.fn(() => '/tmp'), getAppPath: vi.fn(() => '/tmp/lua-no-bundle') }
 }))
 
 const FOLDER_WORKSPACE_ID = 'fw-1'
@@ -46,7 +46,7 @@ describe('OrcaRuntimeService seats in a folder workspace', () => {
 
   beforeEach(async () => {
     clearProjectAgentCache()
-    folderPath = await mkdtemp(join(tmpdir(), 'argus-folder-seats-'))
+    folderPath = await mkdtemp(join(tmpdir(), 'lua-folder-seats-'))
     const agentsDir = join(folderPath, PROJECT_AGENTS_DIR)
     await mkdir(agentsDir, { recursive: true })
     await writeFile(join(agentsDir, 'auditor.md'), '---\nname: AUDITOR\ndescription: a\n---\n')

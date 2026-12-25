@@ -75,7 +75,7 @@ export default function AiVaultPanel(): React.JSX.Element {
   // Why: lets a session whose cwd matches the global terminal resolve to it
   // (see resolveGlobalTerminalWorktreeInfo) even after its tab is closed —
   // that's the only trace left, since vault sessions record cwd, not which
-  // Argus surface launched them.
+  // Lua surface launched them.
   const [globalTerminalCwd, setGlobalTerminalCwd] = useState<string | null>(null)
   useEffect(() => {
     let cancelled = false

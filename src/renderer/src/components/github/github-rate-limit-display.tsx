@@ -188,7 +188,7 @@ export function GitHubRateLimitPanel({ className }: { className?: string }): Rea
           <p className="text-xs text-muted-foreground">
             {translate(
               'auto.components.github.github.rate.limit.display.d5e5de9070',
-              'Argus uses REST, Search, and GraphQL through the GitHub CLI.'
+              'Lua uses REST, Search, and GraphQL through the GitHub CLI.'
             )}
           </p>
           <ProviderHostScopeControl

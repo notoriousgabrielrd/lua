@@ -124,7 +124,7 @@ export function SidebarSettingsHelpMenu(): React.JSX.Element {
     }
     setIsRestartingOrca(true)
     toast.info(
-      translate('auto.components.sidebar.SidebarSettingsHelpMenu.5161eef55d', 'Restarting Argus…')
+      translate('auto.components.sidebar.SidebarSettingsHelpMenu.5161eef55d', 'Restarting Lua…')
     )
     void window.api.app.restart().catch((error) => {
       if (mountedRef.current) {
@@ -132,7 +132,7 @@ export function SidebarSettingsHelpMenu(): React.JSX.Element {
         toast.error(
           translate(
             'auto.components.sidebar.SidebarSettingsHelpMenu.4e8f5710d3',
-            "Couldn't restart Argus."
+            "Couldn't restart Lua."
           ),
           {
             description: error instanceof Error ? error.message : undefined
@@ -324,7 +324,7 @@ export function SidebarSettingsHelpMenu(): React.JSX.Element {
               <RotateCw className="size-3.5" />
               {translate(
                 'auto.components.sidebar.SidebarSettingsHelpMenu.ad3d3ed7f1',
-                'Restart Argus'
+                'Restart Lua'
               )}
             </DropdownMenuItem>
           </DropdownMenuContent>

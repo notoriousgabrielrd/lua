@@ -18,7 +18,7 @@ export type PluginMarketplaceFetchResult = {
 }
 
 /** Fetches a marketplace through system Git so private repositories use the
- * same SSH agent and credential helpers as every other Argus Git operation. */
+ * same SSH agent and credential helpers as every other Lua Git operation. */
 export async function fetchPluginMarketplace(
   source: PluginMarketplaceRegisteredSource
 ): Promise<PluginMarketplaceFetchResult> {

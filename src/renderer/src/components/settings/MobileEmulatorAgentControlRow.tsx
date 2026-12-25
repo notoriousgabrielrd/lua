@@ -20,10 +20,10 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/
 import { translate } from '@/i18n/i18n'
 
 const EMULATOR_CLI_COMMANDS = [
-  'argus emulator list --json',
-  'argus emulator attach "iPhone 16 Pro" --json',
-  'argus emulator tap 0.5 0.7 --json',
-  'argus emulator type "hello" --json'
+  'luactl emulator list --json',
+  'luactl emulator attach "iPhone 16 Pro" --json',
+  'luactl emulator tap 0.5 0.7 --json',
+  'luactl emulator type "hello" --json'
 ] as const
 
 export function MobileEmulatorAgentControlRow(): React.JSX.Element {
@@ -51,7 +51,7 @@ export function MobileEmulatorAgentControlRow(): React.JSX.Element {
           <p className="text-xs text-muted-foreground">
             {translate(
               'auto.components.settings.MobileEmulatorAgentControlRow.ff4b7e65d6',
-              'Let coding agents control the active mobile emulator with Argus CLI commands.'
+              'Let coding agents control the active mobile emulator with Lua CLI commands.'
             )}
           </p>
         </div>
@@ -76,13 +76,13 @@ export function MobileEmulatorAgentControlRow(): React.JSX.Element {
             <p className="text-sm font-medium">
               {translate(
                 'auto.components.settings.MobileEmulatorAgentControlRow.4f2205f3b6',
-                'Enable Argus CLI'
+                'Enable Lua CLI'
               )}
             </p>
             <p className="text-xs text-muted-foreground">
               {translate(
                 'auto.components.settings.MobileEmulatorAgentControlRow.2fef055608',
-                'Registers the Argus CLI command so agents can control the active emulator from their shell.'
+                'Registers the Lua CLI command so agents can control the active emulator from their shell.'
               )}
             </p>
             {setup.cliInstallStatus?.commandPath && setup.cliEnabled ? (
@@ -103,7 +103,7 @@ export function MobileEmulatorAgentControlRow(): React.JSX.Element {
               <p className="text-[11px] leading-snug text-muted-foreground">
                 {translate(
                   'auto.components.settings.MobileEmulatorAgentControlRow.3d34423e88',
-                  'Registering the Argus CLI'
+                  'Registering the Lua CLI'
                 )}{' '}
                 {setup.cliInstallStatus?.commandPath ? (
                   <code className="rounded bg-muted px-1 py-0.5">
@@ -151,17 +151,17 @@ export function MobileEmulatorAgentControlRow(): React.JSX.Element {
             variant="inline"
             title={translate(
               'auto.components.settings.MobileEmulatorAgentControlRow.67e19ee03c',
-              'Argus CLI skill'
+              'Lua CLI skill'
             )}
             description={translate(
               'auto.components.settings.MobileEmulatorAgentControlRow.d94ca6a623',
-              'Enables agents to use Argus CLI commands, including mobile emulator control.'
+              'Enables agents to use Lua CLI commands, including mobile emulator control.'
             )}
             command={cliSkillInstallCommand}
             installedCommand={cliSkillUpdateCommand}
-            terminalTitle="Argus CLI skill setup"
-            terminalAriaLabel="Argus CLI skill install terminal"
-            terminalWorktreeId="settings-mobile-emulator-argus-cli-skill-terminal"
+            terminalTitle="Lua CLI skill setup"
+            terminalAriaLabel="Lua CLI skill install terminal"
+            terminalWorktreeId="settings-mobile-emulator-luactl-cli-skill-terminal"
             terminalShellOverride={activeSkillRuntime.terminalShellOverride}
             installed={setup.cliSkillInstalled}
             loading={setup.cliSkillLoading}
@@ -171,7 +171,7 @@ export function MobileEmulatorAgentControlRow(): React.JSX.Element {
             preInstallNotice={AGENT_SKILL_CLI_PREREQUISITE_NOTICE}
             openingHint={translate(
               'auto.components.settings.MobileEmulatorAgentControlRow.3941719a56',
-              'Checking Argus CLI before opening skill setup.'
+              'Checking Lua CLI before opening skill setup.'
             )}
             onBeforeOpenTerminal={async () => {
               await ensureOrcaCliAvailableForAgentSkillTerminal()

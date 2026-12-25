@@ -37,7 +37,7 @@ vi.mock('../runtime-client', () => {
 import { main } from '../index'
 import { buildWorktree, okFixture, queueFixtures, worktreeListFixture } from '../test-fixtures'
 
-describe('argus computer action CLI routing', () => {
+describe('luactl computer action CLI routing', () => {
   beforeEach(() => {
     vi.restoreAllMocks()
     callMock.mockReset()
@@ -102,7 +102,7 @@ describe('argus computer action CLI routing', () => {
 
     const output = vi.mocked(console.log).mock.calls[0][0]
     expect(output).toContain(
-      'Use `argus computer get-app-state --app com.apple.finder --session manual --window-index 1 --restore-window`'
+      'Use `luactl computer get-app-state --app com.apple.finder --session manual --window-index 1 --restore-window`'
     )
   })
 

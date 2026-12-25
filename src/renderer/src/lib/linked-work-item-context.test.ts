@@ -28,10 +28,10 @@ const LINEAR_ITEM = {
   }
 }
 const PRODUCT_WORKFLOW_PHRASES = [
-  'argus linear',
+  'luactl linear',
   'meta.partial',
   'install',
-  'enable it from Argus Settings',
+  'enable it from Lua Settings',
   'Before planning or editing',
   'Full Linear context was not loaded',
   'linear-tickets completion flow',

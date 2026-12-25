@@ -202,9 +202,9 @@ vi.mock('../telemetry/classify-error', () => ({
 }))
 
 // Why: the real ensure writes to process.resourcesPath (absent under vitest); env assembly only needs the returned dir path.
-vi.mock('../cli/linux-terminal-argus-cli-shim', () => ({
+vi.mock('../cli/linux-terminal-luactl-cli-shim', () => ({
   ensureLinuxTerminalOrcaCliShimDir: (options: { userDataPath: string }) =>
-    join(options.userDataPath, 'linux-argus-cli-shim')
+    join(options.userDataPath, 'linux-luactl-cli-shim')
 }))
 
 vi.mock('../memory/pty-registry', () => ({
@@ -918,7 +918,7 @@ describe('registerPtyHandlers', () => {
 
     it('answers unknown for remote-scoped ids without consulting local providers', async () => {
       // Why: a locally routed provider would answer confidently — and wrongly —
-      // for a PTY that lives on a remote Argus host.
+      // for a PTY that lives on a remote Lua host.
       setLocalPtyProvider(new LocalPtyProvider())
       const controller = registerAgentClaimController()
 
@@ -1984,7 +1984,7 @@ describe('registerPtyHandlers', () => {
           shellOverride: 'wsl.exe',
           terminalWindowsWslDistro: 'Ubuntu',
           env: {
-            PATH: 'C:\\Argus\\bin;C:\\Users\\me\\AppData\\Local\\Microsoft\\WindowsApps',
+            PATH: 'C:\\Lua\\bin;C:\\Users\\me\\AppData\\Local\\Microsoft\\WindowsApps',
             WSLENV: 'ORCA_TERMINAL_HANDLE/u'
           }
         })
@@ -1992,7 +1992,7 @@ describe('registerPtyHandlers', () => {
 
         expect(file).toBe('wsl.exe')
         expect(options.env.PATH).toBe(
-          'C:\\Argus\\bin;C:\\Windows\\System32;C:\\Python314;C:\\Users\\me\\AppData\\Local\\Microsoft\\WindowsApps'
+          'C:\\Lua\\bin;C:\\Windows\\System32;C:\\Python314;C:\\Users\\me\\AppData\\Local\\Microsoft\\WindowsApps'
         )
         const forwardedKeys = options.env.WSLENV.split(':').map((entry) =>
           entry.split('/')[0]!.toLowerCase()
@@ -2100,7 +2100,7 @@ describe('registerPtyHandlers', () => {
       const env = await spawnAndGetEnv()
       expect(env.TERM).toBe('xterm-256color')
       expect(env.COLORTERM).toBe('truecolor')
-      expect(env.TERM_PROGRAM).toBe('Argus')
+      expect(env.TERM_PROGRAM).toBe('Lua')
     })
 
     it('keeps indexed Git prompt guards in a local agent terminal env', async () => {
@@ -2125,7 +2125,7 @@ describe('registerPtyHandlers', () => {
     })
 
     it('advertises OSC 8 hyperlink support via FORCE_HYPERLINK', async () => {
-      // Why: supports-hyperlinks allowlists TERM_PROGRAM and reports false for Argus, so FORCE_HYPERLINK=1 forces detection on (xterm.js handles OSC 8 natively).
+      // Why: supports-hyperlinks allowlists TERM_PROGRAM and reports false for Lua, so FORCE_HYPERLINK=1 forces detection on (xterm.js handles OSC 8 natively).
       const env = await spawnAndGetEnv()
       expect(env.FORCE_HYPERLINK).toBe('1')
     })
@@ -2140,7 +2140,7 @@ describe('registerPtyHandlers', () => {
       expect(env.TERM_PROGRAM_VERSION).toBe('0.0.0-dev')
     })
 
-    it('injects the selected Codex home into Argus terminal PTYs', async () => {
+    it('injects the selected Codex home into Lua terminal PTYs', async () => {
       const env = await spawnAndGetEnv(undefined, undefined, () => TEST_CODEX_HOME)
       expect(env.CODEX_HOME).toBe(TEST_CODEX_HOME)
       expect(env.ORCA_CODEX_HOME).toBe(TEST_CODEX_HOME)
@@ -2387,7 +2387,7 @@ describe('registerPtyHandlers', () => {
       }
 
       posixOnlyIt(
-        'launches plain codex when a REAL rollout sits under a home Argus no longer trusts',
+        'launches plain codex when a REAL rollout sits under a home Lua no longer trusts',
         async () => {
           // Why: the discriminating case — the rollout exists, so only the trust check can
           // reject it. Falling through would resume it under the selected account.
@@ -2671,7 +2671,7 @@ describe('registerPtyHandlers', () => {
       )
     })
 
-    it('injects the OpenCode hook env into Argus terminal PTYs', async () => {
+    it('injects the OpenCode hook env into Lua terminal PTYs', async () => {
       // Why: clear any ambient OPENCODE_CONFIG_DIR so the mock's value is used
       const env = await spawnAndGetEnv(undefined, { OPENCODE_CONFIG_DIR: undefined })
       expect(openCodeBuildPtyEnvMock).toHaveBeenCalledTimes(1)
@@ -2683,7 +2683,7 @@ describe('registerPtyHandlers', () => {
       expect(env.ORCA_OPENCODE_CONFIG_DIR).toBe(env.OPENCODE_CONFIG_DIR)
     })
 
-    it('mirrors the original OpenCode source dir when launched from an Argus overlay shell', async () => {
+    it('mirrors the original OpenCode source dir when launched from a Lua overlay shell', async () => {
       const env = await spawnAndGetEnv({
         OPENCODE_CONFIG_DIR: '/tmp/parent-orca-opencode-overlay',
         ORCA_OPENCODE_SOURCE_CONFIG_DIR: '/tmp/user-opencode-config'
@@ -2697,7 +2697,7 @@ describe('registerPtyHandlers', () => {
       expect(env.ORCA_OPENCODE_SOURCE_CONFIG_DIR).toBe('/tmp/user-opencode-config')
     })
 
-    it('does not treat inherited Argus OpenCode config as user config without a source dir', async () => {
+    it('does not treat inherited Lua OpenCode config as user config without a source dir', async () => {
       const env = await spawnAndGetEnv({
         OPENCODE_CONFIG_DIR: '/tmp/parent-orca-opencode-overlay',
         ORCA_OPENCODE_CONFIG_DIR: '/tmp/parent-orca-opencode-overlay'
@@ -2709,7 +2709,7 @@ describe('registerPtyHandlers', () => {
       expect(env.ORCA_OPENCODE_SOURCE_CONFIG_DIR).toBeUndefined()
     })
 
-    it('restores user OpenCode config when agent status hooks are disabled in a nested Argus shell', async () => {
+    it('restores user OpenCode config when agent status hooks are disabled in a nested Lua shell', async () => {
       const env = await spawnAndGetEnv(
         {
           OPENCODE_CONFIG_DIR: '/tmp/parent-orca-opencode-overlay',
@@ -2784,7 +2784,7 @@ describe('registerPtyHandlers', () => {
       expect(mimoCodeBuildPtyEnvMock).not.toHaveBeenCalled()
     })
 
-    it('restores user MiMo home when agent status hooks are disabled in a nested Argus shell', async () => {
+    it('restores user MiMo home when agent status hooks are disabled in a nested Lua shell', async () => {
       const env = await spawnAndGetEnv(
         {
           MIMOCODE_HOME: '/tmp/parent-orca-mimocode-overlay',
@@ -2804,7 +2804,7 @@ describe('registerPtyHandlers', () => {
     })
 
     posixOnlyIt(
-      'reproduces issue #1534: GUI-launched Argus mirrors zshrc-only OpenCode config',
+      'reproduces issue #1534: GUI-launched Lua mirrors zshrc-only OpenCode config',
       async () => {
         // Why: the reporter's app didn't inherit OPENCODE_CONFIG_DIR; their interactive zsh later exported a company config repo.
         readFileSyncMock.mockImplementation((path: string) => {
@@ -2836,7 +2836,7 @@ describe('registerPtyHandlers', () => {
       }
     )
 
-    it('installs Pi managed extensions without redirecting Argus terminal PTY homes', async () => {
+    it('installs Pi managed extensions without redirecting Lua terminal PTY homes', async () => {
       const env = await spawnAndGetEnv(undefined, { PI_CODING_AGENT_DIR: '/tmp/user-pi-agent' })
       expect(piBuildPtyEnvMock).toHaveBeenCalledWith(
         expect.any(String),
@@ -2968,7 +2968,7 @@ describe('registerPtyHandlers', () => {
       expect(env.ORCA_PI_SOURCE_AGENT_DIR).toBeUndefined()
     })
 
-    it('mirrors the original Pi source dir when launched from an Argus overlay shell', async () => {
+    it('mirrors the original Pi source dir when launched from a Lua overlay shell', async () => {
       const env = await spawnAndGetEnv({
         PI_CODING_AGENT_DIR: '/tmp/parent-orca-pi-overlay',
         ORCA_PI_SOURCE_AGENT_DIR: '/tmp/user-pi-agent'
@@ -3031,7 +3031,7 @@ describe('registerPtyHandlers', () => {
       expect(env.ORCA_OMP_STATUS_EXTENSION).toBeUndefined()
     })
 
-    it('restores user Pi config when agent status hooks are disabled in a nested Argus shell', async () => {
+    it('restores user Pi config when agent status hooks are disabled in a nested Lua shell', async () => {
       const env = await spawnAndGetEnv(
         {
           PI_CODING_AGENT_DIR: '/tmp/parent-orca-pi-overlay',
@@ -3089,7 +3089,7 @@ describe('registerPtyHandlers', () => {
       }
     )
 
-    it('injects the agent hook receiver env into Argus terminal PTYs', async () => {
+    it('injects the agent hook receiver env into Lua terminal PTYs', async () => {
       const env = await spawnAndGetEnv()
       // Why: buildAgentHookEnv must run exactly once per local spawn (inside shared buildPtyHostEnv); the old ad-hoc double-call is gone.
       expect(buildAgentHookEnvMock).toHaveBeenCalledTimes(1)
@@ -3141,11 +3141,9 @@ describe('registerPtyHandlers', () => {
       }))
 
       expect(env.ORCA_ENABLE_GIT_ATTRIBUTION).toBe('1')
-      expect(env.ORCA_GIT_COMMIT_TRAILER).toBe('Co-authored-by: Argus <help@stably.ai>')
-      expect(env.ORCA_GH_PR_FOOTER).toBe('Made with [Argus](https://github.com/stablyai/orca) 🐋')
-      expect(env.ORCA_GH_ISSUE_FOOTER).toBe(
-        'Made with [Argus](https://github.com/stablyai/orca) 🐋'
-      )
+      expect(env.ORCA_GIT_COMMIT_TRAILER).toBe('Co-authored-by: Lua <help@stably.ai>')
+      expect(env.ORCA_GH_PR_FOOTER).toBe('Made with [Lua](https://github.com/stablyai/orca) 🐋')
+      expect(env.ORCA_GH_ISSUE_FOOTER).toBe('Made with [Lua](https://github.com/stablyai/orca) 🐋')
       expect(env.PATH).toContain(expectedAttributionShimDir())
     })
 
@@ -4214,11 +4212,11 @@ describe('registerPtyHandlers', () => {
         try {
           const spawnOptions = await daemonSpawnAndGetOptions(
             {},
-            () => 'C:\\Users\\test\\AppData\\Roaming\\Argus\\codex-runtime-home\\home',
+            () => 'C:\\Users\\test\\AppData\\Roaming\\Lua\\codex-runtime-home\\home',
             undefined,
             {
-              CODEX_HOME: 'C:\\Users\\test\\AppData\\Roaming\\Argus\\codex-runtime-home\\home',
-              ORCA_CODEX_HOME: 'C:\\Users\\test\\AppData\\Roaming\\Argus\\codex-runtime-home\\home'
+              CODEX_HOME: 'C:\\Users\\test\\AppData\\Roaming\\Lua\\codex-runtime-home\\home',
+              ORCA_CODEX_HOME: 'C:\\Users\\test\\AppData\\Roaming\\Lua\\codex-runtime-home\\home'
             },
             {
               cwd: '\\\\wsl.localhost\\Ubuntu\\home\\test\\repo',
@@ -4248,11 +4246,11 @@ describe('registerPtyHandlers', () => {
         try {
           const spawnOptions = await daemonSpawnAndGetOptions(
             {},
-            () => 'C:\\Users\\test\\AppData\\Roaming\\Argus\\codex-runtime-home\\home',
+            () => 'C:\\Users\\test\\AppData\\Roaming\\Lua\\codex-runtime-home\\home',
             undefined,
             {
               CODEX_HOME: 'C:\\Users\\test\\.codex',
-              ORCA_CODEX_HOME: 'C:\\Users\\test\\AppData\\Roaming\\Argus\\codex-runtime-home\\home'
+              ORCA_CODEX_HOME: 'C:\\Users\\test\\AppData\\Roaming\\Lua\\codex-runtime-home\\home'
             },
             { shellOverride: 'wsl.exe' }
           )
@@ -4416,8 +4414,8 @@ describe('registerPtyHandlers', () => {
             PATH: ['/usr/local/bin', '/usr/bin'].join(delimiter)
           })
           const entries = env.PATH.split(delimiter)
-          const shimDir = join('/tmp/orca-user-data', 'linux-argus-cli-shim')
-          // Why: bare `orca` must resolve to the Argus CLI before /usr/bin/orca (the GNOME screen reader) in Argus terminals (#7904).
+          const shimDir = join('/tmp/orca-user-data', 'linux-luactl-cli-shim')
+          // Why: bare `orca` must resolve to the Lua CLI before /usr/bin/orca (the GNOME screen reader) in Lua terminals (#7904).
           expect(entries.indexOf(shimDir)).toBeGreaterThanOrEqual(0)
           expect(entries.indexOf(shimDir)).toBeLessThan(entries.indexOf('/usr/bin'))
           expect(env.ORCA_CLI_COMMAND).toBeUndefined()
@@ -4439,10 +4437,10 @@ describe('registerPtyHandlers', () => {
           const env = await daemonSpawnAndGetEnv({ PATH: '/usr/bin' })
           // The tmux isolation shim dir carries only `tmux`, so it cannot shadow the
           // bundled CLI; the mocked fs here reports tmux in whatever dir comes first.
-          const searchPath = env.PATH.split(delimiter).filter(
+          const firstSearchDir = env.PATH.split(delimiter).find(
             (dir) => dir !== env.ORCA_TMUX_SHIM_DIR
           )
-          expect(searchPath[0]).toBe(join('/tmp/orca-resources', 'bin'))
+          expect(firstSearchDir).toBe(join('/tmp/orca-resources', 'bin'))
         } finally {
           if (resourcesPathDescriptor) {
             Object.defineProperty(process, 'resourcesPath', resourcesPathDescriptor)
@@ -4896,7 +4894,7 @@ describe('registerPtyHandlers', () => {
           env: {
             PATH: `/tmp/orca-agent-teams-bin${delimiter}/usr/bin`,
             ORCA_AGENT_TEAMS_TEAM_ID: 'team-test',
-            TERM_PROGRAM: 'Argus',
+            TERM_PROGRAM: 'Lua',
             ORCA_ATTRIBUTION_SHIM_DIR: '/tmp/stale-attribution'
           },
           envToDelete: ['TERM_PROGRAM', 'ORCA_ATTRIBUTION_SHIM_DIR']
@@ -4942,7 +4940,7 @@ describe('registerPtyHandlers', () => {
           {
             PATH: `/tmp/orca-agent-teams-bin${delimiter}/usr/bin`,
             ORCA_AGENT_TEAMS_TEAM_ID: 'team-test',
-            TERM_PROGRAM: 'Argus',
+            TERM_PROGRAM: 'Lua',
             ORCA_ATTRIBUTION_SHIM_DIR: '/tmp/stale-attribution'
           },
           undefined,
@@ -5184,7 +5182,7 @@ describe('registerPtyHandlers', () => {
       })
 
       it('does not mutate the caller-provided args.env on the daemon path', async () => {
-        // Why: the handler clones baseEnv so IPC-provided env stays pristine; a regression would leak Argus host env back into the renderer's reused copy.
+        // Why: the handler clones baseEnv so IPC-provided env stays pristine; a regression would leak Lua host env back into the renderer's reused copy.
         const daemonSpawn = setupDaemonAdapter()
         const argsEnv: Record<string, string> = { FOO: 'bar' }
         handlers.clear()
@@ -8194,7 +8192,7 @@ describe('registerPtyHandlers', () => {
         TMUX: '/tmp/orca-claude-agent-teams/team-stale,0,1',
         ORCA_AGENT_TEAMS_TEAM_ID: 'team-stale',
         ORCA_AGENT_TEAMS_TOKEN: 'stale-token',
-        TERM_PROGRAM: 'Argus',
+        TERM_PROGRAM: 'Lua',
         ORCA_ATTRIBUTION_SHIM_DIR: '/tmp/stale-attribution'
       },
       launchConfig: {
@@ -11709,7 +11707,7 @@ describe('registerPtyHandlers', () => {
     expect(runtime.preAllocateHandleForPty).toHaveBeenCalledWith(expect.any(String))
   })
 
-  it('forwards the trusted Argus terminal handle into managed WSL terminals', async () => {
+  it('forwards the trusted Lua terminal handle into managed WSL terminals', async () => {
     const platform = Object.getOwnPropertyDescriptor(process, 'platform')
     Object.defineProperty(process, 'platform', {
       configurable: true,
@@ -11742,7 +11740,7 @@ describe('registerPtyHandlers', () => {
     expect(spawnCall[0]).toBe('wsl.exe')
     expect(env.ORCA_TERMINAL_HANDLE).toBe('term_wsl')
     expect(env.ORCA_USER_DATA_PATH).toBe('/tmp/orca-user-data')
-    expect(env.ORCA_CLI_COMMAND).toBe('argus')
+    expect(env.ORCA_CLI_COMMAND).toBe('luactl')
     expect(env.WSLENV?.split(':')).toEqual(
       expect.arrayContaining([
         'ORCA_TERMINAL_HANDLE/u',
@@ -12174,7 +12172,7 @@ describe('registerPtyHandlers', () => {
       registerPtyHandlers(
         mainWindow as never,
         undefined,
-        () => 'C:\\Users\\test\\AppData\\Roaming\\Argus\\codex-runtime-home\\home',
+        () => 'C:\\Users\\test\\AppData\\Roaming\\Lua\\codex-runtime-home\\home',
         () =>
           ({
             terminalWindowsShell: 'wsl.exe',
@@ -12196,7 +12194,7 @@ describe('registerPtyHandlers', () => {
       registerPtyHandlers(
         mainWindow as never,
         undefined,
-        () => 'C:\\Users\\test\\AppData\\Roaming\\Argus\\codex-runtime-home\\home',
+        () => 'C:\\Users\\test\\AppData\\Roaming\\Lua\\codex-runtime-home\\home',
         () =>
           ({
             terminalWindowsShell: 'powershell.exe',
@@ -18586,7 +18584,7 @@ describe('registerPtyHandlers', () => {
     })
   })
 
-  // Why windowless: `argus serve`/CLI runtime creation is the topology that most
+  // Why windowless: `luactl serve`/CLI runtime creation is the topology that most
   // needs informative records — its controller.spawn path must seed them too.
   it('seeds restore records for a runtime-controller created terminal (headless reattach)', async () => {
     const worktreeId = 'repo-restore::/tmp/restore-records'

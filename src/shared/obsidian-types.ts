@@ -41,7 +41,7 @@ export type ObsidianBacklink = {
 }
 
 export type ObsidianNoteSummary = {
-  /** Vault-relative POSIX path, e.g. `Projects/Argus.md`. */
+  /** Vault-relative POSIX path, e.g. `Projects/Lua.md`. */
   path: string
   /** File basename without the extension. */
   name: string

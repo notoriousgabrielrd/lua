@@ -222,7 +222,7 @@ export function AutomationsDetailPane({
                     selectedAutomationRunPage.scheduledFor,
                     relativeNow
                   ),
-                  'Argus',
+                  'Lua',
                   selectedAutomationRunPageWorkspaceDisplay?.detailLabel ??
                     translate(
                       'auto.components.automations.AutomationsPage.noWorkspace',

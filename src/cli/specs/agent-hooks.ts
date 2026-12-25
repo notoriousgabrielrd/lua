@@ -5,22 +5,22 @@ export const AGENT_HOOK_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['agent', 'hooks', 'status'],
     summary: 'Show whether Orca-managed agent status hooks are enabled',
-    usage: 'argus agent hooks status [--json]',
+    usage: 'luactl agent hooks status [--json]',
     allowedFlags: [...GLOBAL_FLAGS],
-    examples: ['argus agent hooks status', 'argus agent hooks status --json']
+    examples: ['luactl agent hooks status', 'luactl agent hooks status --json']
   },
   {
     path: ['agent', 'hooks', 'off'],
     summary: 'Disable Orca-managed agent status hooks and remove local hook entries',
-    usage: 'argus agent hooks off [--json]',
+    usage: 'luactl agent hooks off [--json]',
     allowedFlags: [...GLOBAL_FLAGS],
-    examples: ['argus agent hooks off']
+    examples: ['luactl agent hooks off']
   },
   {
     path: ['agent', 'hooks', 'on'],
     summary: 'Enable Orca-managed agent status hooks',
-    usage: 'argus agent hooks on [--json]',
+    usage: 'luactl agent hooks on [--json]',
     allowedFlags: [...GLOBAL_FLAGS],
-    examples: ['argus agent hooks on']
+    examples: ['luactl agent hooks on']
   }
 ]

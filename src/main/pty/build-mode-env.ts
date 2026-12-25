@@ -1,6 +1,6 @@
-/** Return a copy of an inherited environment without Argus's own build-mode flag. */
+/** Return a copy of an inherited environment without Lua's own build-mode flag. */
 export function stripInheritedBuildModeEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
-  // Why: NODE_ENV in Argus's process is Argus's build mode (electron-vite sets
+  // Why: NODE_ENV in Lua's process is Lua's build mode (electron-vite sets
   // `development` in dev runs), not the user's; leaking it makes `next build`
   // and Vitest take the wrong branch. Caller/renderer env and shell rc still win.
   const next = { ...env }

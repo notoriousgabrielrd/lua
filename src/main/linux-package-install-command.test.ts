@@ -42,7 +42,7 @@ describe('quoteForPosixShell', () => {
 
   it('quotes spaces', async () => {
     const { quoteForPosixShell } = await loadCommandModule()
-    expect(quoteForPosixShell('/tmp/Argus Setup.deb')).toBe("'/tmp/Argus Setup.deb'")
+    expect(quoteForPosixShell('/tmp/Lua Setup.deb')).toBe("'/tmp/Lua Setup.deb'")
   })
 
   it('neutralizes expansion, command substitution, separators, and double quotes', async () => {

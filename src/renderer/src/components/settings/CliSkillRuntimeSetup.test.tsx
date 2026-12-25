@@ -153,7 +153,7 @@ describe('CliSkillRuntimeSetup runtime helpers', () => {
   )
 
   it('preflights npx before Windows-host skill installs', () => {
-    const installCommand = buildAgentFeatureSkillInstallCommand(['argus-cli', 'orchestration'])
+    const installCommand = buildAgentFeatureSkillInstallCommand(['luactl-cli', 'orchestration'])
 
     expect(
       buildSkillCommandForRuntime(
@@ -168,7 +168,7 @@ describe('CliSkillRuntimeSetup runtime helpers', () => {
   })
 
   it('treats missing runtime as a preflighted Windows host fallback for skill installs', () => {
-    const installCommand = buildAgentFeatureSkillInstallCommand(['argus-cli', 'orchestration'])
+    const installCommand = buildAgentFeatureSkillInstallCommand(['luactl-cli', 'orchestration'])
 
     expect(buildSkillCommandForRuntime(installCommand, undefined, 'win32')).toBe(
       `${windowsNpxPreflightPrefix}${windowsNpxGuidance}) else (${installCommand})"`
@@ -191,10 +191,10 @@ describe('CliSkillRuntimeSetup runtime helpers', () => {
   })
 
   it('treats missing runtime as a preflighted Windows host fallback for skill updates', () => {
-    const installCommand = buildAgentFeatureSkillInstallCommand(['argus-cli'])
+    const installCommand = buildAgentFeatureSkillInstallCommand(['luactl-cli'])
 
     expect(
-      buildSkillCommandForRuntime('npx skills update argus-cli --global', undefined, 'win32')
+      buildSkillCommandForRuntime('npx skills update luactl-cli --global', undefined, 'win32')
     ).toBe(`${windowsNpxPreflightPrefix}${windowsNpxGuidance}) else (${installCommand})"`)
   })
 
@@ -292,7 +292,7 @@ describe('CliSkillRuntimeSetup runtime helpers', () => {
     try {
       const copied = buildSkillCommandForRuntime(installCommand, windowsHost, 'win32')
       expect(copied).toBe(installCommand)
-      // Argus forces its own setup terminal to powershell.exe, where cmd.exe works.
+      // Lua forces its own setup terminal to powershell.exe, where cmd.exe works.
       expect(buildSkillSetupTerminalCommand(copied, 'powershell.exe', undefined, 'win32')).toBe(
         `${windowsNpxPreflightPrefix}${windowsNpxGuidance}) else (${installCommand})"`
       )
@@ -324,7 +324,7 @@ describe('CliSkillRuntimeSetup runtime helpers', () => {
     }
   })
 
-  it('adapts bare WSL setup commands to the shell that Argus created', () => {
+  it('adapts bare WSL setup commands to the shell that Lua created', () => {
     const runtime = { runtime: 'wsl', wslDistro: 'Ubuntu', label: 'WSL Ubuntu' } as const
     const skillCommand = 'npx skills add orchestration --global'
     const copiedCommand = buildSkillCommandForRuntime(skillCommand, runtime, 'win32')
@@ -389,19 +389,19 @@ describe('CliSkillRuntimeSetup runtime helpers', () => {
   it('does not wrap unrelated Windows host commands', () => {
     expect(
       buildSkillCommandForRuntime(
-        'argus skills list',
+        'luactl skills list',
         {
           runtime: 'host',
           label: 'Windows'
         },
         'win32'
       )
-    ).toBe('argus skills list')
+    ).toBe('luactl skills list')
   })
 
   it('emits a cmd.exe payload that cannot break its own if/else block', () => {
     const wrapped = buildSkillCommandForRuntime(
-      buildAgentFeatureSkillInstallCommand(['argus-cli', 'orchestration']),
+      buildAgentFeatureSkillInstallCommand(['luactl-cli', 'orchestration']),
       { runtime: 'host', label: 'Windows' },
       'win32'
     )

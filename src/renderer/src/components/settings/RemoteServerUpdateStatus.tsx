@@ -96,7 +96,7 @@ export function getRemoteServerManualUpdateHelp(entry: RemoteServerUpdateEntry):
   if (entry.support?.reason === 'manual-service-update-required') {
     return translate(
       'auto.components.settings.RemoteServerUpdateStatus.serviceManagerHelp',
-      'Update Argus through the service manager that starts this server.'
+      'Update Lua through the service manager that starts this server.'
     )
   }
   if (entry.support?.reason === 'unpackaged-build') {

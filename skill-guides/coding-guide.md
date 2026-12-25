@@ -1,21 +1,21 @@
 ---
 name: coding-guide
 description: >-
-  Replay code in the Argus editor as a step-by-step coding guide instead of editing files
+  Replay code in the Lua editor as a step-by-step coding guide instead of editing files
   yourself. Use when the user asks to "watch" the AI code, wants to "type it myself" with
   guidance, asks for a walkthrough or tutorial of an implementation, or wants to learn from
-  a change as it is written. The agent writes a JSON script of small edits; Argus plays it
-  (`watch`) or shows it as ghost text the user types over (`type`). Use `argus-cli` for the
+  a change as it is written. The agent writes a JSON script of small edits; Lua plays it
+  (`watch`) or shows it as ghost text the user types over (`type`). Use `luactl-cli` for the
   raw file, terminal, and worktree commands.
 ---
 
 # Coding guide
 
 A **coding guide** is a JSON script of small file edits that you write instead of editing the
-files yourself. Argus replays it in the editor, step by step, with your explanation beside it.
+files yourself. Lua replays it in the editor, step by step, with your explanation beside it.
 
-Below, `ORCA` is the CLI you resolved (see the `argus-cli` guide): `$ORCA_CLI_COMMAND` if set,
-else `argus-dev` in a dev checkout, else `argus`.
+Below, `ORCA` is the CLI you resolved (see the `luactl-cli` guide): `$ORCA_CLI_COMMAND` if set,
+else `luactl-dev` in a dev checkout, else `luactl`.
 
 ## When to use it
 
@@ -91,14 +91,14 @@ Typing is free: the step's code is shown as a grey suggestion, and the user may 
 different and mark the step done. So in `type` guides:
 
 - Keep each `oldText` anchor as small and as stable as you can (a signature line, not a whole
-  body). An anchor the user rewrote can no longer be found; Argus then shows that step as a
+  body). An anchor the user rewrote can no longer be found; Lua then shows that step as a
   manual change instead of placing the suggestion.
 - Make steps independent where possible, so one step written differently does not strand the next.
 - Always fill `check`: with free typing it is how the user knows their version still does the job.
 
 ## The user makes the final choice
 
-Starting a guide only delivers it: it waits in Argus (a bubble in the app, a row in the notch)
+Starting a guide only delivers it: it waits in Lua (a bubble in the app, a row in the notch)
 until the user opens it, so tell the user it is ready. On its start screen they see the title, `summary`, how
 many steps and files it has, and `verification` (or a note that the code was never run), then
 picks Watch or Type and presses Start — or dismisses it. `--mode` is only the preselection.
@@ -108,6 +108,6 @@ fill `check` on each step, and never claim in `verification` a test you did not 
 
 ## After it starts
 
-Do not edit the script's files yourself once the guide is running: Argus owns them until it
+Do not edit the script's files yourself once the guide is running: Lua owns them until it
 finishes, and your edits would make later `oldText` matches fail. If the script is wrong,
 tell the user, then fix the script and start a new guide.

@@ -229,7 +229,7 @@ export const getIntegrationsPaneSearchEntries = createLocalizedCatalog(() => [
     ),
     description: translate(
       'auto.components.settings.integrations.search.obsidianDescription',
-      'Obsidian vaults Argus can read, search, and write.'
+      'Obsidian vaults Lua can read, search, and write.'
     ),
     keywords: [
       ...translateSearchKeyword(

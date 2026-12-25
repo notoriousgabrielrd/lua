@@ -28,21 +28,20 @@ const api = vi.hoisted(() => ({
 }))
 
 const note: ObsidianNote = {
-  path: 'Projects/Argus.md',
-  name: 'Argus',
-  title: 'Argus',
+  path: 'Projects/Lua.md',
+  name: 'Lua',
+  title: 'Lua',
   folder: 'Projects',
   size: 100,
   modifiedAt: '2026-09-03T00:00:00.000Z',
   createdAt: '2026-09-01T00:00:00.000Z',
   tags: ['project'],
   frontmatter: { status: 'open' },
-  headings: ['Argus'],
+  headings: ['Lua'],
   outgoingLinks: 0,
-  content:
-    '# Argus\n\nvault **integration** with a [[Notes/Design|design note]].\n\n- one\n- two\n',
+  content: '# Lua\n\nvault **integration** with a [[Notes/Design|design note]].\n\n- one\n- two\n',
   links: [],
-  backlinks: [{ path: 'Notes/Design.md', title: 'Design', line: 4, context: 'See [[Argus]]' }]
+  backlinks: [{ path: 'Notes/Design.md', title: 'Design', line: 4, context: 'See [[Lua]]' }]
 }
 
 let container: HTMLDivElement
@@ -99,7 +98,7 @@ describe('ObsidianNotesPage', () => {
   it('renders the open note with its vault, properties, body, and backlinks', async () => {
     await render()
 
-    expect(api.readNote).toHaveBeenCalledWith({ vault: 'vault-1', note: 'Projects/Argus.md' })
+    expect(api.readNote).toHaveBeenCalledWith({ vault: 'vault-1', note: 'Projects/Lua.md' })
     expect(container.textContent).toContain('Personal')
     expect(container.textContent).toContain('status')
     expect(container.textContent).toContain('Notes/Design.md:4')
@@ -109,10 +108,10 @@ describe('ObsidianNotesPage', () => {
     await render()
 
     // Headings, emphasis, and lists become real elements; the syntax disappears.
-    expect(container.querySelector('h1')?.textContent).toBe('Argus')
+    expect(container.querySelector('h1')?.textContent).toBe('Lua')
     expect(container.querySelector('strong')?.textContent).toBe('integration')
     expect(container.querySelectorAll('li')).toHaveLength(2)
-    expect(container.textContent).not.toContain('# Argus')
+    expect(container.textContent).not.toContain('# Lua')
     expect(container.textContent).not.toContain('**integration**')
   })
 
@@ -175,7 +174,7 @@ describe('ObsidianNotesPage', () => {
     expect(textarea?.value).toBe(note.content)
     await act(async () => {
       if (textarea) {
-        typeInto(textarea, '# Argus\nedited in the main pane')
+        typeInto(textarea, '# Lua\nedited in the main pane')
       }
     })
     await flush()
@@ -187,8 +186,8 @@ describe('ObsidianNotesPage', () => {
 
     expect(api.editNote).toHaveBeenCalledWith({
       vault: 'vault-1',
-      note: 'Projects/Argus.md',
-      content: '# Argus\nedited in the main pane',
+      note: 'Projects/Lua.md',
+      content: '# Lua\nedited in the main pane',
       mode: 'replace'
     })
     // A successful save reloads, which drops the draft and leaves read mode.

@@ -590,13 +590,13 @@ describe('preflight', () => {
     await expect(detectInstalledAgents()).resolves.toEqual(['claude', 'cursor'])
   })
 
-  it('does not report Claude Agent Teams when only the Argus shim is present', async () => {
+  it('does not report Claude Agent Teams when only the Lua shim is present', async () => {
     execFileAsyncMock.mockImplementation(async (command, args) => {
       if (command !== 'which') {
         throw new Error(`unexpected command ${String(command)}`)
       }
       if (String(args[0]) === 'orca') {
-        return { stdout: '/Applications/Argus.app/Contents/MacOS/orca\n' }
+        return { stdout: '/Applications/Lua.app/Contents/MacOS/orca\n' }
       }
       throw new Error('not found')
     })
@@ -604,7 +604,7 @@ describe('preflight', () => {
     await expect(detectInstalledAgents()).resolves.toEqual([])
   })
 
-  it('reports Claude Agent Teams when both Argus and Claude are present', async () => {
+  it('reports Claude Agent Teams when both Lua and Claude are present', async () => {
     execFileAsyncMock.mockImplementation(async (command, args) => {
       if (command !== 'which') {
         throw new Error(`unexpected command ${String(command)}`)
@@ -613,7 +613,7 @@ describe('preflight', () => {
         return { stdout: '/Users/test/.local/bin/claude\n' }
       }
       if (String(args[0]) === 'orca') {
-        return { stdout: '/Applications/Argus.app/Contents/MacOS/orca\n' }
+        return { stdout: '/Applications/Lua.app/Contents/MacOS/orca\n' }
       }
       throw new Error('not found')
     })
@@ -795,8 +795,8 @@ describe('preflight', () => {
       }
       const script = String(args[5])
       expect(script).not.toContain("'orca'")
-      expect(script).not.toContain("'argus-dev'")
-      expect(script).not.toContain("'argus'")
+      expect(script).not.toContain("'luactl-dev'")
+      expect(script).not.toContain("'luactl'")
       if (script.includes("'claude'")) {
         return { stdout: '__ORCA_AGENT_PATH__claude\t/home/test/.local/bin/claude\n' }
       }

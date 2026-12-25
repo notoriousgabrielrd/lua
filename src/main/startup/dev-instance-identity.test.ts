@@ -4,12 +4,12 @@ import { getDevInstanceIdentity } from './dev-instance-identity'
 describe('dev-instance-identity', () => {
   it('keeps packaged identity stable', () => {
     expect(getDevInstanceIdentity(false, {})).toMatchObject({
-      name: 'Argus',
-      appName: 'Argus',
+      name: 'Lua',
+      appName: 'Lua',
       isDev: false,
       devLabel: null,
       dockBadgeLabel: null,
-      appUserModelId: 'dev.argus.desktop'
+      appUserModelId: 'dev.lua.desktop'
     })
   })
 
@@ -20,9 +20,9 @@ describe('dev-instance-identity', () => {
     // Per-branch label differs (window title / app menu)...
     expect(a.name).not.toBe(b.name)
     // ...but the Keychain-driving appName is identical and distinct from prod.
-    expect(a.appName).toBe('Argus Dev')
-    expect(b.appName).toBe('Argus Dev')
-    expect(a.appName).not.toBe('Argus')
+    expect(a.appName).toBe('Lua Dev')
+    expect(b.appName).toBe('Lua Dev')
+    expect(a.appName).not.toBe('Lua')
   })
 
   it('derives a readable dev label from worktree and branch env', () => {
@@ -39,9 +39,9 @@ describe('dev-instance-identity', () => {
       devWorktreeName: 'dev-indicator',
       devRepoRoot: '/repo/worktrees/dev-indicator'
     })
-    expect(identity.name).toBe('Argus: nwparker/dev-indicator')
+    expect(identity.name).toBe('Lua: nwparker/dev-indicator')
     expect(identity.dockBadgeLabel).toBeNull()
-    expect(identity.appUserModelId).toMatch(/^dev\.argus\.desktop\.dev\.[a-f0-9]{10}$/)
+    expect(identity.appUserModelId).toMatch(/^dev\.lua\.desktop\.dev\.[a-f0-9]{10}$/)
   })
 
   it('includes the branch when it differs from the worktree basename', () => {
@@ -52,7 +52,7 @@ describe('dev-instance-identity', () => {
     })
 
     expect(identity.devLabel).toBe('payment-ui @ feature/billing-shell')
-    expect(identity.name).toBe('Argus: feature/billing-shell')
+    expect(identity.name).toBe('Lua: feature/billing-shell')
     expect(identity.dockBadgeLabel).toBeNull()
   })
 
@@ -64,7 +64,7 @@ describe('dev-instance-identity', () => {
     })
 
     expect(identity.devLabel).toBe('manual label')
-    expect(identity.name).toBe('Argus: feature/other')
+    expect(identity.name).toBe('Lua: feature/other')
     expect(identity.dockBadgeLabel).toBeNull()
   })
 })

@@ -54,7 +54,7 @@ export function FeatureWallTourSurface({
   className,
   panelClassName,
   doneLabel = 'Done',
-  footerText = 'Reopen any time from Help > Explore Argus.',
+  footerText = 'Reopen any time from Help > Explore Lua.',
   enableKeyboardShortcut = true,
   compactRail = false,
   detachedFooter = false,

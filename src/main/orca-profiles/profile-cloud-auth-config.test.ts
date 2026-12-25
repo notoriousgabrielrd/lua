@@ -11,11 +11,11 @@ vi.mock('electron', () => ({
   }
 }))
 
-describe('Argus cloud auth config', () => {
+describe('Lua cloud auth config', () => {
   it('reports unconfigured without both API URL and client ID', () => {
     expect(getOrcaCloudAuthConfig({})).toEqual({
       configured: false,
-      setupMessage: 'Argus Cloud sign-in is not configured for this build.'
+      setupMessage: 'Lua Cloud sign-in is not configured for this build.'
     })
   })
 

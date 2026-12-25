@@ -145,7 +145,7 @@ function subscribeLikeOrca(dir) {
       (err, events) => {
         if (err) {
           stats.watchErrors++
-          // Argus's error path: unsubscribe from inside the error callback.
+          // Lua's error path: unsubscribe from inside the error callback.
           if (subRef.current) {
             stats.unsubscribes++
             subRef.current.unsubscribe().catch(() => {})

@@ -219,9 +219,9 @@ export function LinearRow(props: { compact?: boolean } = {}): React.JSX.Element 
 
 const CAPABILITIES = [
   'Start a workspace from any GitHub issue or pull request, prefilled with its title and context',
-  'Browse GitHub issues and pull requests in the Tasks view without leaving Argus',
+  'Browse GitHub issues and pull requests in the Tasks view without leaving Lua',
   'See issue state, review status, and CI checks on every worktree',
-  'Read, comment on, and merge pull requests without leaving Argus'
+  'Read, comment on, and merge pull requests without leaving Lua'
 ] as const
 
 export function IntegrationsStep(): React.JSX.Element {

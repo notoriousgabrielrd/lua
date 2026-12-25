@@ -8,13 +8,13 @@ export function getLinearAgentSkillSetupMissingLabel(
   if (!cliAvailable && !skillInstalled) {
     return translate(
       'auto.components.sidebar.LinearAgentSkillSetupPrompt.missingCliAndSkill',
-      'Argus CLI and Linear agent skill are missing.'
+      'Lua CLI and Linear agent skill are missing.'
     )
   }
   if (!cliAvailable) {
     return translate(
       'auto.components.sidebar.LinearAgentSkillSetupPrompt.missingCli',
-      'Argus CLI is missing.'
+      'Lua CLI is missing.'
     )
   }
   return translate(
@@ -30,13 +30,13 @@ export function getLinearAgentSkillSetupToastTitle(
   if (!cliAvailable && !skillInstalled) {
     return translate(
       'auto.components.sidebar.LinearAgentSkillSetupPrompt.toastMissingCliAndSkill',
-      'Argus CLI and Linear skill are missing'
+      'Lua CLI and Linear skill are missing'
     )
   }
   if (!cliAvailable) {
     return translate(
       'auto.components.sidebar.LinearAgentSkillSetupPrompt.toastMissingCli',
-      'Argus CLI is missing'
+      'Lua CLI is missing'
     )
   }
   return translate(
@@ -76,18 +76,18 @@ function getLinearAgentSkillSetupToastBaseDescription(
   if (!cliAvailable && !skillInstalled) {
     return translate(
       'auto.components.sidebar.LinearAgentSkillSetupPrompt.toastInstallCliAndSkillDescription',
-      'Install the Argus CLI and the Linear skill to enable your agents to read and edit Linear tasks.'
+      'Install the Lua CLI and the Linear skill to enable your agents to read and edit Linear tasks.'
     )
   }
   if (!cliAvailable) {
     return translate(
       'auto.components.sidebar.LinearAgentSkillSetupPrompt.toastInstallCliDescription',
-      'Install the Argus CLI to enable your agents to read and edit Linear tasks.'
+      'Install the Lua CLI to enable your agents to read and edit Linear tasks.'
     )
   }
   return translate(
     'auto.components.sidebar.LinearAgentSkillSetupPrompt.toastInstallSkillDescription',
-    'Install the Linear skill to enable your agents to read and edit Linear tasks through the Argus CLI.'
+    'Install the Linear skill to enable your agents to read and edit Linear tasks through the Lua CLI.'
   )
 }
 

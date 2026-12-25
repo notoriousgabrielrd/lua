@@ -15,9 +15,9 @@ import { formatDatePattern, parseDateInput } from './date-format'
 
 describe('frontmatter', () => {
   it('splits a YAML block from the body and reports the body start line', () => {
-    const parsed = parseNote('---\ntitle: Argus\ntags: [a, b]\n---\n# Heading\nbody\n')
+    const parsed = parseNote('---\ntitle: Lua\ntags: [a, b]\n---\n# Heading\nbody\n')
     expect(parsed.hasFrontmatter).toBe(true)
-    expect(parsed.frontmatter.title).toBe('Argus')
+    expect(parsed.frontmatter.title).toBe('Lua')
     expect(parsed.body).toBe('# Heading\nbody\n')
     expect(parsed.bodyStartLine).toBe(5)
   })
@@ -66,7 +66,7 @@ describe('frontmatter', () => {
 describe('note body parsing', () => {
   const body = [
     '# Title',
-    'Links to [[Projects/Argus|the project]] and ![[diagram.png]].',
+    'Links to [[Projects/Lua|the project]] and ![[diagram.png]].',
     'A markdown [link](Notes/Other.md#Section) too.',
     'Tagged #work/active and #done.',
     '```',
@@ -81,7 +81,7 @@ describe('note body parsing', () => {
     expect(parsed.links).toHaveLength(3)
     expect(parsed.links[0]).toMatchObject({
       kind: 'wikilink',
-      target: 'Projects/Argus',
+      target: 'Projects/Lua',
       alias: 'the project',
       line: 2
     })
@@ -115,23 +115,23 @@ describe('note body parsing', () => {
 
 describe('link resolution', () => {
   const index = buildLinkResolutionIndex([
-    'Argus.md',
-    'Projects/Argus.md',
-    'Archive/Argus.md',
+    'Lua.md',
+    'Projects/Lua.md',
+    'Archive/Lua.md',
     'Notes/Other.md',
     'assets/diagram.png'
   ])
 
   it('prefers an exact path over a bare name', () => {
-    expect(resolveLinkTarget(index, 'Archive/Argus', 'Notes/Other.md')).toBe('Archive/Argus.md')
+    expect(resolveLinkTarget(index, 'Archive/Lua', 'Notes/Other.md')).toBe('Archive/Lua.md')
   })
 
   it('resolves a bare name to the note in the same folder first', () => {
-    expect(resolveLinkTarget(index, 'Argus', 'Archive/Old.md')).toBe('Archive/Argus.md')
+    expect(resolveLinkTarget(index, 'Lua', 'Archive/Old.md')).toBe('Archive/Lua.md')
   })
 
   it('falls back to the shallowest match when no sibling exists', () => {
-    expect(resolveLinkTarget(index, 'Argus', 'Notes/Other.md')).toBe('Argus.md')
+    expect(resolveLinkTarget(index, 'Lua', 'Notes/Other.md')).toBe('Lua.md')
   })
 
   it('resolves attachments by their full name', () => {

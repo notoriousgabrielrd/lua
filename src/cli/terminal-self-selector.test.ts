@@ -41,7 +41,7 @@ describe('--terminal self', () => {
     expect(call).toHaveBeenCalledWith('terminal.resolveSelf', { paneKey: PANE_KEY })
   })
 
-  it('refuses outside an Argus pane rather than falling back to someone else', async () => {
+  it('refuses outside a Lua pane rather than falling back to someone else', async () => {
     delete process.env.ORCA_PANE_KEY
     const call = vi.fn()
 

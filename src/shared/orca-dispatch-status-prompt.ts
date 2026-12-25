@@ -1,12 +1,11 @@
-// Why: full Argus dispatch preambles are multi-KB (CLI instructions before
+// Why: full Lua dispatch preambles are multi-KB (CLI instructions before
 // `=== TASK ===`). A naive first-N-char fold of the agent-status prompt keeps
 // only lifecycle boilerplate and drops the task body the UI needs as a
 // fallback label before orchestration metadata arrives. Compact the status
 // prompt so preamble detection, the live task id, and the task body all fit
 // inside AGENT_STATUS_MAX_FIELD_LENGTH.
 
-export const ORCA_DISPATCH_STATUS_PREAMBLE_PREFIX =
-  'You are working inside Argus, a multi-agent IDE.'
+export const ORCA_DISPATCH_STATUS_PREAMBLE_PREFIX = 'You are working inside Lua, a multi-agent IDE.'
 export const ORCA_DISPATCH_STATUS_TASK_MARKER = '=== TASK ==='
 const ORCA_DISPATCH_STATUS_TASK_ID_MARKER = 'Your task ID is:'
 // Why: real preambles put === TASK === near the end (~4KB+). Scan past the
@@ -85,9 +84,9 @@ export function compactDispatchPromptForStatus(
 }
 
 /**
- * Locate the Argus task separator in a dispatch prompt scan window.
+ * Locate the Lua task separator in a dispatch prompt scan window.
  * Why: base-drift commit subjects are repository-controlled and may mention
- * `=== TASK ===`. Raw multi-line preambles must use the standalone line Argus
+ * `=== TASK ===`. Raw multi-line preambles must use the standalone line Lua
  * emits; already-normalized single-line status previews intentionally keep the
  * marker inline so re-normalization and UI helpers stay consistent.
  */

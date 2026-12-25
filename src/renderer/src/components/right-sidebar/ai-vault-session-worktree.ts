@@ -271,7 +271,7 @@ function compareWorktreeCandidates(left: WorktreeCandidate, right: WorktreeCandi
   return left.source === 'current-path' ? -1 : 1
 }
 
-// Why: vault sessions only record a cwd, never which Argus surface launched
+// Why: vault sessions only record a cwd, never which Lua surface launched
 // them — a session closed and no longer live has no other trace. The global
 // terminal always resolves to one fixed local cwd (main process special-cases
 // FLOATING_TERMINAL_WORKTREE_ID to $HOME/the trusted path), so a session

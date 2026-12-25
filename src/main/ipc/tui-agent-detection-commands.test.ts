@@ -16,6 +16,18 @@ describe('tui agent detection commands', () => {
     expect(commands).toEqual([
       {
         id: 'claude-agent-teams',
+        cmd: 'luactl',
+        requiredCommands: ['claude'],
+        unsupportedRuntimes: ['win32', 'wsl']
+      },
+      {
+        id: 'claude-agent-teams',
+        cmd: 'luactl-dev',
+        requiredCommands: ['claude'],
+        unsupportedRuntimes: ['win32', 'wsl']
+      },
+      {
+        id: 'claude-agent-teams',
         cmd: 'argus',
         requiredCommands: ['claude'],
         unsupportedRuntimes: ['win32', 'wsl']
@@ -40,19 +52,21 @@ describe('tui agent detection commands', () => {
       }
     ])
     expect(getTuiAgentDetectionProbeCommands(commands, 'linux')).toEqual([
-      'argus',
+      'luactl',
       'claude',
+      'luactl-dev',
+      'argus',
       'argus-dev',
       'orca',
       'orca-ide'
     ])
-    expect(resolveDetectedTuiAgentIds(commands, new Set(['argus']), 'linux')).toEqual([])
-    expect(resolveDetectedTuiAgentIds(commands, new Set(['argus', 'claude']), 'linux')).toEqual([
+    expect(resolveDetectedTuiAgentIds(commands, new Set(['luactl']), 'linux')).toEqual([])
+    expect(resolveDetectedTuiAgentIds(commands, new Set(['luactl', 'claude']), 'linux')).toEqual([
       'claude-agent-teams'
     ])
     expect(getTuiAgentDetectionProbeCommands(commands, 'win32')).toEqual([])
     expect(resolveDetectedTuiAgentIds(commands, new Set(['orca', 'claude']), 'win32')).toEqual([])
     expect(getTuiAgentDetectionProbeCommands(commands, 'wsl')).toEqual([])
-    expect(resolveDetectedTuiAgentIds(commands, new Set(['argus', 'claude']), 'wsl')).toEqual([])
+    expect(resolveDetectedTuiAgentIds(commands, new Set(['luactl', 'claude']), 'wsl')).toEqual([])
   })
 })

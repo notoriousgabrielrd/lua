@@ -8,10 +8,10 @@ export async function chooseLocalBuild(
   window: BrowserWindow | null
 ): Promise<LocalBuildCandidate | null> {
   const openDialogOptions: Electron.OpenDialogOptions = {
-    title: 'Choose a Local Argus Build',
+    title: 'Choose a Local Lua Build',
     buttonLabel: 'Choose Build',
     properties: ['openFile'],
-    filters: [{ name: 'Argus update manifest', extensions: ['yml'] }]
+    filters: [{ name: 'Lua update manifest', extensions: ['yml'] }]
   }
   const selection = await (window
     ? dialog.showOpenDialog(window, openDialogOptions)
@@ -36,9 +36,9 @@ export async function chooseLocalBuild(
           } will reconnect after restart.`
     const messageBoxOptions: Electron.MessageBoxOptions = {
       type: 'question',
-      title: 'Use Local Argus Build?',
+      title: 'Use Local Lua Build?',
       message: `${app.getVersion()} → ${candidate.version}`,
-      detail: `${terminalSummary}\nWorkspace cards and settings are compatible with state schema ${SCHEMA_VERSION}.\n\nThe build must have the same valid code signature as Argus or installation will stop.`,
+      detail: `${terminalSummary}\nWorkspace cards and settings are compatible with state schema ${SCHEMA_VERSION}.\n\nThe build must have the same valid code signature as Lua or installation will stop.`,
       buttons: ['Use Local Build', 'Cancel'],
       defaultId: 0,
       cancelId: 1,

@@ -4,17 +4,17 @@ import { summarizeSkillMarkdown } from './skill-metadata'
 describe('summarizeSkillMarkdown', () => {
   it('reads name and folded description from YAML frontmatter', () => {
     const summary = summarizeSkillMarkdown(`---
-name: argus-cli
+name: luactl-cli
 description: >-
   Use the orca CLI to drive a running editor;
   keep worktree comments current.
 ---
 
-# Argus CLI
+# Lua CLI
 `)
 
     expect(summary).toEqual({
-      name: 'argus-cli',
+      name: 'luactl-cli',
       description: 'Use the orca CLI to drive a running editor; keep worktree comments current.'
     })
   })

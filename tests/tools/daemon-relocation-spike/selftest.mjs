@@ -12,7 +12,7 @@ function makeSyntheticInventory() {
   return {
     appDir: 'C:\\App',
     unpackedRoot,
-    hostExe: { name: 'Argus.exe', ...f('C:\\App\\Argus.exe') },
+    hostExe: { name: 'Lua.exe', ...f('C:\\App\\Lua.exe') },
     runtimeData: [
       { name: 'icudtl.dat', ...f('C:\\App\\icudtl.dat') },
       { name: 'snapshot_blob.bin', ...f('C:\\App\\snapshot_blob.bin') },
@@ -97,7 +97,7 @@ function run() {
     const plan = resolveTierFileSet(inv, tier)
     check(`${tier}: no warnings`, plan.warnings.length === 0)
     const dests = plan.ops.map((o) => o.destRel)
-    check(`${tier}: has exe`, dests.includes('Argus.exe'))
+    check(`${tier}: has exe`, dests.includes('Lua.exe'))
     check(`${tier}: has icu`, dests.includes('icudtl.dat'))
     // destRel mirrors the full win-unpacked layout so the require-closure and
     // node-pty native resolution work verbatim from the copy.
@@ -124,9 +124,9 @@ function run() {
   // ── Module-path filter ──────────────────────────────────────────────
   const appDir = 'C:\\Users\\me\\AppData\\Local\\Programs\\orca'
   const modules = [
-    'C:\\Users\\me\\AppData\\Local\\Programs\\orca\\Argus.exe',
+    'C:\\Users\\me\\AppData\\Local\\Programs\\orca\\Lua.exe',
     'C:\\Windows\\System32\\kernel32.dll',
-    'C:\\Users\\me\\AppData\\Local\\orca-daemon-host\\Argus.exe'
+    'C:\\Users\\me\\AppData\\Local\\orca-daemon-host\\Lua.exe'
   ]
   const resident = findAppDirResidentModules(modules, appDir)
   check('detects app-dir module', resident.length === 1)
@@ -139,12 +139,12 @@ function run() {
   // Forward/back-slash + case normalization.
   check(
     'slash + case normalized',
-    findAppDirResidentModules(['c:/a/ARGUS/x.dll'], 'C:\\A\\orca').length === 1
+    findAppDirResidentModules(['c:/a/LUA/x.dll'], 'C:\\A\\orca').length === 1
   )
   check(
     'relocated host has zero app-dir modules',
     findAppDirResidentModules(
-      ['C:\\work\\daemon-host\\Argus.exe', 'C:\\Windows\\System32\\ntdll.dll'],
+      ['C:\\work\\daemon-host\\Lua.exe', 'C:\\Windows\\System32\\ntdll.dll'],
       appDir
     ).length === 0
   )

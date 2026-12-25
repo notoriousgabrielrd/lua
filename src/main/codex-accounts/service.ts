@@ -286,7 +286,7 @@ export class CodexAccountService {
 
   /**
    * Registers a managed Codex account from an already-authenticated `CODEX_HOME`
-   * instead of driving `codex login` here. Lets the `argus account add --agent codex`
+   * instead of driving `codex login` here. Lets the `luactl account add --agent codex`
    * CLI run the login in the user's own terminal on a headless host and then import
    * the captured `auth.json` into managed storage.
    */
@@ -781,7 +781,7 @@ export class CodexAccountService {
   ): Promise<CodexRateLimitAccountsState> {
     const identity = this.readIdentityFromHome(managedHome.managedHomePath, accountId)
     if (!identity.email) {
-      throw new Error('Codex login completed, but Argus could not resolve the account email.')
+      throw new Error('Codex login completed, but Lua could not resolve the account email.')
     }
 
     const now = Date.now()
@@ -860,7 +860,7 @@ export class CodexAccountService {
     await this.runCodexLogin(managedHomePath)
     const identity = this.readIdentityFromHome(managedHomePath, account.id)
     if (!identity.email) {
-      throw new Error('Codex login completed, but Argus could not resolve the account email.')
+      throw new Error('Codex login completed, but Lua could not resolve the account email.')
     }
 
     const settings = this.store.getSettings()
@@ -1139,7 +1139,7 @@ export class CodexAccountService {
 
     const managedHomePath = join(this.getManagedAccountsRoot(), accountId, 'home')
     mkdirSync(managedHomePath, { recursive: true })
-    // Why: marker lets future cleanup prove the path belongs to Argus before deleting anything.
+    // Why: marker lets future cleanup prove the path belongs to Lua before deleting anything.
     writeFileSync(join(managedHomePath, '.orca-managed-home'), `${accountId}\n`, 'utf-8')
     return {
       managedHomePath: this.assertManagedHomePath(managedHomePath, accountId),
@@ -1263,14 +1263,14 @@ export class CodexAccountService {
       })
       return
     }
-    // Why: Argus account switching is meant to swap Codex credentials and quota
+    // Why: Lua account switching is meant to swap Codex credentials and quota
     // identity, not silently fork the user's sandbox/config defaults. Syncing
     // one canonical config into every managed home keeps auth isolated per
     // account while preserving consistent Codex behavior. Managed homes are
     // real CODEX_HOMEs for `codex login`, so relative path-valued settings
     // must keep resolving against the home the config was read from.
     const material = getCodexManagedHookInstallMaterial()
-    // Why: source-home Argus trust is foreign to each managed home's hooks.json.
+    // Why: source-home Lua trust is foreign to each managed home's hooks.json.
     const sanitizedConfig = stripCodexManagedHookTrustEntriesFromConfig(canonicalConfig.contents, {
       runtimeHomePath: canonicalConfig.sourceHomePath,
       sourcePath: canonicalConfig.sourceHooksPath,
@@ -1345,7 +1345,7 @@ export class CodexAccountService {
     // Why: mirroring a custom-provider pin into an OAuth managed home makes
     // the new OAuth credentials inert; fail before login and leave user config intact.
     throw new Error(
-      `Argus cannot add a Codex OAuth account while ~/.codex/config.toml pins the custom provider ${JSON.stringify(modelProvider)}. Keep using the system-default account for this provider, or remove model_provider (or set it to "openai") before adding an OAuth account. Argus left your config unchanged.`
+      `Lua cannot add a Codex OAuth account while ~/.codex/config.toml pins the custom provider ${JSON.stringify(modelProvider)}. Keep using the system-default account for this provider, or remove model_provider (or set it to "openai") before adding an OAuth account. Lua left your config unchanged.`
     )
   }
 
@@ -1460,7 +1460,7 @@ export class CodexAccountService {
         !wslInfo.linuxPath.includes('/.local/share/orca/codex-accounts/') ||
         !wslInfo.linuxPath.endsWith('/home')
       ) {
-        throw new Error('Managed WSL Codex home is outside Argus account storage.')
+        throw new Error('Managed WSL Codex home is outside Lua account storage.')
       }
       if (
         expectedAccountId !== undefined &&
@@ -1507,20 +1507,20 @@ export class CodexAccountService {
           }
           return toWindowsWslPath(canonicalLinuxPath, wslInfo.distro)
         } catch (error) {
-          throw new Error('Managed WSL Codex home is outside Argus account storage.', {
+          throw new Error('Managed WSL Codex home is outside Lua account storage.', {
             cause: error
           })
         }
       }
 
       if (wslInfo.linuxPath.split('/').includes('..')) {
-        throw new Error('Managed WSL Codex home is outside Argus account storage.')
+        throw new Error('Managed WSL Codex home is outside Lua account storage.')
       }
       if (!existsSync(candidatePath)) {
         throw new Error('Managed Codex home directory does not exist on disk.')
       }
       if (!existsSync(join(candidatePath, '.orca-managed-home'))) {
-        throw new Error('Managed Codex home is missing Argus ownership marker.')
+        throw new Error('Managed Codex home is missing Lua ownership marker.')
       }
       if (
         expectedAccountId !== undefined &&

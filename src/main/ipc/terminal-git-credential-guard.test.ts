@@ -72,12 +72,12 @@ describe('applyTerminalGitCredentialPromptGuard', () => {
     }
   })
 
-  it('does not treat a generic Argus CLI command as an agent', () => {
+  it('does not treat a generic Lua CLI command as an agent', () => {
     const env: Record<string, string> = { PATH: '/usr/bin' }
 
     expect(
       applyTerminalGitCredentialPromptGuard(env, {
-        launchCommand: 'argus status',
+        launchCommand: 'luactl status',
         platform: 'linux'
       })
     ).toBe(false)

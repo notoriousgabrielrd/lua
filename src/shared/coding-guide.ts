@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 /**
  * Contract for a coding guide: a script an agent writes instead of editing files itself.
- * Argus replays it step by step — typing the code live ("watch") or showing it as ghost
+ * Lua replays it step by step — typing the code live ("watch") or showing it as ghost
  * text the user types over ("type").
  */
 export const CODING_GUIDE_VERSION = 1

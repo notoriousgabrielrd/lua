@@ -220,7 +220,7 @@ export function PluginSettingsRow({
               <span>
                 {translate(
                   'auto.components.settings.PluginSettingsRow.killListMessage',
-                  "Argus's safety list disabled this plugin: {{value0}}",
+                  "Lua's safety list disabled this plugin: {{value0}}",
                   { value0: plugin.blockedByKillList.reason }
                 )}
                 {plugin.blockedByKillList.advisoryUrl ? (

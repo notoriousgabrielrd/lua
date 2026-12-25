@@ -85,7 +85,7 @@ export function AddRepoHostSelector({
                 <Popover open={addHostOpen} onOpenChange={setAddHostOpen}>
                   <PopoverTrigger asChild>
                     <CommandItem
-                      value="Add remote host SSH host Argus server"
+                      value="Add remote host SSH host Lua server"
                       onSelect={() => setAddHostOpen(true)}
                       className="items-start gap-2 px-3 py-2 text-xs text-muted-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground"
                     >
@@ -102,7 +102,7 @@ export function AddRepoHostSelector({
                         <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">
                           {translate(
                             'auto.components.sidebar.AddRepoHostSelector.addRemoteHostDetail',
-                            'SSH host or Argus server'
+                            'SSH host or Lua server'
                           )}
                         </span>
                       </span>
@@ -153,7 +153,7 @@ export function AddRepoHostSelector({
                         <span className="mt-0.5 text-[11px] text-muted-foreground">
                           {translate(
                             'auto.components.sidebar.AddRepoHostSelector.addRemoteServerDetail',
-                            'Pair with Argus running on another computer.'
+                            'Pair with Lua running on another computer.'
                           )}
                         </span>
                       </button>

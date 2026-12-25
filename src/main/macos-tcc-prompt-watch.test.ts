@@ -13,9 +13,9 @@ import {
 const REAL_PROMPT_LINE =
   '2026-07-27 15:35:26.136 Df tccd[79149:c81551c] [com.apple.TCC:access] AUTHREQ_PROMPTING: msgID=80871.81, service=kTCCServiceSystemPolicyDocumentsFolder, subject=Sub:{com.orca.tccprobe.shapecapture}Resp:{TCCDProcess: identifier=com.orca.tccprobe.shapecapture, pid=74171, auid=501, euid=501, binary_path=/private/tmp/tccprobe/TccProbe.app/Contents/MacOS/TccProbe},'
 
-// Same shape, but the #9756 case: an agent CLI accesses, Argus is held responsible.
+// Same shape, but the #9756 case: an agent CLI accesses, Lua is held responsible.
 const ORCA_APPDATA_LINE =
-  '2026-07-27 15:40:02.001 Df tccd[79149:c81551c] [com.apple.TCC:access] AUTHREQ_PROMPTING: msgID=80871.99, service=kTCCServiceSystemPolicyAppData, subject=Sub:{node-5555494487fbc7467d473fd8b0a397018cbf954b}Resp:{TCCDProcess: identifier=dev.argus.desktop, pid=47548, auid=501, euid=501, binary_path=/opt/homebrew/Cellar/node/26.5.0/bin/node},'
+  '2026-07-27 15:40:02.001 Df tccd[79149:c81551c] [com.apple.TCC:access] AUTHREQ_PROMPTING: msgID=80871.99, service=kTCCServiceSystemPolicyAppData, subject=Sub:{node-5555494487fbc7467d473fd8b0a397018cbf954b}Resp:{TCCDProcess: identifier=dev.lua.desktop, pid=47548, auid=501, euid=501, binary_path=/opt/homebrew/Cellar/node/26.5.0/bin/node},'
 
 // Preflight checks dominate the TCC subsystem and must never count as a dialog.
 const PREFLIGHT_LINE =
@@ -33,8 +33,8 @@ describe('parseTccPromptEvent', () => {
 
   it('separates the accessing binary from the responsible app', () => {
     const event = parseTccPromptEvent(ORCA_APPDATA_LINE)
-    // The whole point of #9756: the dialog says Argus, but node did the access.
-    expect(event?.responsibleIdentifier).toBe('dev.argus.desktop')
+    // The whole point of #9756: the dialog says Lua, but node did the access.
+    expect(event?.responsibleIdentifier).toBe('dev.lua.desktop')
     expect(event?.accessingIdentifier).toBe('node-5555494487fbc7467d473fd8b0a397018cbf954b')
     expect(event?.binaryPath).toBe('/opt/homebrew/Cellar/node/26.5.0/bin/node')
   })
@@ -49,14 +49,14 @@ describe('parseTccPromptEvent', () => {
 })
 
 describe('isOrcaAttributedPrompt', () => {
-  it('accepts the app and detached terminal helper across Argus build identities', () => {
+  it('accepts the app and detached terminal helper across Lua build identities', () => {
     for (const id of [
-      'dev.argus.desktop',
-      'dev.argus.desktop.helper',
-      'dev.argus.desktop.dev',
-      'dev.argus.desktop.dev.helper',
-      'dev.argus.desktop.local',
-      'dev.argus.desktop.local.helper'
+      'dev.lua.desktop',
+      'dev.lua.desktop.helper',
+      'dev.lua.desktop.dev',
+      'dev.lua.desktop.dev.helper',
+      'dev.lua.desktop.local',
+      'dev.lua.desktop.local.helper'
     ]) {
       expect(
         isOrcaAttributedPrompt({
@@ -78,12 +78,12 @@ describe('isOrcaAttributedPrompt', () => {
     ).toBe(false)
   })
 
-  it('rejects unrelated services even when Argus is responsible', () => {
+  it('rejects unrelated services even when Lua is responsible', () => {
     expect(
       isOrcaAttributedPrompt({
         service: 'kTCCServiceMicrophone',
         accessingIdentifier: 'orca',
-        responsibleIdentifier: 'dev.argus.desktop'
+        responsibleIdentifier: 'dev.lua.desktop'
       })
     ).toBe(false)
   })
@@ -152,7 +152,7 @@ describe('MacosTccPromptWatch', () => {
     expect(onPrompt).toHaveBeenCalledTimes(1)
     expect(onPrompt.mock.calls[0][0]).toMatchObject({
       service: 'kTCCServiceSystemPolicyAppData',
-      responsibleIdentifier: 'dev.argus.desktop'
+      responsibleIdentifier: 'dev.lua.desktop'
     })
     watch.stop()
   })

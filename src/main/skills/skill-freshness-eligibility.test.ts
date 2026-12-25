@@ -5,7 +5,7 @@ import {
 } from '../../shared/skill-freshness'
 import { eligibleSkillUpdateNames } from './skill-freshness-eligibility'
 
-const globallyUpdatableNames = new Set(['computer-use', 'argus-cli', 'orchestration'])
+const globallyUpdatableNames = new Set(['computer-use', 'luactl-cli', 'orchestration'])
 
 function eligible(installations: SkillFreshnessInstallation[]): string[] {
   return eligibleSkillUpdateNames(installations, globallyUpdatableNames)
@@ -42,15 +42,15 @@ describe('skill freshness name-scoped update eligibility', () => {
   it('offers a name when at least one supported placement is outdated and all are official', () => {
     expect(
       eligible([
-        placement('argus-cli'),
-        placement('argus-cli', {
-          id: 'argus-cli-claude',
+        placement('luactl-cli'),
+        placement('luactl-cli', {
+          id: 'luactl-cli-claude',
           rootId: 'home-claude',
           topology: 'provider-alias',
           status: 'current'
         })
       ])
-    ).toEqual(['argus-cli'])
+    ).toEqual(['luactl-cli'])
   })
 
   it.each([
@@ -69,10 +69,10 @@ describe('skill freshness name-scoped update eligibility', () => {
       // stake. The canonical copy converges and the outlier is reported separately.
       expect(
         eligible([
-          placement('argus-cli'),
-          placement('argus-cli', { id: `outlier-${status}-${topology}`, status, topology })
+          placement('luactl-cli'),
+          placement('luactl-cli', { id: `outlier-${status}-${topology}`, status, topology })
         ])
-      ).toEqual(['argus-cli'])
+      ).toEqual(['luactl-cli'])
     }
   )
 
@@ -83,9 +83,9 @@ describe('skill freshness name-scoped update eligibility', () => {
       // real data-loss case the rail exists to avoid.
       expect(
         eligible([
-          placement('argus-cli', { id: 'blocked-canonical', status }),
-          placement('argus-cli', {
-            id: 'argus-cli-claude',
+          placement('luactl-cli', { id: 'blocked-canonical', status }),
+          placement('luactl-cli', {
+            id: 'luactl-cli-claude',
             rootId: 'home-claude',
             topology: 'provider-alias',
             status: 'outdated'
@@ -100,17 +100,17 @@ describe('skill freshness name-scoped update eligibility', () => {
     // and the duplicate row is flagged as maybe-not-reached rather than blocking.
     expect(
       eligible([
-        placement('argus-cli'),
-        placement('argus-cli', {
-          id: 'argus-cli-gemini',
+        placement('luactl-cli'),
+        placement('luactl-cli', {
+          id: 'luactl-cli-gemini',
           rootId: 'home-gemini',
-          unresolvedPath: '/home/.gemini/skills/argus-cli',
-          resolvedPath: '/home/.gemini/skills/argus-cli',
+          unresolvedPath: '/home/.gemini/skills/luactl-cli',
+          resolvedPath: '/home/.gemini/skills/luactl-cli',
           topology: 'independent-copy',
           status: 'current'
         })
       ])
-    ).toEqual(['argus-cli'])
+    ).toEqual(['luactl-cli'])
   })
 
   it('does not promise an update when only an unreachable duplicate is outdated', () => {
@@ -138,10 +138,10 @@ describe('skill freshness name-scoped update eligibility', () => {
     // reliable target, so a duplicate-only skill stays unoffered.
     expect(
       eligible([
-        placement('argus-cli', {
+        placement('luactl-cli', {
           rootId: 'home-gemini',
-          unresolvedPath: '/home/.gemini/skills/argus-cli',
-          resolvedPath: '/home/.gemini/skills/argus-cli',
+          unresolvedPath: '/home/.gemini/skills/luactl-cli',
+          resolvedPath: '/home/.gemini/skills/luactl-cli',
           topology: 'independent-copy',
           status: 'outdated'
         })
@@ -166,14 +166,14 @@ describe('skill freshness name-scoped update eligibility', () => {
   })
 
   it('does not offer an official canonical copy missing from the updater lock (#10791)', () => {
-    expect(eligibleSkillUpdateNames([placement('argus-cli')], new Set())).toEqual([])
+    expect(eligibleSkillUpdateNames([placement('luactl-cli')], new Set())).toEqual([])
   })
 
   it('builds only an explicit, deterministic global command', () => {
-    expect(buildTargetedSkillUpdateCommand(['orchestration', 'argus-cli', 'argus-cli'])).toBe(
-      'npx skills update argus-cli orchestration --global'
+    expect(buildTargetedSkillUpdateCommand(['orchestration', 'luactl-cli', 'luactl-cli'])).toBe(
+      'npx skills update luactl-cli orchestration --global'
     )
     expect(buildTargetedSkillUpdateCommand([])).toBeNull()
-    expect(buildTargetedSkillUpdateCommand(['argus-cli;echo unsafe'])).toBeNull()
+    expect(buildTargetedSkillUpdateCommand(['luactl-cli;echo unsafe'])).toBeNull()
   })
 })

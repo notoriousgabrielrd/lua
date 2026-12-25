@@ -166,7 +166,7 @@ function runNpxSkills(args: string[]): Promise<number> {
 
 type SkillMutationVerb = 'install' | 'update'
 
-/** Agents Argus can see on this host, as `skills --agent` keys. */
+/** Agents Lua can see on this host, as `skills --agent` keys. */
 function detectSkillsCliAgentKeys(): string[] {
   const runtime = process.platform
   const probes = getTuiAgentDetectionProbeCommands(KNOWN_TUI_AGENT_DETECTION_COMMANDS, runtime)
@@ -223,7 +223,7 @@ function resolveInstallAgentKeys(flags: Map<string, string | boolean>): string[]
     'invalid_environment',
     'No coding agent detected on this host, so there is no install target. Pass ' +
       '--agent <name>[,<name>...] to choose targets explicitly — --agent universal ' +
-      'writes only the shared .agents/skills directory that Argus reads.'
+      'writes only the shared .agents/skills directory that Lua reads.'
   )
 }
 
@@ -252,8 +252,8 @@ function formatSkillSelectionHelp(verb: SkillMutationVerb, skillNames: string[])
     `Choose one or more skills to ${verb}:`,
     ...skillNames.map((name) => `  ${name}`),
     '',
-    `Usage: argus skills ${verb} --skill <name> [--skill <name> ...]`,
-    `   or: argus skills ${verb} --all`
+    `Usage: luactl skills ${verb} --skill <name> [--skill <name> ...]`,
+    `   or: luactl skills ${verb} --all`
   ].join('\n')
 }
 
@@ -280,8 +280,8 @@ function createSkillMutationHandler(verb: SkillMutationVerb): CommandHandler {
     if (process.env.ORCA_CLI_CWD) {
       throw new RuntimeClientError(
         'invalid_environment',
-        `argus skills ${verb} writes to the machine that runs it, but this shell forwards ` +
-          `argus to the Argus host. Run the same argus skills ${verb} command on the machine ` +
+        `luactl skills ${verb} writes to the machine that runs it, but this shell forwards ` +
+          `luactl to the Lua host. Run the same luactl skills ${verb} command on the machine ` +
           "you want it on, where it can detect that host's agents."
       )
     }
@@ -307,7 +307,7 @@ function createSkillMutationHandler(verb: SkillMutationVerb): CommandHandler {
       // that stream is not JSON, so --json can't be honored here.
       throw new RuntimeClientError(
         'invalid_argument',
-        `argus skills ${verb} --json only supports --dry-run. Real ${verb}s stream ` +
+        `luactl skills ${verb} --json only supports --dry-run. Real ${verb}s stream ` +
           "npx's own output, which isn't JSON."
       )
     }

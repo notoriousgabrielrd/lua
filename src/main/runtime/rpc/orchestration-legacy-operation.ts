@@ -7,6 +7,16 @@ import { OrchestrationError } from '../orchestration/orchestration-error'
 
 const MESSAGE_TYPE_SET = new Set<string>(MESSAGE_TYPES)
 
+// Why the retired names stay: an older CLI sends its own binary name over RPC.
+export const LEGACY_COMPATIBILITY_CLI_COMMANDS = [
+  'orca',
+  'argus',
+  'argus-dev',
+  'luactl',
+  'luactl-dev'
+] as const
+export type LegacyCompatibilityCliCommand = (typeof LEGACY_COMPATIBILITY_CLI_COMMANDS)[number]
+
 export type LegacySendParams = {
   from?: string
   to?: string
@@ -30,7 +40,7 @@ export type LegacyCheckParams = {
   timeoutMs?: number
   compatibilityAck?: string
   compatibilityQuestionAck?: string
-  compatibilityCliCommand?: 'orca' | 'argus' | 'argus-dev'
+  compatibilityCliCommand?: LegacyCompatibilityCliCommand
 }
 
 export type LegacyAskParams = {
@@ -41,8 +51,8 @@ export type LegacyAskParams = {
   resume?: string
   options?: string
   timeoutMs?: number
-  compatibilityCliCommand?: 'orca' | 'argus' | 'argus-dev'
-  compatibilityWindowsCommand?: 'orca' | 'argus'
+  compatibilityCliCommand?: LegacyCompatibilityCliCommand
+  compatibilityWindowsCommand?: 'orca' | 'argus' | 'luactl'
 }
 
 export type LegacyReplyParams = {
@@ -162,7 +172,7 @@ export function parseLegacyOptions(raw: string | undefined): string[] {
 export function supportedLegacyHints(
   message: MessageRow,
   principal: LegacyCompatibilityPrincipalRow,
-  cliCommand: 'orca' | 'argus' | 'argus-dev'
+  cliCommand: LegacyCompatibilityCliCommand
 ): string[] {
   if (
     principal.role !== 'coordinator' ||

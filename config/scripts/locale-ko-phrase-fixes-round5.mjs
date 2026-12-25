@@ -47,7 +47,7 @@ export const KO_PHRASE_FIXES_ROUND5 = [
     whenEnIncludes: 'actionable issues'
   },
   { pattern: /설정 > 통합/g, replacement: '설정 > 연동', whenEnIncludes: 'Integrations' },
-  { pattern: /Argus 기술/g, replacement: 'Argus 스킬', whenEnIncludes: 'Argus skill' },
+  { pattern: /Lua 기술/g, replacement: 'Lua 스킬', whenEnIncludes: 'Lua skill' },
   { pattern: /확인하다 #/g, replacement: '체크 #', whenEnIncludes: 'check #' },
   { pattern: /제출하다\./g, replacement: '제출.', whenEnIncludes: 'to submit.' },
   { pattern: /추적하다/g, replacement: '추적', whenEnIncludes: 'trace' },

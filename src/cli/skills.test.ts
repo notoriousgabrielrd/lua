@@ -90,7 +90,7 @@ vi.mock('./runtime-client', async () => {
 import { dispatch } from './dispatch'
 import { main } from './index'
 
-describe('argus skills CLI', () => {
+describe('luactl skills CLI', () => {
   beforeEach(() => {
     vi.restoreAllMocks()
     runtimeClientConstructorMock.mockClear()
@@ -211,7 +211,7 @@ describe('argus skills CLI', () => {
     await main(['--help'], '/tmp/repo')
 
     expect(String(logSpy.mock.calls[0]?.[0])).toContain(
-      'Usage: argus skills get <topic> [--full] [--json]'
+      'Usage: luactl skills get <topic> [--full] [--json]'
     )
     expect(String(logSpy.mock.calls[1]?.[0])).toContain(
       'Commands:\n  list               List version-matched skill guides'
@@ -220,10 +220,10 @@ describe('argus skills CLI', () => {
       'get                Print a version-matched skill guide'
     )
     expect(String(logSpy.mock.calls[1]?.[0])).toContain(
-      'install            Install bundled Argus skills'
+      'install            Install bundled Lua skills'
     )
     expect(String(logSpy.mock.calls[1]?.[0])).toContain(
-      'update             Update already-installed Argus skills'
+      'update             Update already-installed Lua skills'
     )
     expect(String(logSpy.mock.calls[2]?.[0])).toContain('Skills:\n  skills list')
     expect(String(logSpy.mock.calls[2]?.[0])).toContain('skills update')
@@ -254,8 +254,8 @@ describe('argus skills CLI', () => {
         '  gamma',
         '  zeta',
         '',
-        'Usage: argus skills install --skill <name> [--skill <name> ...]',
-        '   or: argus skills install --all',
+        'Usage: luactl skills install --skill <name> [--skill <name> ...]',
+        '   or: luactl skills install --all',
         ''
       ].join('\n')
     )
@@ -319,7 +319,7 @@ describe('argus skills CLI', () => {
           error: {
             code: 'invalid_argument',
             message:
-              "argus skills install --json only supports --dry-run. Real installs stream npx's " +
+              "luactl skills install --json only supports --dry-run. Real installs stream npx's " +
               "own output, which isn't JSON."
           },
           _meta: { runtimeId: null }
@@ -337,7 +337,7 @@ describe('argus skills CLI', () => {
     await main(['skills', 'install', '--skill', 'alpha', '--dry-run'], '/tmp/repo')
 
     expect(stdoutText(stdoutSpy)).toBe(
-      'npx --yes skills add https://github.com/notoriousgabrielrd/argus --skill alpha --global --agent claude-code --agent universal -y\n\n' +
+      'npx --yes skills add https://github.com/notoriousgabrielrd/lua --skill alpha --global --agent claude-code --agent universal -y\n\n' +
         'Rerun without --dry-run to install now.\n'
     )
     expect(spawnMock).not.toHaveBeenCalled()
@@ -352,7 +352,7 @@ describe('argus skills CLI', () => {
       `${JSON.stringify(
         {
           command:
-            'npx --yes skills add https://github.com/notoriousgabrielrd/argus --skill alpha --global --agent claude-code --agent universal -y',
+            'npx --yes skills add https://github.com/notoriousgabrielrd/lua --skill alpha --global --agent claude-code --agent universal -y',
           skills: ['alpha'],
           global: true,
           executed: false
@@ -369,7 +369,7 @@ describe('argus skills CLI', () => {
     await main(['skills', 'install', '--skill', 'alpha', '--local', '--dry-run'], '/tmp/repo')
 
     expect(stdoutText(stdoutSpy)).toBe(
-      'npx --yes skills add https://github.com/notoriousgabrielrd/argus --skill alpha --agent claude-code --agent universal -y\n\n' +
+      'npx --yes skills add https://github.com/notoriousgabrielrd/lua --skill alpha --agent claude-code --agent universal -y\n\n' +
         'Rerun without --dry-run to install now.\n'
     )
 
@@ -383,7 +383,7 @@ describe('argus skills CLI', () => {
       `${JSON.stringify(
         {
           command:
-            'npx --yes skills add https://github.com/notoriousgabrielrd/argus --skill alpha --agent claude-code --agent universal -y',
+            'npx --yes skills add https://github.com/notoriousgabrielrd/lua --skill alpha --agent claude-code --agent universal -y',
           skills: ['alpha'],
           global: false,
           executed: false
@@ -410,7 +410,7 @@ describe('argus skills CLI', () => {
         '--yes',
         'skills',
         'add',
-        'https://github.com/notoriousgabrielrd/argus',
+        'https://github.com/notoriousgabrielrd/lua',
         '--skill',
         'alpha',
         '--agent',
@@ -445,7 +445,7 @@ describe('argus skills CLI', () => {
         '--yes',
         'skills',
         'add',
-        'https://github.com/notoriousgabrielrd/argus',
+        'https://github.com/notoriousgabrielrd/lua',
         '--skill',
         'alpha',
         '--global',
@@ -493,7 +493,7 @@ describe('argus skills CLI', () => {
         '--yes',
         'skills',
         'add',
-        'https://github.com/notoriousgabrielrd/argus',
+        'https://github.com/notoriousgabrielrd/lua',
         '--skill',
         'alpha',
         '--global',
@@ -523,7 +523,7 @@ describe('argus skills CLI', () => {
         '--yes',
         'skills',
         'add',
-        'https://github.com/notoriousgabrielrd/argus',
+        'https://github.com/notoriousgabrielrd/lua',
         '--skill',
         'alpha',
         '--skill',
@@ -571,8 +571,8 @@ describe('argus skills CLI', () => {
         '  gamma',
         '  zeta',
         '',
-        'Usage: argus skills update --skill <name> [--skill <name> ...]',
-        '   or: argus skills update --all',
+        'Usage: luactl skills update --skill <name> [--skill <name> ...]',
+        '   or: luactl skills update --all',
         ''
       ].join('\n')
     )
@@ -629,13 +629,13 @@ describe('argus skills CLI', () => {
     )
   })
 
-  it('refuses a real run when the shell forwards argus to the Argus host', async () => {
+  it('refuses a real run when the shell forwards luactl to the Lua host', async () => {
     vi.stubEnv('ORCA_CLI_CWD', '/home/alice/wt')
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
 
     await main(['skills', 'install', '--skill', 'alpha'], '/tmp/repo')
 
-    // Why: the SSH relay and WSL bridge run argv on the Argus host, so a real
+    // Why: the SSH relay and WSL bridge run argv on the Lua host, so a real
     // install there would silently skip the machine the user is sitting on.
     expect(spawnMock).not.toHaveBeenCalled()
     expect(process.exitCode).toBe(1)
@@ -731,7 +731,7 @@ describe('argus skills CLI', () => {
     expect(spawnMock.mock.calls[0]?.[2]?.env?.PATH).toBe(`/usr/bin${delimiter}/bin`)
   })
 
-  it('refuses to install when Argus detects no agent, instead of targeting them all', async () => {
+  it('refuses to install when Lua detects no agent, instead of targeting them all', async () => {
     detectCommandsMock.mockReturnValue(new Set<string>())
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
 
@@ -765,14 +765,14 @@ describe('argus skills CLI', () => {
     expect(detectCommandsMock).not.toHaveBeenCalled()
   })
 
-  it('maps detected agents onto the skills CLI namespace, not Argus ids', async () => {
+  it('maps detected agents onto the skills CLI namespace, not Lua ids', async () => {
     const stdoutSpy = vi.spyOn(process.stdout, 'write').mockImplementation(() => true)
     detectCommandsMock.mockReturnValue(new Set<string>(['claude', 'cursor-agent', 'rovo']))
 
     await main(['skills', 'install', '--skill', 'alpha', '--dry-run'], '/tmp/repo')
 
     // Why: `skills add` exits 1 on an unknown --agent, and the ids differ —
-    // Argus's `claude` is `claude-code` and its `rovo` is `rovodev`.
+    // Lua's `claude` is `claude-code` and its `rovo` is `rovodev`.
     expect(stdoutText(stdoutSpy)).toContain(
       '--agent claude-code --agent cursor --agent rovodev --agent universal'
     )
@@ -870,7 +870,7 @@ describe('argus skills CLI', () => {
         '--yes',
         'skills',
         'add',
-        'https://github.com/notoriousgabrielrd/argus',
+        'https://github.com/notoriousgabrielrd/lua',
         '--skill',
         'alpha',
         '--skill',
@@ -895,7 +895,7 @@ describe('argus skills CLI', () => {
     )
 
     expect(stdoutText(stdoutSpy)).toBe(
-      'npx --yes skills add https://github.com/notoriousgabrielrd/argus --skill alpha --global --agent claude-code --agent universal -y\n\n' +
+      'npx --yes skills add https://github.com/notoriousgabrielrd/lua --skill alpha --global --agent claude-code --agent universal -y\n\n' +
         'Rerun without --dry-run to install now.\n'
     )
     expect(spawnMock).not.toHaveBeenCalled()
@@ -913,7 +913,7 @@ describe('argus skills CLI', () => {
 
     // Why: stdout belongs to the child, so this record has to go to stderr.
     expect(stderrSpy).toHaveBeenCalledWith(
-      'Running: npx --yes skills add https://github.com/notoriousgabrielrd/argus --skill alpha --global --agent claude-code --agent universal -y\n'
+      'Running: npx --yes skills add https://github.com/notoriousgabrielrd/lua --skill alpha --global --agent claude-code --agent universal -y\n'
     )
   })
 
@@ -949,7 +949,7 @@ describe('argus skills CLI', () => {
           error: {
             code: 'invalid_argument',
             message:
-              "argus skills update --json only supports --dry-run. Real updates stream npx's " +
+              "luactl skills update --json only supports --dry-run. Real updates stream npx's " +
               "own output, which isn't JSON."
           },
           _meta: { runtimeId: null }

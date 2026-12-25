@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { isSeatNameValid } from './argus/terminal-seat'
+import { isSeatNameValid } from './lua/terminal-seat'
 import { salvagedOptional, salvagingRecord } from './zod-salvage'
 
 const worktreeIdSchema = z.string().min(1)

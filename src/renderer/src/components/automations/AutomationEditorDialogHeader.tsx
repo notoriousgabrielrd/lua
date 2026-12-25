@@ -117,7 +117,7 @@ export function AutomationEditorDialogHeader({
               <ToggleGroupItem value="orca" className={modeToggleItemClassName}>
                 {translate(
                   'auto.components.automations.AutomationEditorDialogHeader.6f309eef8d',
-                  'Argus'
+                  'Lua'
                 )}
               </ToggleGroupItem>
               <ToggleGroupItem value="hermes" className={modeToggleItemClassName}>

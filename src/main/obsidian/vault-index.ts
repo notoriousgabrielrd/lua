@@ -116,7 +116,7 @@ function buildIndex(
 /**
  * Re-stats the vault on every call and re-reads only the notes whose size or
  * mtime moved. That keeps the index honest when an agent edits a note with
- * plain file tools instead of going through `argus obsidian`.
+ * plain file tools instead of going through `luactl obsidian`.
  */
 export function getVaultIndex(vault: ObsidianVault): VaultIndex {
   const previous = CACHE.get(vault.id)

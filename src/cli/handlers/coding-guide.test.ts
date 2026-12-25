@@ -55,7 +55,7 @@ function writeGuide(content: unknown): string {
   return file
 }
 
-describe('argus guide start', () => {
+describe('luactl guide start', () => {
   beforeEach(() => {
     vi.restoreAllMocks()
     vi.unstubAllEnvs()

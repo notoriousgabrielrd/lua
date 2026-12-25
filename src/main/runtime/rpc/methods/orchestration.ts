@@ -27,6 +27,7 @@ import { ORCHESTRATION_RUN_METHODS } from './orchestration-runs'
 import { ORCHESTRATION_WORKER_METHODS } from './orchestration-worker-methods'
 import { ORCHESTRATION_FEDERATION_METHODS } from './orchestration-federation-methods'
 import { OrchestrationError } from '../../orchestration/orchestration-error'
+import { LEGACY_COMPATIBILITY_CLI_COMMANDS } from '../orchestration-legacy-operation'
 import type { OrcaRuntimeService } from '../../orca-runtime'
 import type { RunRow } from '../../orchestration/types'
 import { encodeFederatedControlMessage } from '../../orchestration/federation-control-message'
@@ -34,6 +35,8 @@ import {
   ORCHESTRATION_FEDERATION_CONTROL_MAIL_PROTOCOL_VERSION,
   ORCHESTRATION_FEDERATION_LIFECYCLE_SETTLEMENT_PROTOCOL_VERSION
 } from '../../../../shared/protocol-version'
+
+const LegacyCompatibilityCliCommand = z.enum(LEGACY_COMPATIBILITY_CLI_COMMANDS)
 
 const TASK_STATUSES: TaskStatus[] = [
   'pending',
@@ -125,7 +128,7 @@ const CheckParams = z
     ack: OptionalString,
     compatibilityAck: OptionalString,
     compatibilityQuestionAck: OptionalString,
-    compatibilityCliCommand: z.enum(['orca', 'argus', 'argus-dev']).optional(),
+    compatibilityCliCommand: LegacyCompatibilityCliCommand.optional(),
     run: OptionalString,
     wait: OptionalBoolean,
     timeoutMs: OptionalFiniteNumber
@@ -225,8 +228,8 @@ const AskParams = z
     timeoutMs: OptionalFiniteNumber,
     from: OptionalString,
     run: OptionalString,
-    compatibilityCliCommand: z.enum(['orca', 'argus', 'argus-dev']).optional(),
-    compatibilityWindowsCommand: z.enum(['orca', 'argus']).optional()
+    compatibilityCliCommand: LegacyCompatibilityCliCommand.optional(),
+    compatibilityWindowsCommand: z.enum(['orca', 'argus', 'luactl']).optional()
   })
   .superRefine((params, ctx) => {
     if ((params.question ? 1 : 0) + (params.resume ? 1 : 0) !== 1) {
@@ -554,7 +557,7 @@ export const ORCHESTRATION_METHODS: RpcMethod[] = [
           ) {
             throw new OrchestrationError(
               'capability_unsupported',
-              `Federated Dispatch ${dispatchId} does not support coordinator control mail; start a fresh worker after updating its Argus server.`
+              `Federated Dispatch ${dispatchId} does not support coordinator control mail; start a fresh worker after updating its Lua server.`
             )
           }
           if (db.getWorkerDispatch(dispatchId)?.state !== 'ready') {

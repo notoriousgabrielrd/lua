@@ -680,7 +680,7 @@ test.describe('Browser Tab', () => {
     }
   })
 
-  test('plain links stay current while explicit new-tab gestures activate Argus tabs', async ({
+  test('plain links stay current while explicit new-tab gestures activate Lua tabs', async ({
     electronApp,
     orcaPage
   }) => {

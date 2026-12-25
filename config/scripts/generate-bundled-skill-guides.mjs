@@ -10,13 +10,13 @@ const REPO_ROOT = path.resolve(SCRIPT_DIR, '..', '..')
 const CANONICAL_GUIDE_NAMES = [
   'computer-use',
   'linear-tickets',
-  'argus-cli',
-  'argus-emulator',
-  'argus-emulator-android',
-  'argus-linear',
-  'argus-obsidian',
-  'argus-per-workspace-env',
-  'argus-seats',
+  'luactl-cli',
+  'luactl-emulator',
+  'luactl-emulator-android',
+  'luactl-linear',
+  'luactl-obsidian',
+  'luactl-per-workspace-env',
+  'luactl-seats',
   'coding-guide',
   'orchestration'
 ]
@@ -26,32 +26,32 @@ const CANONICAL_GUIDE_NAMES = [
 const GUIDE_ALIASES = {
   'computer-use': [],
   'linear-tickets': [],
-  'argus-cli': ['orca-cli'],
-  'argus-emulator': ['orca-emulator'],
-  'argus-emulator-android': ['orca-emulator-android'],
-  'argus-linear': ['orca-linear'],
-  'argus-obsidian': ['orca-obsidian'],
-  'argus-per-workspace-env': ['orca-per-workspace-env'],
-  'argus-seats': ['orca-seats'],
+  'luactl-cli': ['orca-cli', 'argus-cli'],
+  'luactl-emulator': ['orca-emulator', 'argus-emulator'],
+  'luactl-emulator-android': ['orca-emulator-android', 'argus-emulator-android'],
+  'luactl-linear': ['orca-linear', 'argus-linear'],
+  'luactl-obsidian': ['orca-obsidian', 'argus-obsidian'],
+  'luactl-per-workspace-env': ['orca-per-workspace-env', 'argus-per-workspace-env'],
+  'luactl-seats': ['orca-seats', 'argus-seats'],
   'coding-guide': [],
   orchestration: []
 }
 
 // Why: a stubbed topic ships a hybrid discovery stub as its installable projection while
-// `orca skills get <topic>` still serves the full version-matched guide from the binary.
+// `luactl skills get <topic>` still serves the full version-matched guide from the binary.
 // Migrating a topic here is effectively one-way — earlier fat installs rely on the stub
 // landing to converge — so entries are added as skills convert, never removed. The stub
 // body lives in skill-stubs/<topic>.md; the projection reuses the guide's own frontmatter.
 const STUB_TOPICS = [
   'computer-use',
   'linear-tickets',
-  'argus-cli',
-  'argus-emulator',
-  'argus-emulator-android',
-  'argus-linear',
-  'argus-obsidian',
-  'argus-per-workspace-env',
-  'argus-seats',
+  'luactl-cli',
+  'luactl-emulator',
+  'luactl-emulator-android',
+  'luactl-linear',
+  'luactl-obsidian',
+  'luactl-per-workspace-env',
+  'luactl-seats',
   'coding-guide',
   'orchestration'
 ]

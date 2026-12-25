@@ -14,9 +14,9 @@ const BASE_LOCALE_KEY_OVERRIDES = {
   'auto.components.onboarding.ThemeStep.ab2a583a97': { ja: 'カーソル' },
   'menu.reportCrash': { ko: '크래시 신고...', zh: '报告崩溃...', ja: 'クラッシュを報告...' },
   'menu.showMobileButton': {
-    ko: 'Argus 모바일 버튼 표시',
-    zh: '显示 Argus Mobile 按钮',
-    ja: 'Argus Mobile ボタンを表示'
+    ko: 'Lua 모바일 버튼 표시',
+    zh: '显示 Lua Mobile 按钮',
+    ja: 'Lua Mobile ボタンを表示'
   },
   'menu.toggleLeftSidebar': {
     ko: '왼쪽 사이드바 표시/숨기기',
@@ -33,7 +33,7 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '打开工作树面板',
     ja: 'ワークツリーパレットを開く'
   },
-  'menu.exploreOrca': { ko: 'Argus 둘러보기', zh: '探索 Argus', ja: 'Argus を探索' },
+  'menu.exploreOrca': { ko: 'Lua 둘러보기', zh: '探索 Lua', ja: 'Lua を探索' },
   'worktreeJumpPalette.matchLabel.issue': { ko: '이슈', zh: '议题', ja: 'Issue' },
   'worktreeJumpPalette.matchLabel.comment': { ko: '댓글', zh: '评论', ja: 'コメント' },
   'auto.hooks.useSettingsNavigationMetadata.13241992bd': {
@@ -176,7 +176,7 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '打开 Linear 任务',
     ja: 'Linear タスクを開く'
   },
-  // Onboarding pill beside Argus Mobile: "New" marks a new feature, not a create action.
+  // Onboarding pill beside Lua Mobile: "New" marks a new feature, not a create action.
   'auto.components.sidebar.SidebarNav.c86d83b5c3': {
     ko: '신규',
     zh: '新功能',
@@ -188,9 +188,9 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ja: 'Discord'
   },
   'auto.components.sidebar.SidebarSettingsHelpMenu.ad3d3ed7f1': {
-    ko: 'Argus 재시작',
-    zh: '重启 Argus',
-    ja: 'Argus を再起動'
+    ko: 'Lua 재시작',
+    zh: '重启 Lua',
+    ja: 'Lua を再起動'
   },
   'auto.components.sidebar.workspace.status.5f9ca31a84': {
     ko: '대기 중',
@@ -213,9 +213,9 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ja: '終了中…'
   },
   'auto.components.status.bar.ResourceUsageStatusSegment.53dd5560ae': {
-    ko: 'Argus 접기',
-    zh: '折叠 Argus',
-    ja: 'Argus を折りたたむ'
+    ko: 'Lua 접기',
+    zh: '折叠 Lua',
+    ja: 'Lua を折りたたむ'
   },
   'auto.components.settings.ManageSessionsSection.a06ababda0': {
     ko: '모두 강제 종료',
@@ -328,9 +328,9 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     ja: 'Linear イシューを検索...'
   },
   'auto.web.WebConnect.e3bcd082ac': {
-    ko: 'Argus에 연결',
-    zh: '连接到 Argus',
-    ja: 'Argus に接続'
+    ko: 'Lua에 연결',
+    zh: '连接到 Lua',
+    ja: 'Lua に接続'
   },
   'auto.App.caea5b51b9': {
     ko: '지금 재시작',

@@ -541,14 +541,14 @@ function createWebPreloadApi(): Partial<PreloadApi> {
       configured: false,
       state: 'unconfigured' as const,
       persistence: 'none' as const,
-      setupMessage: 'Argus Cloud sign-in is not available in the browser fallback.'
+      setupMessage: 'Lua Cloud sign-in is not available in the browser fallback.'
     })
 
   return {
     app: {
       getIdentity: () =>
         Promise.resolve({
-          name: 'Argus',
+          name: 'Lua',
           isDev: false,
           devLabel: null,
           devBranch: null,
@@ -1418,7 +1418,7 @@ function createRuntimeEnvironmentsApi(): NonNullable<Partial<PreloadApi>['runtim
     addFromPairingCode: async ({ name, pairingCode }) => {
       const offer = parseWebPairingInput(pairingCode)
       if (!offer) {
-        throw new Error('Invalid Argus pairing code.')
+        throw new Error('Invalid Lua pairing code.')
       }
       const previousEnvironment = activeEnvironment
       closeActiveRuntimeClients()
@@ -1491,7 +1491,7 @@ function createRuntimeEnvironmentsApi(): NonNullable<Partial<PreloadApi>['runtim
           kind: 'host-unreachable',
           message: translate(
             'auto.web.webPreloadApi.remotePairingUnreachable',
-            'Cannot reach Argus at {{endpoint}}.',
+            'Cannot reach Lua at {{endpoint}}.',
             { endpoint: parsed.value.displayEndpoint }
           )
         }
@@ -1517,7 +1517,7 @@ function createRuntimeEnvironmentsApi(): NonNullable<Partial<PreloadApi>['runtim
           kind: 'environment-save-failed',
           message: translate(
             'auto.web.webPreloadApi.remotePairingSaveFailed',
-            'Argus verified the host but could not save it. Check browser storage and try again.'
+            'Lua verified the host but could not save it. Check browser storage and try again.'
           )
         }
       }
@@ -2945,7 +2945,7 @@ function createPreflightApi(): NonNullable<Partial<PreloadApi>['preflight']> {
 function createCliApi(): NonNullable<Partial<PreloadApi>['cli']> {
   const status = {
     platform: getBrowserPlatform(),
-    commandName: getBrowserPlatform() === 'linux' ? 'argus' : 'argus',
+    commandName: 'luactl',
     commandPath: null,
     pathDirectory: null,
     pathConfigured: false,
@@ -2955,7 +2955,7 @@ function createCliApi(): NonNullable<Partial<PreloadApi>['cli']> {
     state: 'unsupported',
     currentTarget: null,
     unsupportedReason: 'launch_mode_unavailable',
-    detail: 'CLI registration is managed on the Argus server, not in the web browser.'
+    detail: 'CLI registration is managed on the Lua server, not in the web browser.'
   } as const
   return {
     getInstallStatus: () => Promise.resolve(status),
@@ -2989,7 +2989,7 @@ function createAgentHooksApi(): NonNullable<Partial<PreloadApi>['agentHooks']> {
       state: 'not_installed',
       configPath: '',
       managedHooksPresent: false,
-      detail: 'Agent hook status is only available on the Argus server.'
+      detail: 'Agent hook status is only available on the Lua server.'
     } as const)
   return {
     claudeStatus: () => status('claude'),
@@ -3056,7 +3056,7 @@ function createComputerUsePermissionsApi(): NonNullable<
         helperAppPath: null,
         openedSettings: false,
         launchedHelper: false,
-        nextStep: 'Computer-use permissions are managed on the Argus server.'
+        nextStep: 'Computer-use permissions are managed on the Lua server.'
       })),
     reset: () =>
       Promise.resolve({
@@ -3685,13 +3685,13 @@ function resolveEnvironment(selector: string): StoredWebRuntimeEnvironment {
   if (environment.compatibleEnvironmentIds?.includes(selector)) {
     return environment
   }
-  throw new Error(`Unknown Argus runtime environment: ${selector}`)
+  throw new Error(`Unknown Lua runtime environment: ${selector}`)
 }
 
 function requireActiveEnvironment(): StoredWebRuntimeEnvironment {
   activeEnvironment = activeEnvironment ?? readStoredWebRuntimeEnvironment()
   if (!activeEnvironment) {
-    throw new Error('Pair this web client with an Argus server first.')
+    throw new Error('Pair this web client with a Lua server first.')
   }
   return activeEnvironment
 }
@@ -3703,7 +3703,7 @@ function requireActiveEnvironmentOrNull(): StoredWebRuntimeEnvironment | null {
 
 function assertActiveEnvironment(environmentId: string): void {
   if (requireActiveEnvironment().id !== environmentId) {
-    throw new Error('The paired Argus server changed while the request was in progress.')
+    throw new Error('The paired Lua server changed while the request was in progress.')
   }
 }
 
@@ -3930,7 +3930,7 @@ function getStoredOnboarding(): OnboardingState {
     return closed
   }
   const closed = closeWebOnboarding(getDefaultOnboardingState())
-  // Why: paired clients already have an Argus server; skip desktop first-run onboarding that would probe browser-local tools.
+  // Why: paired clients already have a Lua server; skip desktop first-run onboarding that would probe browser-local tools.
   writeJson(ONBOARDING_STORAGE_KEY, closed)
   return closed
 }

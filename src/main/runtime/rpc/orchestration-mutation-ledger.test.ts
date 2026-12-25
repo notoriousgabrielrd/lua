@@ -291,7 +291,7 @@ describe('durable orchestration mutation ledger', () => {
         data: {
           requestId: 'mutation_worker_start',
           dispatchId: started.dispatch.id,
-          recoveryCommand: `argus orchestration worker-show --dispatch ${started.dispatch.id} --json`
+          recoveryCommand: `luactl orchestration worker-show --dispatch ${started.dispatch.id} --json`
         }
       }
     })

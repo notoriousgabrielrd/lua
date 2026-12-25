@@ -127,7 +127,7 @@ describe('parseArgs', () => {
         {
           path: ['emulator', 'permissions'],
           summary: 'Permissions',
-          usage: 'argus emulator permissions <op> <package> [permission]',
+          usage: 'luactl emulator permissions <op> <package> [permission]',
           allowedFlags: ['op', 'package', 'permission'],
           positionalArgs: ['op', 'package', 'permission']
         }
@@ -172,13 +172,13 @@ describe('command aliases', () => {
         ['worktree', 'delete']
       ],
       summary: 'Remove a worktree',
-      usage: 'argus worktree rm --worktree <selector>',
+      usage: 'luactl worktree rm --worktree <selector>',
       allowedFlags: ['worktree', 'force']
     },
     {
       path: ['repo', 'show'],
       summary: 'Show a repo',
-      usage: 'argus repo show --repo <selector>',
+      usage: 'luactl repo show --repo <selector>',
       allowedFlags: ['repo'],
       positionalArgs: ['repo']
     }
@@ -244,7 +244,7 @@ describe('validateCommandAndFlags', () => {
     {
       path: ['demo'],
       summary: 'Demo command',
-      usage: 'argus demo',
+      usage: 'luactl demo',
       allowedFlags: []
     }
   ]
@@ -287,7 +287,7 @@ describe('validateCommandAndFlags', () => {
       {
         path: ['worktree', 'rm'],
         summary: 'Remove a worktree',
-        usage: 'argus worktree rm',
+        usage: 'luactl worktree rm',
         allowedFlags: ['worktree', 'force', 'run-hooks']
       }
     ]
@@ -310,7 +310,7 @@ describe('validateCommandAndFlags', () => {
       {
         path: ['worktree', 'rm'],
         summary: 'Remove a worktree',
-        usage: 'argus worktree rm',
+        usage: 'luactl worktree rm',
         allowedFlags: []
       }
     ]
@@ -322,7 +322,7 @@ describe('validateCommandAndFlags', () => {
     } catch (error) {
       const data = (error as { data?: { suggestions: string[]; nextSteps: string[] } }).data
       expect(data?.suggestions).toContain('worktree rm')
-      expect(data?.nextSteps[0]).toContain('argus worktree rm')
+      expect(data?.nextSteps[0]).toContain('luactl worktree rm')
     }
   })
 })

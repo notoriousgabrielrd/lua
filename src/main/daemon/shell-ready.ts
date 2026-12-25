@@ -32,16 +32,16 @@ function getShellReadyWrapperRoot(): string {
 }
 
 // Why: if our own process inherited ZDOTDIR from a parent shell that was
-// itself an Argus PTY (e.g. the user launched Argus from a terminal inside a
-// running Argus), that ZDOTDIR points at an Argus shell-ready wrapper dir.
+// itself a Lua PTY (e.g. the user launched Lua from a terminal inside a
+// running Lua), that ZDOTDIR points at a Lua shell-ready wrapper dir.
 // Propagating it as the new PTY's ORCA_ORIG_ZDOTDIR makes the wrapper's
 // `source "$ORCA_ORIG_ZDOTDIR/.zshenv"` line source itself recursively —
 // zsh gives "job table full or recursion limit exceeded" and the shell
 // never reaches a usable prompt.
 //
-// Any path component ending in `/shell-ready/zsh` is an Argus wrapper dir
+// Any path component ending in `/shell-ready/zsh` is a Lua wrapper dir
 // (regardless of whether it came from this daemon's userData, a packaged
-// Argus, or a different dev build). Treat it as if ZDOTDIR were unset so the
+// Lua, or a different dev build). Treat it as if ZDOTDIR were unset so the
 // caller falls back to HOME for the user's real config root.
 function normalizeOriginalZdotdirCandidate(value: string | undefined): string | null {
   if (!value) {
@@ -87,7 +87,7 @@ function shellReadyWrappersExist(): boolean {
 }
 
 export function getDaemonBashShellReadyRcfileContent(): string {
-  return `# Argus daemon bash shell-ready wrapper
+  return `# Lua daemon bash shell-ready wrapper
 [[ -f /etc/profile ]] && source /etc/profile
 if [[ -f "$HOME/.bash_profile" ]]; then
   source "$HOME/.bash_profile"
@@ -96,7 +96,7 @@ elif [[ -f "$HOME/.bash_login" ]]; then
 elif [[ -f "$HOME/.profile" ]]; then
   source "$HOME/.profile"
 fi
-# Why: enable bracketed paste so Argus can deliver a multiline startup prompt as
+# Why: enable bracketed paste so Lua can deliver a multiline startup prompt as
 # a single literal paste (ESC[200~…ESC[201~); without it, older readline builds
 # treat each embedded newline as Enter and mangle the prompt into PS2
 # continuation. Modern readline defaults this on; force it for the rest.
@@ -125,12 +125,12 @@ __orca_restore_agent_teams_path() {
   export PATH="\${ORCA_AGENT_TEAMS_SHIM_DIR}:$PATH"
 }
 __orca_restore_agent_teams_path
-# Why: user startup files may set the default OpenCode config after Argus's
+# Why: user startup files may set the default OpenCode config after Lua's
 # spawn env; restore the Orca-managed config dir before the first prompt.
 [[ -n "\${ORCA_OPENCODE_CONFIG_DIR:-}" ]] && export OPENCODE_CONFIG_DIR="\${ORCA_OPENCODE_CONFIG_DIR}"
 [[ -n "\${ORCA_MIMOCODE_HOME:-}" ]] && export MIMOCODE_HOME="\${ORCA_MIMOCODE_HOME}"
 ${getPosixOmpShellWrapper()}
-# Why: Codex must keep using Argus's runtime CODEX_HOME after profile scripts.
+# Why: Codex must keep using Lua's runtime CODEX_HOME after profile scripts.
 [[ -n "\${ORCA_CODEX_HOME:-}" ]] && export CODEX_HOME="\${ORCA_CODEX_HOME}"
 # Why: emit OSC 133 C/D so terminal-command-lifecycle can drop stale agent
 # status when the foreground command exits — mirrors the zsh daemon wrapper.
@@ -146,7 +146,7 @@ __orca_osc133_precmd() {
   printf "\\033]133;A\\007"
   # Why: emit the shell-ready marker here (not a trailing PROMPT_COMMAND entry)
   # so a framework that must be last in PROMPT_COMMAND — bash-preexec — is not
-  # displaced by one of Argus's own hooks.
+  # displaced by one of Lua's own hooks.
   [[ "\${ORCA_SHELL_READY_MARKER:-0}" == "1" ]] && printf "${SHELL_READY_MARKER}"
 }
 __orca_run_user_debug_trap() {
@@ -177,7 +177,7 @@ __orca_osc133_preexec() {
 # Why: runs LAST every prompt — closes the prompt window (so command starts emit
 # C) and re-arms our single DEBUG trap. A framework that replaced DEBUG at the
 # first prompt is captured and chained rather than discarded, so it keeps working
-# while its re-arm can no longer silence Argus's command-start signal.
+# while its re-arm can no longer silence Lua's command-start signal.
 __orca_osc133_epilogue() {
   unset __orca_in_prompt_command
   local __orca_spec="$(trap -p DEBUG)"
@@ -224,7 +224,7 @@ trap '__orca_osc133_preexec' DEBUG
 }
 
 export function getDaemonZshShellReadyRcfileContent(): string {
-  return `# Argus daemon zsh shell-ready wrapper
+  return `# Lua daemon zsh shell-ready wrapper
 ${getZshStartupFileSourceBlock({
   fileName: '.zshrc',
   interactiveOnly: true,
@@ -273,7 +273,7 @@ __orca_osc133_preexec() {
   printf "\\033]133;C\\007"
   __orca_in_command=1
 }
-# Why: prepend so Argus captures $? before user prompt hooks can overwrite it.
+# Why: prepend so Lua captures $? before user prompt hooks can overwrite it.
 precmd_functions=(__orca_osc133_precmd \${precmd_functions[@]})
 preexec_functions=(__orca_osc133_preexec \${preexec_functions[@]})
 if [[ ! -o login ]]; then
@@ -296,11 +296,11 @@ function ensureShellReadyWrappers(): void {
   const bashDir = join(root, 'bash')
 
   const zshEnv = getZshEnvTemplate(zshDir, 'daemon')
-  const zshProfile = `# Argus daemon zsh shell-ready wrapper
+  const zshProfile = `# Lua daemon zsh shell-ready wrapper
 ${getZshStartupFileSourceBlock({ fileName: '.zprofile' })}
 `
   const zshRc = getDaemonZshShellReadyRcfileContent()
-  const zshLogin = `# Argus daemon zsh shell-ready wrapper
+  const zshLogin = `# Lua daemon zsh shell-ready wrapper
 ${getZshStartupFileSourceBlock({ fileName: '.zlogin', interactiveOnly: true })}
 __orca_restore_attribution_path() {
   [[ -n "\${ORCA_ATTRIBUTION_SHIM_DIR:-}" ]] || return 0

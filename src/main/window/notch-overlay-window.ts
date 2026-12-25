@@ -176,7 +176,7 @@ export function openNotchOverlay(): BrowserWindow | null {
   // Why: 'screen-saver' is the only level that paints above the menu bar band where the notch sits.
   window.setAlwaysOnTop(true, 'screen-saver')
   // Why: without skipTransformProcessType Electron turns the whole app into a UIElement,
-  // which removes Argus from the Dock and the Cmd+Tab switcher.
+  // which removes Lua from the Dock and the Cmd+Tab switcher.
   window.setVisibleOnAllWorkspaces(true, {
     visibleOnFullScreen: true,
     skipTransformProcessType: true

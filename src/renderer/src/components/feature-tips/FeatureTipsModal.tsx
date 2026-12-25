@@ -173,7 +173,7 @@ export default function FeatureTipsModal(): JSX.Element | null {
             toast.success(
               translate(
                 'auto.components.feature.tips.FeatureTipsModal.ce13a742d0',
-                'Registered `orca` in PATH.'
+                'Registered `luactl` in PATH.'
               )
             )
             setSkillTerminalOpen(true)
@@ -187,7 +187,7 @@ export default function FeatureTipsModal(): JSX.Element | null {
           toast.warning(
             translate(
               'auto.components.feature.tips.FeatureTipsModal.1da82af45b',
-              'Argus CLI needs attention'
+              'Lua CLI needs attention'
             ),
             {
               description:
@@ -201,7 +201,7 @@ export default function FeatureTipsModal(): JSX.Element | null {
           closeModal()
           openCliSettings()
         } catch (error) {
-          const message = error instanceof Error ? error.message : 'Failed to install Argus CLI.'
+          const message = error instanceof Error ? error.message : 'Failed to install Lua CLI.'
           if (
             import.meta.env.DEV &&
             message.includes('Development mode uses a generated launcher for validation only')

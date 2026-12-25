@@ -58,7 +58,7 @@ const SAFETY_COPY: Record<
     },
     body: {
       key: 'auto.components.right.sidebar.checks.panel.review.fork.body',
-      fallback: 'Argus cannot create a {{reviewLabel}} from this fork head here.'
+      fallback: 'Lua cannot create a {{reviewLabel}} from this fork head here.'
     }
   },
   base_not_on_remote: {
@@ -79,7 +79,7 @@ const SAFETY_COPY: Record<
     },
     body: {
       key: 'auto.components.right.sidebar.checks.panel.review.unsupported.body',
-      fallback: 'This repository provider does not support creating a {{reviewLabel}} from Argus.'
+      fallback: 'This repository provider does not support creating a {{reviewLabel}} from Lua.'
     }
   }
 }
@@ -100,7 +100,7 @@ export function safetyBlockerState(
       ),
       description: translate(
         'auto.components.right.sidebar.checks.panel.review.existing.body',
-        'Argus found an existing {{reviewLabel}} for this branch.',
+        'Lua found an existing {{reviewLabel}} for this branch.',
         { reviewLabel }
       ),
       composerMode: 'hidden',
@@ -155,7 +155,7 @@ const BRANCH_BLOCKER_COPY: Record<
     body: {
       key: 'auto.components.right.sidebar.checks.panel.review.auth_required.body',
       fallback:
-        '{{provider}} must be connected in this environment before Argus can create a {{reviewLabel}}.'
+        '{{provider}} must be connected in this environment before Lua can create a {{reviewLabel}}.'
     },
     workflow: null
   }

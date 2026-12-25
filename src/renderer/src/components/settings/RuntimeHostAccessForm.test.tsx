@@ -57,7 +57,7 @@ describe('RuntimeHostAccessForm', () => {
         onSubmit={vi.fn()}
       />
     )
-    expect(markup).toContain('Enter an Argus access link or bare pairing code.')
+    expect(markup).toContain('Enter a Lua access link or bare pairing code.')
     expect(markup).toContain('aria-invalid="true"')
   })
 

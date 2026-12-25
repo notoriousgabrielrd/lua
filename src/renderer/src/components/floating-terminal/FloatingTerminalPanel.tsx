@@ -2004,7 +2004,7 @@ export function FloatingTerminalPanel({
               <p className="text-xs leading-5 text-muted-foreground">
                 {translate(
                   'auto.components.floating.terminal.FloatingTerminalPanel.8cf80db43b',
-                  'Set up the Argus CLI and agent skill so agents can coordinate through Argus.'
+                  'Set up the Lua CLI and agent skill so agents can coordinate through Lua.'
                 )}
               </p>
             </div>

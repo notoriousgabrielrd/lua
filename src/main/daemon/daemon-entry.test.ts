@@ -87,14 +87,14 @@ describe('daemon-entry parseArgs', () => {
         '--app-version',
         '1.2.3',
         '--spawner-exec-path',
-        '/Applications/Argus.app/Contents/MacOS/Argus'
+        '/Applications/Lua.app/Contents/MacOS/Lua'
       ])
     ).toMatchObject({
       pidPath: '/tmp/t.pid',
       launchNonce: 'launch-a',
       entryPath: '/app/daemon-entry.js',
       appVersion: '1.2.3',
-      spawnerExecPath: '/Applications/Argus.app/Contents/MacOS/Argus'
+      spawnerExecPath: '/Applications/Lua.app/Contents/MacOS/Lua'
     })
   })
 

@@ -34,7 +34,7 @@ vi.mock('../runtime-client', async () => {
 import { main } from '../index'
 import { okFixture, queueFixtures } from '../test-fixtures'
 
-describe('argus linear CLI handlers', () => {
+describe('luactl linear CLI handlers', () => {
   const originalEnv = { ...process.env }
 
   beforeEach(() => {

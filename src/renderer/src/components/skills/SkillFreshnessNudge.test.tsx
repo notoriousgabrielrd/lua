@@ -26,15 +26,15 @@ function placement(
   overrides: Partial<SkillFreshnessInstallation> = {}
 ): SkillFreshnessInstallation {
   return {
-    id: 'argus-cli',
-    name: 'argus-cli',
+    id: 'luactl-cli',
+    name: 'luactl-cli',
     rootId: 'home-agents',
     providers: ['agent-skills'],
     sourceKind: 'home',
     sourceLabel: 'Agent skills home',
-    unresolvedPath: '/home/.agents/skills/argus-cli',
-    resolvedPath: '/home/.agents/skills/argus-cli',
-    physicalIdentity: 'physical-argus-cli',
+    unresolvedPath: '/home/.agents/skills/luactl-cli',
+    resolvedPath: '/home/.agents/skills/luactl-cli',
+    physicalIdentity: 'physical-luactl-cli',
     topology: 'canonical-copy',
     status: 'outdated',
     installedReleaseRevision: 1,
@@ -52,7 +52,7 @@ function eligibleInventory(): SkillFreshnessInventory {
   return {
     schemaVersion: 1,
     installations: [placement()],
-    eligibleUpdateNames: ['argus-cli'],
+    eligibleUpdateNames: ['luactl-cli'],
     scanIssues: [],
     scannedAt: 1
   }
@@ -112,7 +112,7 @@ async function rerenderNudge(): Promise<void> {
   })
 }
 
-const DISMISSAL_KEY = ['physical-argus-cli', 'argus-cli', '2'].join('\0')
+const DISMISSAL_KEY = ['physical-luactl-cli', 'luactl-cli', '2'].join('\0')
 
 describe('SkillFreshnessNudge', () => {
   beforeEach(() => {
@@ -261,12 +261,12 @@ describe('SkillFreshnessNudge', () => {
           id: 'repo-copy',
           topology: 'repo-scope',
           sourceKind: 'repo',
-          unresolvedPath: '/home/projects/work/.agents/skills/argus-cli',
-          resolvedPath: '/home/projects/work/.agents/skills/argus-cli',
-          physicalIdentity: 'physical-repo-argus-cli'
+          unresolvedPath: '/home/projects/work/.agents/skills/luactl-cli',
+          resolvedPath: '/home/projects/work/.agents/skills/luactl-cli',
+          physicalIdentity: 'physical-repo-luactl-cli'
         })
       ],
-      eligibleUpdateNames: ['argus-cli'],
+      eligibleUpdateNames: ['luactl-cli'],
       scanIssues: [],
       scannedAt: 1
     }
@@ -289,10 +289,10 @@ describe('SkillFreshnessNudge', () => {
           id: 'repo-copy',
           topology: 'repo-scope',
           sourceKind: 'repo',
-          physicalIdentity: 'physical-repo-argus-cli-after-checkout'
+          physicalIdentity: 'physical-repo-luactl-cli-after-checkout'
         })
       ],
-      eligibleUpdateNames: ['argus-cli'],
+      eligibleUpdateNames: ['luactl-cli'],
       scanIssues: [],
       scannedAt: 2
     }

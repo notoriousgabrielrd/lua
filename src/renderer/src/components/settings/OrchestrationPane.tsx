@@ -97,7 +97,7 @@ export function OrchestrationPane(): React.JSX.Element {
         )}
         description={translate(
           'auto.components.settings.OrchestrationPane.9bedd2a6e5',
-          'Enables agents to hand off context and coordinate work through Argus.'
+          'Enables agents to hand off context and coordinate work through Lua.'
         )}
         command={orchestrationInstallCommand}
         installedCommand={orchestrationUpdateCommand}

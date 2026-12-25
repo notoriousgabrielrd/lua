@@ -73,16 +73,16 @@ describe('bundled skill guide generator', () => {
     const expectedFallbackCommands = {
       'computer-use': ['ORCA computer capabilities --json', 'ORCA computer list-apps --json'],
       'linear-tickets': ['ORCA linear --help', 'ORCA linear issue --current --full --json'],
-      'argus-emulator': ['ORCA emulator list --json'],
-      'argus-emulator-android': ['ORCA emulator devices --json'],
-      'argus-linear': ['ORCA linear --help', 'ORCA linear issue --current --full --json'],
-      'argus-per-workspace-env': ['ORCA vm recipe doctor <recipe-id> --repo-path <repo> --json'],
+      'luactl-emulator': ['ORCA emulator list --json'],
+      'luactl-emulator-android': ['ORCA emulator devices --json'],
+      'luactl-linear': ['ORCA linear --help', 'ORCA linear issue --current --full --json'],
+      'luactl-per-workspace-env': ['ORCA vm recipe doctor <recipe-id> --repo-path <repo> --json'],
       orchestration: ['ORCA orchestration task-list --json', 'ORCA terminal list --json']
     }
 
     for (const [name, commands] of Object.entries(expectedFallbackCommands)) {
       const stub = await readFile(path.join(projectDir, 'skill-stubs', `${name}.md`), 'utf8')
-      const fallback = stub.split('## If an older Argus does not recognize `skills get`')[1]
+      const fallback = stub.split('## If an older Lua does not recognize `skills get`')[1]
 
       expect(fallback, name).toBeDefined()
       for (const command of commands) {
@@ -111,18 +111,23 @@ describe('bundled skill guide generator', () => {
   })
 
   it('keeps CLI guide examples safe across shells and Linux command names', async () => {
-    for (const name of ['argus-cli', 'computer-use', 'argus-emulator', 'argus-emulator-android']) {
+    for (const name of [
+      'luactl-cli',
+      'computer-use',
+      'luactl-emulator',
+      'luactl-emulator-android'
+    ]) {
       const source = await readFile(path.join(projectDir, 'skill-guides', `${name}.md`), 'utf8')
 
       expect(source).toContain('ORCA_CLI_COMMAND')
-      expect(source).toContain('argus-dev')
-      expect(source).toContain('argus')
+      expect(source).toContain('luactl-dev')
+      expect(source).toContain('luactl')
       expect(source).toContain('PowerShell')
       expect(source).toContain('cmd.exe')
       expect(source).toMatch(/^ORCA .+--json$/mu)
       // Why: bare command lines can launch GNOME Orca, while shell variables make
       // the same guide unusable from PowerShell and cmd.exe.
-      expect(source).not.toMatch(/^argus /mu)
+      expect(source).not.toMatch(/^luactl /mu)
       expect(source).not.toMatch(/\$ORCA(?:_|\b)/u)
     }
   })

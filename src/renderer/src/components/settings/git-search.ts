@@ -23,7 +23,7 @@ export const getGitPaneSearchEntries = createLocalizedCatalog(() => [
     ),
     description: translate(
       'auto.components.settings.git.search.0e993bf00f',
-      'When you create a workspace, Argus refreshes the remote base and safely fast-forwards your matching local branch, such as main or master. This keeps commands like git diff main...HEAD from comparing against stale history. Argus skips the update if that branch has uncommitted changes or local-only commits.'
+      'When you create a workspace, Lua refreshes the remote base and safely fast-forwards your matching local branch, such as main or master. This keeps commands like git diff main...HEAD from comparing against stale history. Lua skips the update if that branch has uncommitted changes or local-only commits.'
     ),
     keywords: [
       ...translateSearchKeyword('auto.components.settings.git.search.e3e9adde59', 'main'),
@@ -123,10 +123,10 @@ export const getGitPaneSearchEntries = createLocalizedCatalog(() => [
   },
   ...getAutoRenameBranchSearchEntries(),
   {
-    title: translate('auto.components.settings.git.search.bc7d9f69ce', 'Argus Attribution'),
+    title: translate('auto.components.settings.git.search.bc7d9f69ce', 'Lua Attribution'),
     description: translate(
       'auto.components.settings.git.search.118c23484b',
-      'Add Argus attribution to commits, PRs, and issues.'
+      'Add Lua attribution to commits, PRs, and issues.'
     ),
     keywords: [
       ...translateSearchKeyword('auto.components.settings.git.search.d088806071', 'github'),

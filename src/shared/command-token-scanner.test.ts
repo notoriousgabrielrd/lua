@@ -26,13 +26,13 @@ describe('command token scanner', () => {
   })
 
   it('preserves quoted command paths with spaces', () => {
-    expect(getFirstCommandToken('"C:\\Program Files\\Argus\\codex.cmd" --resume')).toBe(
-      'C:\\Program Files\\Argus\\codex.cmd'
+    expect(getFirstCommandToken('"C:\\Program Files\\Lua\\codex.cmd" --resume')).toBe(
+      'C:\\Program Files\\Lua\\codex.cmd'
     )
   })
 
   it('extracts path basenames without allocating path segment arrays', () => {
-    expect(getCommandTokenPathBasename('C:\\Program Files\\Argus\\codex.cmd')).toBe('codex.cmd')
+    expect(getCommandTokenPathBasename('C:\\Program Files\\Lua\\codex.cmd')).toBe('codex.cmd')
     expect(getCommandTokenPathBasename('/usr/local/bin/omp')).toBe('omp')
   })
 

@@ -148,7 +148,7 @@ function verifyMacOSHelperApp() {
     'computer-use-macos',
     '.build',
     'release',
-    'Argus Computer Use.app'
+    'Lua Computer Use.app'
   )
   if (!existsSync(appPath)) {
     console.error(

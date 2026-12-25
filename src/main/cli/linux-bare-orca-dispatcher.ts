@@ -10,7 +10,7 @@ import { getBundledLauncherPath } from './cli-installer'
 const DISPATCHER_MARKER = '# orca-serve-bare-orca-dispatcher'
 
 export type LinuxBareOrcaDispatcherOptions = {
-  /** Packaged app resources root; the bundled `argus` launcher lives under it. */
+  /** Packaged app resources root; the bundled `luactl` launcher lives under it. */
   resourcesPath: string
   /** Test seam — defaults to the real home directory. */
   homePath?: string
@@ -26,13 +26,13 @@ export type LinuxBareOrcaDispatcherState =
 export type LinuxBareOrcaDispatcherResult = {
   state: LinuxBareOrcaDispatcherState
   dispatcherPath: string
-  /** What the dispatcher execs: the stable AppImage, or the bundled argus. */
+  /** What the dispatcher execs: the stable AppImage, or the bundled luactl. */
   target: string | null
 }
 
-// Why: on Linux the CLI installs as `argus`, not bare `orca`, to avoid
+// Why: on Linux the CLI installs as `luactl`, not bare `orca`, to avoid
 // shadowing GNOME Orca's /usr/bin/orca. But the Claude Team launcher typed into
-// the initial managed terminal invokes the literal `argus claude-teams`, so a
+// the initial managed terminal invokes the literal `luactl claude-teams`, so a
 // headless serve box needs a bare-`orca` dispatcher on the managed-terminal PATH
 // (~/.local/bin, which patchPackagedProcessPath puts ahead of /usr/bin). It is a
 // plain file, not a managed symlink, so CliInstaller.removeLegacyLinuxCommandIfManaged
@@ -60,8 +60,8 @@ export async function installLinuxBareOrcaDispatcher(
   return { state: 'installed', dispatcherPath, target: resolved.target }
 }
 
-/** Bare-`orca` script that execs the Argus CLI: the stable AppImage when running
- *  from one, otherwise the bundled `argus` launcher. Shared by the serve
+/** Bare-`orca` script that execs the Lua CLI: the stable AppImage when running
+ *  from one, otherwise the bundled `luactl` launcher. Shared by the serve
  *  dispatcher and the managed-terminal PATH shim. */
 export function buildBareOrcaCliScript(
   resourcesPath: string,

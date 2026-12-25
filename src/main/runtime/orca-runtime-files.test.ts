@@ -408,7 +408,7 @@ describe('RuntimeFileCommands', () => {
     const { commands } = createRuntimeFileCommands()
 
     await expect(commands.renameFileExplorerPath('id:wt-1', 'old.ts', 'new.ts')).rejects.toThrow(
-      'newer Argus client'
+      'newer Lua client'
     )
 
     expect(getSshFilesystemProvider).not.toHaveBeenCalled()
@@ -421,7 +421,7 @@ describe('RuntimeFileCommands', () => {
 
     await expect(
       commands.renameFileExplorerPath('id:wt-1', 'old.ts', 'new.ts', 0, 'ssh-1')
-    ).rejects.toThrow('newer Argus client')
+    ).rejects.toThrow('newer Lua client')
 
     expect(getSshFilesystemProvider).not.toHaveBeenCalled()
     expect(renameMock).not.toHaveBeenCalled()

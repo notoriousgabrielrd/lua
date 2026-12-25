@@ -263,7 +263,7 @@ export const MARINE_CREATURES = [
   'Wolffish',
   'Wreckfish',
   'Horseshoe',
-  'Argus',
+  'Lua',
   'Cachalot',
   'Rorqual',
   'Grampus',

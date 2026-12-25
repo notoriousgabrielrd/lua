@@ -1,6 +1,6 @@
 import os from 'node:os'
 import { app, ipcMain, net } from 'electron'
-import { assertArgusFeedbackUploadAllowed } from './argus-egress-gate'
+import { assertLuaFeedbackUploadAllowed } from './lua-egress-gate'
 import {
   appendFeedbackImagesToFormData,
   readFeedbackImagesDelivered,
@@ -76,7 +76,7 @@ type InternalFeedbackSubmitArgs = FeedbackSubmitArgs & {
 }
 
 // Why: the Slack notification and any follow-up investigation need to know
-// which Argus build and which OS the feedback came from. The main process is
+// which Lua build and which OS the feedback came from. The main process is
 // the only place with trusted access to these values (app.getVersion and the
 // node os module), so we enrich the payload here rather than trusting the
 // renderer.
@@ -110,7 +110,7 @@ async function postFeedback(
   timeoutMs = FEEDBACK_REQUEST_TIMEOUT_MS,
   readResponse?: (response: Response) => Promise<void>
 ): Promise<Response> {
-  assertArgusFeedbackUploadAllowed()
+  assertLuaFeedbackUploadAllowed()
   const controller = new AbortController()
   // Why: a silent endpoint must not leave feedback IPC pending forever.
   const timeout = setTimeout(() => controller.abort(), timeoutMs)

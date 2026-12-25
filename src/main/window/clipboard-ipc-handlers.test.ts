@@ -143,7 +143,7 @@ import {
 
 const REMOTE_CLIPBOARD_STAGING_ROOT = join(
   '/tmp',
-  `argus-clipboard-files${typeof process.getuid === 'function' ? `-${process.getuid()}` : ''}`
+  `lua-clipboard-files${typeof process.getuid === 'function' ? `-${process.getuid()}` : ''}`
 )
 
 function getRegisteredHandlers(): Map<string, (...args: unknown[]) => unknown> {

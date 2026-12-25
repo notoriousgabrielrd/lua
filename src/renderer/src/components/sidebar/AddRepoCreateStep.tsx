@@ -135,7 +135,7 @@ export function CreateStep({
         <DialogDescription>
           {translate(
             'auto.components.sidebar.AddRepoCreateStep.b100311784',
-            'Name it and Argus will create a real project with sensible defaults.'
+            'Name it and Lua will create a real project with sensible defaults.'
           )}
         </DialogDescription>
       </DialogHeader>

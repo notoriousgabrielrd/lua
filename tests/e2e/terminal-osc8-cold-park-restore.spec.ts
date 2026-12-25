@@ -109,7 +109,7 @@ async function activateTerminalTab(page: Page, tabId: string): Promise<void> {
   await page.evaluate((tabId) => {
     const state = window.__store?.getState()
     if (!state) {
-      throw new Error('Argus store unavailable')
+      throw new Error('Lua store unavailable')
     }
     state.setActiveTabType('terminal')
     state.setActiveTab(tabId)

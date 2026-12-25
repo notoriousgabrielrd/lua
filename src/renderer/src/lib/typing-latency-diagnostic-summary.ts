@@ -80,7 +80,7 @@ export type FocusedPaneCensus = {
   cols: number | null
   rows: number | null
   bufferLines: number | null
-  /** Agent identity from the pane's foreground process table, when Argus resolved one. */
+  /** Agent identity from the pane's foreground process table, when Lua resolved one. */
   foregroundAgent: string | null
   /** Agent identity from the hook-reported status row for the same pane. */
   statusAgentType: string | null

@@ -201,8 +201,8 @@ describe('createSystemTray', () => {
 
     expect(trayInstances).toHaveLength(1)
     expect(trayInstances[0].image).toBe(resizedImage)
-    expect(trayInstances[0].setToolTip).toHaveBeenCalledWith('Argus')
-    expect(builtMenuItems().map((item) => item.label)).toEqual(['Open Argus', undefined, 'Quit'])
+    expect(trayInstances[0].setToolTip).toHaveBeenCalledWith('Lua')
+    expect(builtMenuItems().map((item) => item.label)).toEqual(['Open Lua', undefined, 'Quit'])
     const clickHandler = trayInstances[0].on.mock.calls.find((call) => call[0] === 'click')?.[1]
     expect(clickHandler).toBeTypeOf('function')
 
@@ -228,7 +228,7 @@ describe('createSystemTray', () => {
       dataURL: 'data:image/png;base64,mac-retina'
     })
     expect(builtMenuItems().map((item) => item.label)).toEqual([
-      'Open Argus',
+      'Open Lua',
       undefined,
       'Settings',
       'Check for Updates...',
@@ -239,7 +239,7 @@ describe('createSystemTray', () => {
     expect(nativeThemeMock.on).toHaveBeenCalledWith('updated', expect.any(Function))
 
     for (const [label, callback] of [
-      ['Open Argus', options.onOpen],
+      ['Open Lua', options.onOpen],
       ['Settings', options.onOpenSettings],
       ['Check for Updates...', options.onCheckForUpdates],
       ['Quit', options.onQuit]
@@ -291,9 +291,9 @@ describe('dev instance indicator', () => {
     expect(devBadgeImage.setTemplateImage).toHaveBeenCalledWith(true)
     expect(trayInstances[0].image).toBe(devBadgeImage)
     expect(trayInstances[0].setTitle).not.toHaveBeenCalled()
-    expect(trayInstances[0].setToolTip).toHaveBeenCalledWith('Argus DEV (my-branch)')
+    expect(trayInstances[0].setToolTip).toHaveBeenCalledWith('Lua DEV (my-branch)')
     expect(builtMenuItems()[0]).toMatchObject({
-      label: 'Argus DEV (my-branch)',
+      label: 'Lua DEV (my-branch)',
       enabled: false
     })
   })
@@ -331,8 +331,8 @@ describe('dev instance indicator', () => {
 
     createSystemTray(createOptions({ isDevInstance: true }))
 
-    expect(trayInstances[0].setToolTip).toHaveBeenCalledWith('Argus DEV')
-    expect(builtMenuItems()[0]).toMatchObject({ label: 'Argus DEV', enabled: false })
+    expect(trayInstances[0].setToolTip).toHaveBeenCalledWith('Lua DEV')
+    expect(builtMenuItems()[0]).toMatchObject({ label: 'Lua DEV', enabled: false })
   })
 
   it('keeps the DEV marker in the tooltip across the attention toggle', async () => {
@@ -344,10 +344,10 @@ describe('dev instance indicator', () => {
 
     setTrayAttention(true)
     flushTraySceneMutation()
-    expect(created.setToolTip).toHaveBeenCalledWith('Argus DEV (my-branch) - activity waiting')
+    expect(created.setToolTip).toHaveBeenCalledWith('Lua DEV (my-branch) - activity waiting')
     setTrayAttention(false)
     flushTraySceneMutation()
-    expect(created.setToolTip).toHaveBeenLastCalledWith('Argus DEV (my-branch)')
+    expect(created.setToolTip).toHaveBeenLastCalledWith('Lua DEV (my-branch)')
   })
 
   it('marks the Windows tooltip without badging the icon', async () => {
@@ -356,9 +356,9 @@ describe('dev instance indicator', () => {
 
     createSystemTray(createOptions({ isDevInstance: true, devInstanceLabel: 'my-branch' }))
 
-    expect(trayInstances[0].setToolTip).toHaveBeenCalledWith('Argus DEV (my-branch)')
+    expect(trayInstances[0].setToolTip).toHaveBeenCalledWith('Lua DEV (my-branch)')
     expect(stampDevBadgeMock).not.toHaveBeenCalled()
-    expect(builtMenuItems()[0]).toMatchObject({ label: 'Argus DEV (my-branch)', enabled: false })
+    expect(builtMenuItems()[0]).toMatchObject({ label: 'Lua DEV (my-branch)', enabled: false })
   })
 
   it('adds no DEV marker for production instances', async () => {
@@ -369,7 +369,7 @@ describe('dev instance indicator', () => {
 
     expect(stampDevBadgeMock).not.toHaveBeenCalled()
     expect(trayInstances[0].image).toBe(baseMacImage)
-    expect(builtMenuItems()[0].label).toBe('Open Argus')
+    expect(builtMenuItems()[0].label).toBe('Open Lua')
   })
 })
 
@@ -428,13 +428,13 @@ describe('setTrayAttention', () => {
     })
     expect(attentionImage.setTemplateImage).toHaveBeenCalledWith(false)
     expect(created.setImage).toHaveBeenCalledWith(attentionImage)
-    expect(created.setToolTip).toHaveBeenCalledWith('Argus - activity waiting')
+    expect(created.setToolTip).toHaveBeenCalledWith('Lua - activity waiting')
 
     setTrayAttention(false)
     flushTraySceneMutation()
     expect(baseMacImage.setTemplateImage).toHaveBeenLastCalledWith(true)
     expect(created.setImage).toHaveBeenLastCalledWith(baseMacImage)
-    expect(created.setToolTip).toHaveBeenLastCalledWith('Argus')
+    expect(created.setToolTip).toHaveBeenLastCalledWith('Lua')
   })
 
   it('recomposes active macOS attention when the system appearance changes', async () => {
@@ -600,7 +600,7 @@ describe('macOS hardening', () => {
     setTrayAttention(true)
     expect(() => flushTraySceneMutation()).not.toThrow()
     expect(created.setImage).toHaveBeenLastCalledWith(baseMacImage)
-    expect(created.setToolTip).toHaveBeenLastCalledWith('Argus')
+    expect(created.setToolTip).toHaveBeenLastCalledWith('Lua')
     expect(warn).toHaveBeenCalledWith(
       '[system-tray] macOS attention icon failed; showing plain icon',
       expect.any(Error)

@@ -898,7 +898,7 @@ const TerminalAssignSeat = TerminalHandle.extend({
 })
 
 const TerminalResolveSelf = z.object({
-  paneKey: requiredString('Missing pane key — ORCA_PANE_KEY is set only inside Argus panes')
+  paneKey: requiredString('Missing pane key — ORCA_PANE_KEY is set only inside Lua panes')
 })
 
 const TerminalResolveSeat = z.object({

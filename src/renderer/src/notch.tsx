@@ -34,10 +34,7 @@ getOrCreateRendererRoot(rootElement, import.meta.hot?.data).render(
       <RecoverableRenderErrorBoundary
         boundaryId="notch-overlay.root"
         surface="notch-overlay"
-        title={translate(
-          'notchOverlay.recoverableError.title',
-          'Argus notch overlay hit an error.'
-        )}
+        title={translate('notchOverlay.recoverableError.title', 'Lua notch overlay hit an error.')}
         description={translate(
           'notchOverlay.recoverableError.description',
           'The overlay could not finish rendering. Retry to remount it.'

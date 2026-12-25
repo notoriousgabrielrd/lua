@@ -10,7 +10,7 @@ export const getMobileEmulatorSearchEntries = createLocalizedCatalog(() => [
     ),
     description: translate(
       'auto.components.settings.mobile.emulator.search.9595354cff',
-      'Configure mobile emulator support for Argus and coding agents.'
+      'Configure mobile emulator support for Lua and coding agents.'
     ),
     keywords: [
       ...translateSearchKeyword(
@@ -51,7 +51,7 @@ export const getMobileEmulatorSearchEntries = createLocalizedCatalog(() => [
       ),
       ...translateSearchKeyword(
         'auto.components.settings.mobile.emulator.search.9353854ff3',
-        'argus emulator'
+        'luactl emulator'
       ),
       ...translateSearchKeyword(
         'auto.components.settings.mobile.emulator.search.ac0a985873',
@@ -74,7 +74,7 @@ export const getMobileEmulatorSearchEntries = createLocalizedCatalog(() => [
     ),
     description: translate(
       'auto.components.settings.mobile.emulator.search.2348045036',
-      'Choose which emulator device Argus opens by default.'
+      'Choose which emulator device Lua opens by default.'
     ),
     keywords: [
       ...translateSearchKeyword(
@@ -138,7 +138,7 @@ export const getMobileEmulatorSearchEntries = createLocalizedCatalog(() => [
     ),
     description: translate(
       'auto.components.settings.mobile.emulator.search.2e0b45b2ba',
-      'Use Argus CLI commands to list, attach, tap, and type into a mobile emulator.'
+      'Use Lua CLI commands to list, attach, tap, and type into a mobile emulator.'
     ),
     keywords: [
       ...translateSearchKeyword(

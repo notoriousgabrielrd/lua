@@ -2384,7 +2384,7 @@ describe('connectPanePty', () => {
 
     expect(deps.onPtyErrorRef.current).toHaveBeenCalledWith(
       1,
-      expect.stringContaining('Argus attempts background recovery for managed local and WSL homes')
+      expect.stringContaining('Lua attempts background recovery for managed local and WSL homes')
     )
   })
 
@@ -15308,7 +15308,7 @@ describe('connectPanePty', () => {
 
     expect(transport.serializeBuffer).toHaveBeenCalledTimes(1)
     expect(pane.terminal.write).not.toHaveBeenCalledWith(
-      expect.stringContaining('Argus skipped hidden terminal output'),
+      expect.stringContaining('Lua skipped hidden terminal output'),
       expect.any(Function)
     )
     expect(pane.terminal.write).not.toHaveBeenCalledWith(
@@ -15981,7 +15981,7 @@ describe('connectPanePty', () => {
       expect(getMainBufferSnapshot).toHaveBeenCalledTimes(4)
       expect(pane.terminal.write).toHaveBeenCalledWith(
         expect.stringContaining(
-          'Argus skipped hidden terminal output because main recovery was unavailable.'
+          'Lua skipped hidden terminal output because main recovery was unavailable.'
         ),
         expect.any(Function)
       )
@@ -18898,7 +18898,7 @@ describe('connectPanePty', () => {
     const transport = createMockTransport()
     transportFactoryQueue.push(transport)
     const setupWorktreeId =
-      'ephemeral-setup-terminal:settings-mobile-emulator-argus-cli-skill-terminal'
+      'ephemeral-setup-terminal:settings-mobile-emulator-luactl-cli-skill-terminal'
     mockStoreState = {
       ...mockStoreState,
       tabsByWorktree: { [setupWorktreeId]: [{ id: 'tab-1', ptyId: null }] },
@@ -18924,7 +18924,7 @@ describe('connectPanePty', () => {
     const transport = createMockTransport()
     transportFactoryQueue.push(transport)
     const setupWorktreeId =
-      'ephemeral-setup-terminal:settings-mobile-emulator-argus-cli-skill-terminal'
+      'ephemeral-setup-terminal:settings-mobile-emulator-luactl-cli-skill-terminal'
     mockStoreState = {
       ...mockStoreState,
       tabsByWorktree: { [setupWorktreeId]: [{ id: 'tab-1', ptyId: null }] },

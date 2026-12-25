@@ -91,7 +91,7 @@ describe('folderWorkspaceToWorktree', () => {
         provider: 'jira' as const,
         siteId: 'site-1',
         siteUrl: 'https://company.atlassian.net',
-        projectKey: 'ARGUS'
+        projectKey: 'LUA'
       }
     }
     const worktree = folderWorkspaceToWorktree(

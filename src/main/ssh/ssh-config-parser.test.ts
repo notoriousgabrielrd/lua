@@ -467,7 +467,7 @@ describe('sshConfigHostsToTargets', () => {
 })
 
 describe('sshConfigHostsToSummaries', () => {
-  it('maps hosts for the picker and flags aliases already in Argus', () => {
+  it('maps hosts for the picker and flags aliases already in Lua', () => {
     const hosts = [
       {
         host: 'staging',

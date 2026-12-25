@@ -36,12 +36,12 @@ export function MobileRelayMintFailureNotice({
   const title = visibleBusy
     ? translate(
         'auto.components.mobile.MobileRelayMintFailureNotice.retryingTitle',
-        'Retrying Argus Relay…'
+        'Retrying Lua Relay…'
       )
     : providerMissing
       ? translate(
           'auto.components.mobile.MobileRelayMintFailureNotice.unavailableTitle',
-          'Argus Relay isn’t available on this desktop.'
+          'Lua Relay isn’t available on this desktop.'
         )
       : translate(
           'auto.components.mobile.MobileRelayMintFailureNotice.title',

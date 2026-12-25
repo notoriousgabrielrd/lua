@@ -84,7 +84,7 @@ export function openSharedControlSocket(
       }
       liveness.onDead(
         remoteRuntimeUnavailableError(
-          'Remote Argus runtime stopped responding; resetting the control connection.'
+          'Remote Lua runtime stopped responding; resetting the control connection.'
         )
       )
     },

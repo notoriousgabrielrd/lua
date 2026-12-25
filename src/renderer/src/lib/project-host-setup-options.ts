@@ -210,7 +210,7 @@ function getHostSetupAvailability(host: ExecutionHostRegistryEntry): {
   if (host.health === 'blocked') {
     return {
       isAvailable: false,
-      detail: 'Argus server version is incompatible'
+      detail: 'Lua server version is incompatible'
     }
   }
   // Why: disconnected hosts cannot confirm project setup or runtime capabilities,
@@ -235,7 +235,7 @@ function getHostSetupAvailability(host: ExecutionHostRegistryEntry): {
     ) {
       return {
         isAvailable: false,
-        detail: 'Update Argus on this host to set up projects'
+        detail: 'Update Lua on this host to set up projects'
       }
     }
   }

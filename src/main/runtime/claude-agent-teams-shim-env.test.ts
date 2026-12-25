@@ -16,7 +16,7 @@ afterEach(async () => {
 })
 
 describe('claude agent teams shim env', () => {
-  it('writes a private tmux shim that calls the Argus shim command', async () => {
+  it('writes a private tmux shim that calls the Lua shim command', async () => {
     const root = await mkdtemp(join(tmpdir(), 'orca-agent-teams-shim-'))
     roots.push(root)
 
@@ -28,7 +28,7 @@ describe('claude agent teams shim env', () => {
   it('builds native shim env only for direct Claude commands', async () => {
     const root = await mkdtemp(join(tmpdir(), 'orca-agent-teams-cli-'))
     roots.push(root)
-    const cliName = process.platform === 'win32' ? 'argus-dev.cmd' : 'argus-dev'
+    const cliName = process.platform === 'win32' ? 'luactl-dev.cmd' : 'luactl-dev'
     const cliPath = join(root, cliName)
     await writeFile(cliPath, '#!/usr/bin/env sh\n', 'utf8')
     if (process.platform !== 'win32') {
@@ -79,7 +79,7 @@ describe('claude agent teams shim env', () => {
   it('resolves the dev CLI wrapper for the tmux callback binary', async () => {
     const root = await mkdtemp(join(tmpdir(), 'orca-agent-teams-cli-'))
     roots.push(root)
-    const cliName = process.platform === 'win32' ? 'argus-dev.cmd' : 'argus-dev'
+    const cliName = process.platform === 'win32' ? 'luactl-dev.cmd' : 'luactl-dev'
     const cliPath = join(root, cliName)
     await writeFile(cliPath, '#!/usr/bin/env sh\n', 'utf8')
     if (process.platform !== 'win32') {

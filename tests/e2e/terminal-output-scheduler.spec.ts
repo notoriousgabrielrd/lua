@@ -395,6 +395,6 @@ test.describe('Terminal output scheduler', () => {
       })
       .toBe(true)
 
-    expect(await getTerminalContent(orcaPage)).not.toContain('Argus skipped hidden terminal output')
+    expect(await getTerminalContent(orcaPage)).not.toContain('Lua skipped hidden terminal output')
   })
 })

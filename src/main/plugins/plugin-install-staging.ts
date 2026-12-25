@@ -73,7 +73,7 @@ async function readInstallManifest(
   if (!satisfiesOrcaEngineRange(hostVersion, parsed.manifest.engines.orca)) {
     return {
       ok: false,
-      error: `plugin requires Argus ${parsed.manifest.engines.orca} (this is ${hostVersion})`
+      error: `plugin requires Lua ${parsed.manifest.engines.orca} (this is ${hostVersion})`
     }
   }
   return { ok: true, manifest: parsed.manifest }
@@ -140,7 +140,7 @@ export async function installStagedPluginTree(input: {
   }
   const blockedReason = input.blockedPluginReason?.(sourceInspection.pluginKey)
   if (blockedReason) {
-    return { ok: false, error: `plugin is blocked by Argus's safety list: ${blockedReason}` }
+    return { ok: false, error: `plugin is blocked by Lua's safety list: ${blockedReason}` }
   }
   let manifest = sourceInspection.manifest
   const pluginKey = sourceInspection.pluginKey

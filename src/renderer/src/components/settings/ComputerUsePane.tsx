@@ -107,7 +107,7 @@ export function ComputerUsePane(): React.JSX.Element {
   const summaryDescription = checking
     ? translate(
         'auto.components.settings.computerUseSummary.checkingDescription',
-        'Argus is checking macOS privacy permissions for the Computer Use helper.'
+        'Lua is checking macOS privacy permissions for the Computer Use helper.'
       )
     : setupUnavailable
       ? translate(

@@ -1,12 +1,12 @@
 # tmux session isolation
 
 A tmux session has exactly one current window, shared by every client attached to it. So when two
-Argus panes both run `tmux attach -t project`, they do not get a pane each — they get the same
+Lua panes both run `tmux attach -t project`, they do not get a pane each — they get the same
 window twice, mirroring keystroke for keystroke, and either pane switching windows drags the other
 along. Users hit this through shell wrappers that open one tmux window per terminal and then attach
 to a shared per-project session; the panes look like duplicated sessions of the same project.
 
-Argus prevents it with a `tmux` PATH shim, generated per host into
+Lua prevents it with a `tmux` PATH shim, generated per host into
 `<userData>/orca-tmux-session-isolation/tmux` by `src/main/tmux/tmux-session-isolation.ts` and
 installed by `buildPtyHostEnv`, so local, daemon, and SSH panes all get it.
 
@@ -29,15 +29,15 @@ Isolation only changes what happens _after_ the attach.
 
 The shim `exec`s the real tmux untouched when any of these hold:
 
-- the caller is not an Argus pane (`ORCA_PANE_KEY` unset), or is already inside tmux;
-- `ORCA_AGENT_TEAMS_SHIM_DIR` is set — that tmux is Argus's own pane emulator, not a tmux server;
+- the caller is not a Lua pane (`ORCA_PANE_KEY` unset), or is already inside tmux;
+- `ORCA_AGENT_TEAMS_SHIM_DIR` is set — that tmux is Lua's own pane emulator, not a tmux server;
 - `ORCA_TMUX_SESSION_ISOLATION=off`;
 - the subcommand is anything but `attach-session` (or `new-session -A` onto a session that exists);
 - `-d`, `-D` or `-X` was passed, which all say "this client takes the session over";
 - the target session is already a view (name contains `@orca-`), so views never nest.
 
 `ORCA_REAL_TMUX` holds the resolved real binary. The shim dir is spliced into PATH immediately
-ahead of that binary rather than at the front, so every other PATH precedence — the bundled Argus
+ahead of that binary rather than at the front, so every other PATH precedence — the bundled Lua
 CLI first among them — is unchanged.
 
 ## Known gaps

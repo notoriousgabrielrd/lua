@@ -245,7 +245,7 @@ export default function ArtifactsPage(): React.JSX.Element {
                 {needsReconnect
                   ? translate(
                       'auto.components.artifacts.ArtifactsPage.reconnectHeading',
-                      'Sign in to Argus again'
+                      'Sign in to Lua again'
                     )
                   : translate(
                       'auto.components.artifacts.ArtifactsPage.signInHeading',
@@ -260,7 +260,7 @@ export default function ArtifactsPage(): React.JSX.Element {
                     )
                   : translate(
                       'auto.components.artifacts.ArtifactsPage.signInCopy',
-                      'Use your Argus account to upload artifacts and manage their public links.'
+                      'Use your Lua account to upload artifacts and manage their public links.'
                     )}
               </p>
             </div>
@@ -273,17 +273,14 @@ export default function ArtifactsPage(): React.JSX.Element {
                         'auto.components.artifacts.ArtifactsPage.signInAgainAction',
                         'Sign in again'
                       )
-                    : translate(
-                        'auto.components.artifacts.ArtifactsPage.signIn',
-                        'Sign in to Argus'
-                      )}
+                    : translate('auto.components.artifacts.ArtifactsPage.signIn', 'Sign in to Lua')}
               </Button>
             ) : (
               <div className="flex flex-col items-center gap-2">
                 <p className="max-w-sm text-xs leading-5 text-muted-foreground">
                   {translate(
                     'auto.components.artifacts.ArtifactsPage.unconfiguredCopy',
-                    'Argus account sign-in is not configured on this machine yet.'
+                    'Lua account sign-in is not configured on this machine yet.'
                   )}
                 </p>
                 <Button variant="outline" size="sm" onClick={openAccountSettings}>

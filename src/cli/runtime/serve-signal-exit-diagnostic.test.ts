@@ -18,7 +18,7 @@ function setPlatform(platform: NodeJS.Platform): void {
 function superviseUntilExit(code: number | null, signal: NodeJS.Signals | null): Promise<number> {
   const child = new FakeChildProcess()
   const supervised = superviseForegroundServe({
-    executable: '/Applications/Argus.app/Contents/MacOS/Argus',
+    executable: '/Applications/Lua.app/Contents/MacOS/Lua',
     childArgs: ['--serve'],
     spawnOptions: {},
     spawnChild: vi.fn() as never,
@@ -54,7 +54,7 @@ describe('serveSignalExitError', () => {
     for (const platform of ['linux', 'win32'] as const) {
       const error = serveSignalExitError('SIGABRT', platform)
 
-      expect(error.message).toBe('Argus serve exited via SIGABRT.')
+      expect(error.message).toBe('Lua serve exited via SIGABRT.')
       expect(error.data).toBeUndefined()
     }
   })
@@ -62,13 +62,13 @@ describe('serveSignalExitError', () => {
   it('does not claim the macOS cause for other darwin signals', () => {
     const error = serveSignalExitError('SIGKILL', 'darwin')
 
-    expect(error.message).toBe('Argus serve exited via SIGKILL.')
+    expect(error.message).toBe('Lua serve exited via SIGKILL.')
     expect(error.data).toBeUndefined()
   })
 
   it('stays clear when neither a code nor a signal is reported', () => {
     expect(serveSignalExitError(null, 'darwin').message).toBe(
-      'Argus serve exited without reporting an exit code or signal.'
+      'Lua serve exited without reporting an exit code or signal.'
     )
   })
 })
@@ -86,7 +86,7 @@ describe('superviseForegroundServe signal exits', () => {
     setPlatform('linux')
 
     await expect(superviseUntilExit(null, 'SIGABRT')).rejects.toThrow(
-      'Argus serve exited via SIGABRT.'
+      'Lua serve exited via SIGABRT.'
     )
   })
 

@@ -119,7 +119,7 @@ export const FEATURE_WALL_TILES: readonly FeatureWallTile[] = [
     kind: 'media',
     title: 'Remote workspaces',
     caption:
-      'Run agents on a remote machine with the same Argus editing, git, and terminal workflow.',
+      'Run agents on a remote machine with the same Lua editing, git, and terminal workflow.',
     gifPath: 'tile-06.gif',
     posterPath: 'tile-06.poster.jpg',
     recordedAtPath: 'tile-06.recorded-at.json',
@@ -153,12 +153,12 @@ export const FEATURE_WALL_TILES: readonly FeatureWallTile[] = [
   {
     id: 'tile-09',
     kind: 'media',
-    title: 'Argus CLI',
-    caption: 'Agents can drive Argus too: create workspaces, snapshot screens, click, and fill.',
+    title: 'Lua CLI',
+    caption: 'Agents can drive Lua too: create workspaces, snapshot screens, click, and fill.',
     gifPath: 'tile-09.gif',
     posterPath: 'tile-09.poster.jpg',
     recordedAtPath: 'tile-09.recorded-at.json',
-    owner: 'argus-cli',
+    owner: 'luactl-cli',
     docsUrl: 'https://www.onorca.dev/docs/cli/overview'
   },
   {

@@ -13,7 +13,7 @@ function status(state: 'installed' | 'not_installed' | 'error'): AgentHookInstal
 }
 
 describe('retained Codex hook state', () => {
-  it('repairs Argus hooks before a retained shell can launch Codex', () => {
+  it('repairs Lua hooks before a retained shell can launch Codex', () => {
     const install = vi.fn(() => status('installed'))
     const refreshRuntimeUserHooks = vi.fn(() => status('not_installed'))
 
@@ -29,7 +29,7 @@ describe('retained Codex hook state', () => {
     expect(refreshRuntimeUserHooks).not.toHaveBeenCalled()
   })
 
-  it('removes only Argus hooks from retained homes when hooks are disabled', () => {
+  it('removes only Lua hooks from retained homes when hooks are disabled', () => {
     const install = vi.fn(() => status('installed'))
     const refreshRuntimeUserHooks = vi.fn(() => status('not_installed'))
 

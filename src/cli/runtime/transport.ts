@@ -25,7 +25,7 @@ export async function sendRequest<TResult>(
       reject(
         new RuntimeClientError(
           'runtime_unavailable',
-          'No compatible transport found in Argus runtime metadata.'
+          'No compatible transport found in Lua runtime metadata.'
         )
       )
       return
@@ -44,7 +44,7 @@ export async function sendRequest<TResult>(
       reject(
         new RuntimeClientError(
           'runtime_timeout',
-          'Timed out waiting for the Argus runtime to respond.'
+          'Timed out waiting for the Lua runtime to respond.'
         )
       )
     }, timeoutMs)
@@ -71,7 +71,7 @@ export async function sendRequest<TResult>(
         ok: false,
         error: new RuntimeClientError(
           'runtime_unavailable',
-          'Could not connect to the running Argus app. Restart Argus and try again.'
+          'Could not connect to the running Lua app. Restart Lua and try again.'
         )
       })
     })
@@ -84,7 +84,7 @@ export async function sendRequest<TResult>(
         ok: false,
         error: new RuntimeClientError(
           'runtime_unavailable',
-          'The Argus runtime closed the connection before responding. Restart Argus and try again.'
+          'The Lua runtime closed the connection before responding. Restart Lua and try again.'
         )
       })
     })
@@ -112,14 +112,14 @@ export async function sendRequest<TResult>(
             ok: false,
             error: new RuntimeClientError(
               'invalid_runtime_response',
-              'The Argus runtime returned an invalid response frame.'
+              'The Lua runtime returned an invalid response frame.'
             )
           })
           return
         }
 
         // Fast-path: ignore keepalives without running the full schema.
-        // setTimeout().refresh() is stable since Node 10 (Argus ships on
+        // setTimeout().refresh() is stable since Node 10 (Lua ships on
         // Node 20+ via Electron and the standalone CLI targets the same
         // major). See §7 risk #9.
         if (isKeepaliveFrame(raw)) {
@@ -129,7 +129,7 @@ export async function sendRequest<TResult>(
         }
 
         // Why: validate the envelope shape (id, ok, result/error, _meta) at
-        // the decode boundary so version skew between the CLI and the Argus
+        // the decode boundary so version skew between the CLI and the Lua
         // main runtime surfaces as a single invalid_runtime_response instead
         // of a downstream mis-typed field access. `result` is left as
         // unknown — the TResult generic is the caller's responsibility.
@@ -139,7 +139,7 @@ export async function sendRequest<TResult>(
             ok: false,
             error: new RuntimeClientError(
               'invalid_runtime_response',
-              'The Argus runtime returned an invalid response frame.'
+              'The Lua runtime returned an invalid response frame.'
             )
           })
           return
@@ -160,7 +160,7 @@ export async function sendRequest<TResult>(
             ok: false,
             error: new RuntimeClientError(
               'invalid_runtime_response',
-              'The Argus runtime returned a mismatched response id.'
+              'The Lua runtime returned a mismatched response id.'
             )
           })
           return
@@ -170,7 +170,7 @@ export async function sendRequest<TResult>(
             ok: false,
             error: new RuntimeClientError(
               'runtime_unavailable',
-              'The Argus runtime changed while the request was in flight. Retry the command.'
+              'The Lua runtime changed while the request was in flight. Retry the command.'
             )
           })
           return

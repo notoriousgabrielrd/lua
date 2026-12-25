@@ -339,7 +339,7 @@ describe('legacy compatibility through RpcDispatcher', () => {
       }
     })
     expect((coordinatorCheck as { result: { formatted: string } }).result.formatted).toContain(
-      `argus orchestration reply --id ${firstId}`
+      `luactl orchestration reply --id ${firstId}`
     )
   })
 

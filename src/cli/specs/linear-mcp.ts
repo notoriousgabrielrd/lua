@@ -6,7 +6,7 @@ export const LINEAR_MCP_COMMAND_SPECS: CommandSpec[] = [
     path: ['linear', 'save-issue'],
     summary: 'Create or update a Linear issue',
     usage:
-      'argus linear save-issue [<id>] [--current] [--team <key|id>] [--title <title>] [--description <text> | --body-file <path|->] [--state <state>] [--assignee me|<user>|null] [--priority none|low|medium|high|urgent] [--estimate <number>|null] [--due-date <yyyy-mm-dd>|null] [--label <label>...] [--project <project>|null] [--parent-id <issue>|null] [--write-id <uuid>] [--workspace <id>] [--json]',
+      'luactl linear save-issue [<id>] [--current] [--team <key|id>] [--title <title>] [--description <text> | --body-file <path|->] [--state <state>] [--assignee me|<user>|null] [--priority none|low|medium|high|urgent] [--estimate <number>|null] [--due-date <yyyy-mm-dd>|null] [--label <label>...] [--project <project>|null] [--parent-id <issue>|null] [--write-id <uuid>] [--workspace <id>] [--json]',
     allowedFlags: [
       ...GLOBAL_FLAGS,
       'current',
@@ -29,9 +29,9 @@ export const LINEAR_MCP_COMMAND_SPECS: CommandSpec[] = [
     ],
     positionalArgs: ['id'],
     examples: [
-      'argus linear save-issue --team ENG --title "Fix auth" --priority high --json',
-      'argus linear save-issue ENG-123 --title "Fix OAuth callback" --assignee me --json',
-      'argus linear save-issue --current --project null --due-date null --json'
+      'luactl linear save-issue --team ENG --title "Fix auth" --priority high --json',
+      'luactl linear save-issue ENG-123 --title "Fix OAuth callback" --assignee me --json',
+      'luactl linear save-issue --current --project null --due-date null --json'
     ],
     notes: [
       'Without <id> or --current, creates an issue and requires --team and --title.',
@@ -43,7 +43,7 @@ export const LINEAR_MCP_COMMAND_SPECS: CommandSpec[] = [
     path: ['linear', 'list-issues'],
     summary: 'List Linear issues with MCP-compatible filters',
     usage:
-      'argus linear list-issues [--team <team>] [--cycle <cycle>] [--label <label>] [--limit <n>] [--query <text>] [--state <state>] [--cursor <cursor>] [--order-by createdAt|updatedAt] [--project <project>] [--release <release>] [--assignee <user|me|null>] [--delegate <user|me|null>] [--parent-id <issue|null>] [--priority <0-4>] [--created-at <datetime|duration>] [--updated-at <datetime|duration>] [--include-archived] [--workspace <id>|all] [--json]',
+      'luactl linear list-issues [--team <team>] [--cycle <cycle>] [--label <label>] [--limit <n>] [--query <text>] [--state <state>] [--cursor <cursor>] [--order-by createdAt|updatedAt] [--project <project>] [--release <release>] [--assignee <user|me|null>] [--delegate <user|me|null>] [--parent-id <issue|null>] [--priority <0-4>] [--created-at <datetime|duration>] [--updated-at <datetime|duration>] [--include-archived] [--workspace <id>|all] [--json]',
     allowedFlags: [
       ...GLOBAL_FLAGS,
       'team',
@@ -66,21 +66,21 @@ export const LINEAR_MCP_COMMAND_SPECS: CommandSpec[] = [
       'workspace'
     ],
     examples: [
-      'argus linear list-issues --team ENG --state started --assignee me --json',
-      'argus linear list-issues --query auth --updated-at -P7D --limit 100 --json',
-      'argus linear list-issues --cursor <cursor> --workspace <id> --json'
+      'luactl linear list-issues --team ENG --state started --assignee me --json',
+      'luactl linear list-issues --query auth --updated-at -P7D --limit 100 --json',
+      'luactl linear list-issues --cursor <cursor> --workspace <id> --json'
     ]
   },
   {
     path: ['linear', 'relation', 'add'],
     summary: 'Add a Linear issue relation',
     usage:
-      'argus linear relation add [<id>] [--current] --related <issue> --type blocks|blocked-by|related|duplicate-of [--workspace <id>] [--json]',
+      'luactl linear relation add [<id>] [--current] --related <issue> --type blocks|blocked-by|related|duplicate-of [--workspace <id>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'current', 'related', 'type', 'workspace', 'id'],
     positionalArgs: ['id'],
     examples: [
-      'argus linear relation add ENG-1 --related ENG-2 --type blocks --json',
-      'argus linear relation add --current --related ENG-2 --type blocked-by --json'
+      'luactl linear relation add ENG-1 --related ENG-2 --type blocks --json',
+      'luactl linear relation add --current --related ENG-2 --type blocked-by --json'
     ]
   },
   {
@@ -88,9 +88,9 @@ export const LINEAR_MCP_COMMAND_SPECS: CommandSpec[] = [
     aliases: [['linear', 'relation', 'rm']],
     summary: 'Remove a Linear issue relation',
     usage:
-      'argus linear relation remove [<id>] [--current] --related <issue> --type blocks|blocked-by|related|duplicate-of [--workspace <id>] [--json]',
+      'luactl linear relation remove [<id>] [--current] --related <issue> --type blocks|blocked-by|related|duplicate-of [--workspace <id>] [--json]',
     allowedFlags: [...GLOBAL_FLAGS, 'current', 'related', 'type', 'workspace', 'id'],
     positionalArgs: ['id'],
-    examples: ['argus linear relation remove ENG-1 --related ENG-2 --type related --json']
+    examples: ['luactl linear relation remove ENG-1 --related ENG-2 --type related --json']
   }
 ]

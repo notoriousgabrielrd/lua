@@ -126,7 +126,7 @@ export function FloatingTerminalOrchestrationDialog({
           <DialogDescription className="sr-only">
             {translate(
               'auto.components.floating.terminal.FloatingTerminalOrchestrationDialog.6f0aed26b8',
-              'Install the Argus CLI and orchestration skill so agents can coordinate through Argus.'
+              'Install the Lua CLI and orchestration skill so agents can coordinate through Lua.'
             )}
           </DialogDescription>
         </DialogHeader>
@@ -138,7 +138,7 @@ export function FloatingTerminalOrchestrationDialog({
           )}
           description={translate(
             'auto.components.floating.terminal.FloatingTerminalOrchestrationDialog.f726054620',
-            'Enables agents to hand off context and coordinate work through Argus.'
+            'Enables agents to hand off context and coordinate work through Lua.'
           )}
           command={installCommand}
           installedCommand={updateCommand}

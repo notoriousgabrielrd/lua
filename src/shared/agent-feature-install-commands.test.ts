@@ -16,27 +16,27 @@ import {
 
 describe('agent feature skill commands', () => {
   it('builds a global install command by default', () => {
-    expect(buildAgentFeatureSkillInstallCommand(['argus-cli'])).toBe(
-      'npx skills add https://github.com/notoriousgabrielrd/argus --skill argus-cli --global'
+    expect(buildAgentFeatureSkillInstallCommand(['luactl-cli'])).toBe(
+      'npx skills add https://github.com/notoriousgabrielrd/lua --skill luactl-cli --global'
     )
   })
 
   it('drops --global when installing locally', () => {
-    expect(buildAgentFeatureSkillInstallCommand(['argus-cli'], { global: false })).toBe(
-      'npx skills add https://github.com/notoriousgabrielrd/argus --skill argus-cli'
+    expect(buildAgentFeatureSkillInstallCommand(['luactl-cli'], { global: false })).toBe(
+      'npx skills add https://github.com/notoriousgabrielrd/lua --skill luactl-cli'
     )
   })
 
   it('repeats --skill per name for multi-skill installs', () => {
-    expect(buildAgentFeatureSkillInstallCommand(['argus-cli', 'orchestration'])).toBe(
-      'npx skills add https://github.com/notoriousgabrielrd/argus --skill argus-cli --skill orchestration --global'
+    expect(buildAgentFeatureSkillInstallCommand(['luactl-cli', 'orchestration'])).toBe(
+      'npx skills add https://github.com/notoriousgabrielrd/lua --skill luactl-cli --skill orchestration --global'
     )
-    expect(buildAgentFeatureSkillInstallArgs(['argus-cli', 'orchestration'])).toEqual([
+    expect(buildAgentFeatureSkillInstallArgs(['luactl-cli', 'orchestration'])).toEqual([
       'skills',
       'add',
-      'https://github.com/notoriousgabrielrd/argus',
+      'https://github.com/notoriousgabrielrd/lua',
       '--skill',
-      'argus-cli',
+      'luactl-cli',
       '--skill',
       'orchestration',
       '--global'
@@ -46,8 +46,8 @@ describe('agent feature skill commands', () => {
   it('keeps the copyable Settings commands interactive by default', () => {
     // Why: -y skips the agent picker. A human pasting from Settings should still
     // get it; only an unattended spawn opts in.
-    expect(buildAgentFeatureSkillInstallCommand(['argus-cli'])).not.toContain('-y')
-    expect(buildAgentFeatureSkillUpdateCommand('argus-cli')).not.toContain('-y')
+    expect(buildAgentFeatureSkillInstallCommand(['luactl-cli'])).not.toContain('-y')
+    expect(buildAgentFeatureSkillUpdateCommand('luactl-cli')).not.toContain('-y')
     expect(ORCA_CLI_SKILL_INSTALL_COMMAND).not.toContain('-y')
     expect(ORCA_CLI_SKILL_UPDATE_COMMAND).not.toContain('-y')
   })
@@ -55,7 +55,7 @@ describe('agent feature skill commands', () => {
   it('refuses to skip prompts without an install target', () => {
     // Why: -y with no --agent is the one combination that makes `skills add`
     // install into every agent it knows (~75). No caller may express it.
-    expect(() => buildAgentFeatureSkillInstallCommand(['argus-cli'], { yes: true })).toThrow(
+    expect(() => buildAgentFeatureSkillInstallCommand(['luactl-cli'], { yes: true })).toThrow(
       'An install target is required when skipping prompts.'
     )
   })
@@ -65,26 +65,26 @@ describe('agent feature skill commands', () => {
     // drops a `-`-leading --agent value, which empties its target list and
     // installs into every agent it knows.
     expect(() =>
-      buildAgentFeatureSkillInstallCommand(['argus-cli'], { yes: true, agents: ['-y'] })
+      buildAgentFeatureSkillInstallCommand(['luactl-cli'], { yes: true, agents: ['-y'] })
     ).toThrow('"-y" is not a usable install target.')
     expect(() =>
-      buildAgentFeatureSkillInstallArgs(['argus-cli'], { yes: true, agents: ['universal', 'a b'] })
+      buildAgentFeatureSkillInstallArgs(['luactl-cli'], { yes: true, agents: ['universal', 'a b'] })
     ).toThrow('"a b" is not a usable install target.')
   })
 
   it('appends -y and the targets for an unattended run', () => {
     expect(
-      buildAgentFeatureSkillInstallCommand(['argus-cli'], { yes: true, agents: ['universal'] })
+      buildAgentFeatureSkillInstallCommand(['luactl-cli'], { yes: true, agents: ['universal'] })
     ).toBe(
-      'npx skills add https://github.com/notoriousgabrielrd/argus --skill argus-cli --global --agent universal -y'
+      'npx skills add https://github.com/notoriousgabrielrd/lua --skill luactl-cli --global --agent universal -y'
     )
-    expect(buildAgentFeatureSkillUpdateCommand(['argus-cli'], { global: false, yes: true })).toBe(
-      'npx skills update argus-cli --project -y'
+    expect(buildAgentFeatureSkillUpdateCommand(['luactl-cli'], { global: false, yes: true })).toBe(
+      'npx skills update luactl-cli --project -y'
     )
     expect(
-      buildAgentFeatureSkillInstallArgs(['argus-cli'], { yes: true, agents: ['universal'] }).at(-1)
+      buildAgentFeatureSkillInstallArgs(['luactl-cli'], { yes: true, agents: ['universal'] }).at(-1)
     ).toBe('-y')
-    expect(buildAgentFeatureSkillUpdateArgs(['argus-cli'], { yes: true }).at(-1)).toBe('-y')
+    expect(buildAgentFeatureSkillUpdateArgs(['luactl-cli'], { yes: true }).at(-1)).toBe('-y')
   })
 
   it('builds single-skill update commands', () => {
@@ -94,39 +94,39 @@ describe('agent feature skill commands', () => {
   })
 
   it('trims and rejects blank update skill names', () => {
-    expect(buildAgentFeatureSkillUpdateCommand('  argus-cli  ')).toBe(
-      'npx skills update argus-cli --global'
+    expect(buildAgentFeatureSkillUpdateCommand('  luactl-cli  ')).toBe(
+      'npx skills update luactl-cli --global'
     )
     expect(() => buildAgentFeatureSkillUpdateCommand('   ')).toThrow('A skill name is required.')
   })
 
   it('builds multi-skill update commands and selects project scope for --local', () => {
-    expect(buildAgentFeatureSkillUpdateCommand(['argus-cli', 'orchestration'])).toBe(
-      'npx skills update argus-cli orchestration --global'
+    expect(buildAgentFeatureSkillUpdateCommand(['luactl-cli', 'orchestration'])).toBe(
+      'npx skills update luactl-cli orchestration --global'
     )
-    expect(buildAgentFeatureSkillUpdateCommand(['argus-cli'], { global: false })).toBe(
-      'npx skills update argus-cli --project'
+    expect(buildAgentFeatureSkillUpdateCommand(['luactl-cli'], { global: false })).toBe(
+      'npx skills update luactl-cli --project'
     )
-    expect(buildAgentFeatureSkillUpdateArgs(['argus-cli'], { global: false })).toEqual([
+    expect(buildAgentFeatureSkillUpdateArgs(['luactl-cli'], { global: false })).toEqual([
       'skills',
       'update',
-      'argus-cli',
+      'luactl-cli',
       '--project'
     ])
     expect(() => buildAgentFeatureSkillUpdateCommand([])).toThrow('A skill name is required.')
   })
 
   it('exports single-skill update constants without changing install bundles', () => {
-    expect(ORCA_CLI_SKILL_UPDATE_COMMAND).toBe('npx skills update argus-cli --global')
+    expect(ORCA_CLI_SKILL_UPDATE_COMMAND).toBe('npx skills update luactl-cli --global')
     expect(COMPUTER_USE_SKILL_UPDATE_COMMAND).toBe('npx skills update computer-use --global')
     expect(ORCHESTRATION_SKILL_UPDATE_COMMAND).toBe('npx skills update orchestration --global')
     expect(EPHEMERAL_VMS_SKILL_UPDATE_COMMAND).toBe(
-      'npx skills update argus-per-workspace-env --global'
+      'npx skills update luactl-per-workspace-env --global'
     )
-    expect(ORCA_LINEAR_SKILL_UPDATE_COMMAND).toBe('npx skills update argus-linear --global')
+    expect(ORCA_LINEAR_SKILL_UPDATE_COMMAND).toBe('npx skills update luactl-linear --global')
     expect(LINEAR_TICKETS_SKILL_UPDATE_COMMAND).toBe('npx skills update linear-tickets --global')
     expect(ORCA_CLI_ORCHESTRATION_SKILL_INSTALL_COMMAND).toBe(
-      buildAgentFeatureSkillInstallCommand(['argus-cli', 'orchestration'])
+      buildAgentFeatureSkillInstallCommand(['luactl-cli', 'orchestration'])
     )
   })
 })

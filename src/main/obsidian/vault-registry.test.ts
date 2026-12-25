@@ -16,7 +16,7 @@ function registry(
 }
 
 beforeEach(() => {
-  const base = mkdtempSync(path.join(tmpdir(), 'argus-obsidian-'))
+  const base = mkdtempSync(path.join(tmpdir(), 'luactl-obsidian-'))
   userData = path.join(base, 'userData')
   vaultA = path.join(base, 'Personal')
   vaultB = path.join(base, 'Work')

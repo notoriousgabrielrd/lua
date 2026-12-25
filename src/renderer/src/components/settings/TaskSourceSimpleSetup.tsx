@@ -31,11 +31,11 @@ export function CodeHostSetupSteps(
   const connectionDescription = props.unavailable
     ? translate(
         'auto.components.settings.TasksPane.connectionCheckUnavailable',
-        "Argus couldn't check this connection. Try again, or open Integrations for setup details."
+        "Lua couldn't check this connection. Try again, or open Integrations for setup details."
       )
     : translate(
         'auto.components.settings.TasksPane.connectCodeHostDescription',
-        'Install and authenticate the CLI under Integrations so Argus can load issues.'
+        'Install and authenticate the CLI under Integrations so Lua can load issues.'
       )
 
   return (

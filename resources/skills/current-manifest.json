@@ -2,146 +2,20 @@
   "schemaVersion": 2,
   "skills": [
     {
-      "name": "argus-cli",
-      "sourcePath": "skills/argus-cli",
-      "releaseRevision": 37,
-      "packageDigest": "b6c7c7ecc9672003214cd60043278902a5cbac68c4a3de2a2f13ce2f84a2843b",
-      "gitTreeSha": "bc3c80661530fde7599c269a8f19c15a1db7a895",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 3910,
-          "executable": false,
-          "classification": "text",
-          "exactSha256": "476c147cbf6e6b643d462c80a17ea36a9ce714dbd86cb73c299d3e5248e8e312",
-          "textNormalizedSha256": "476c147cbf6e6b643d462c80a17ea36a9ce714dbd86cb73c299d3e5248e8e312",
-          "identitySha256": "476c147cbf6e6b643d462c80a17ea36a9ce714dbd86cb73c299d3e5248e8e312"
-        }
-      ]
-    },
-    {
-      "name": "argus-emulator",
-      "sourcePath": "skills/argus-emulator",
-      "releaseRevision": 8,
-      "packageDigest": "f05a1b6ba043874f4a9ed8397389b4c50bd5b6e58aa57b614003ad9a3eef48f1",
-      "gitTreeSha": "e8f40a8ace18c3ca481ddb7ccc961a6f3bf673f9",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 3711,
-          "executable": false,
-          "classification": "text",
-          "exactSha256": "4cb8d9ed0bd467130cfaddf4b6cccff20a6ecbbef3c4ed86fc1d293ac9d41bb5",
-          "textNormalizedSha256": "4cb8d9ed0bd467130cfaddf4b6cccff20a6ecbbef3c4ed86fc1d293ac9d41bb5",
-          "identitySha256": "4cb8d9ed0bd467130cfaddf4b6cccff20a6ecbbef3c4ed86fc1d293ac9d41bb5"
-        }
-      ]
-    },
-    {
-      "name": "argus-emulator-android",
-      "sourcePath": "skills/argus-emulator-android",
-      "releaseRevision": 6,
-      "packageDigest": "1ed5e52f5206e767dbb08f7a2b12d93548c1a894194c80725c6a92b627a98e08",
-      "gitTreeSha": "b14d9fbfcf9402ee5a8d57f9a36d3b007b790e1a",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 3513,
-          "executable": false,
-          "classification": "text",
-          "exactSha256": "9932a33289d3e5b87c7e1df1f36f6916e6d3422bc2cec08810e0b34ab19ce789",
-          "textNormalizedSha256": "9932a33289d3e5b87c7e1df1f36f6916e6d3422bc2cec08810e0b34ab19ce789",
-          "identitySha256": "9932a33289d3e5b87c7e1df1f36f6916e6d3422bc2cec08810e0b34ab19ce789"
-        }
-      ]
-    },
-    {
-      "name": "argus-linear",
-      "sourcePath": "skills/argus-linear",
-      "releaseRevision": 9,
-      "packageDigest": "e3eb1b6d3fcbd4d8be51d0343959df733fb68766dc110a0db13edeb3b8813393",
-      "gitTreeSha": "f1ee08636377e4cbc9887548b7bfa3edea6124dd",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 3886,
-          "executable": false,
-          "classification": "text",
-          "exactSha256": "afdb7bfa33d37fbd85719fd4722a12e793ae4485286515bd208af200cdea9186",
-          "textNormalizedSha256": "afdb7bfa33d37fbd85719fd4722a12e793ae4485286515bd208af200cdea9186",
-          "identitySha256": "afdb7bfa33d37fbd85719fd4722a12e793ae4485286515bd208af200cdea9186"
-        }
-      ]
-    },
-    {
-      "name": "argus-obsidian",
-      "sourcePath": "skills/argus-obsidian",
-      "releaseRevision": 1,
-      "packageDigest": "2bdbdd5324783cbc1025bcf64353f519cca6c0bfbcfa47e78c26e16a57db8038",
-      "gitTreeSha": "ceb90344c5a2095f24ebeaab3c7db76de4924896",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 3938,
-          "executable": false,
-          "classification": "text",
-          "exactSha256": "1871985eb8c50133cbe2784b45c9c900a500a214dfd24583414c9feeaa701412",
-          "textNormalizedSha256": "1871985eb8c50133cbe2784b45c9c900a500a214dfd24583414c9feeaa701412",
-          "identitySha256": "1871985eb8c50133cbe2784b45c9c900a500a214dfd24583414c9feeaa701412"
-        }
-      ]
-    },
-    {
-      "name": "argus-per-workspace-env",
-      "sourcePath": "skills/argus-per-workspace-env",
-      "releaseRevision": 6,
-      "packageDigest": "492cd24386e9087467bf65fb07689a30b44c5e8600d26baa2702e0e1364b671f",
-      "gitTreeSha": "a73559a6fe89a87b14484d2350d62f31763ecba8",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 4203,
-          "executable": false,
-          "classification": "text",
-          "exactSha256": "c5133bcd6225ce02cfb19ac536214ad173a9375542ddd38160855d9defe1b5e6",
-          "textNormalizedSha256": "c5133bcd6225ce02cfb19ac536214ad173a9375542ddd38160855d9defe1b5e6",
-          "identitySha256": "c5133bcd6225ce02cfb19ac536214ad173a9375542ddd38160855d9defe1b5e6"
-        }
-      ]
-    },
-    {
-      "name": "argus-seats",
-      "sourcePath": "skills/argus-seats",
-      "releaseRevision": 1,
-      "packageDigest": "dc5ec7e32e5e476788fcefae76d0ad7163000ccc1439425fa880ffc90eaab0ec",
-      "gitTreeSha": "dd89bd51005ec28819cbe4c66cf1c073d2fe7a12",
-      "files": [
-        {
-          "path": "SKILL.md",
-          "size": 2495,
-          "executable": false,
-          "classification": "text",
-          "exactSha256": "a8e3bfc871d62f791fe8004b553e60791600647017b627f5bc2c04cfa1d09597",
-          "textNormalizedSha256": "a8e3bfc871d62f791fe8004b553e60791600647017b627f5bc2c04cfa1d09597",
-          "identitySha256": "a8e3bfc871d62f791fe8004b553e60791600647017b627f5bc2c04cfa1d09597"
-        }
-      ]
-    },
-    {
       "name": "coding-guide",
       "sourcePath": "skills/coding-guide",
       "releaseRevision": 1,
-      "packageDigest": "77229f121d0f77ca5cd6071730bf62096ef97387bbcd7c6530201bdbb23c3cfe",
-      "gitTreeSha": "4dc8e1c81437152bb3080f74897f8f4e0a4b0bf1",
+      "packageDigest": "a3a0a5fc37507715f8d7ed6ff7adb0f806c2b13330186067aea15adaf23749ec",
+      "gitTreeSha": "8ddfef56fabf16c617308a14a247cc6625c05f97",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 2255,
+          "size": 2317,
           "executable": false,
           "classification": "text",
-          "exactSha256": "b9c10ac24890a71790fd974eb879fa7f08c96bd3636d0896b5ab77df87e783f5",
-          "textNormalizedSha256": "b9c10ac24890a71790fd974eb879fa7f08c96bd3636d0896b5ab77df87e783f5",
-          "identitySha256": "b9c10ac24890a71790fd974eb879fa7f08c96bd3636d0896b5ab77df87e783f5"
+          "exactSha256": "1c91681fa45b42abf780e9bdd15bbed2c74ced92bfacd3d2a09e6783cc7e4cb3",
+          "textNormalizedSha256": "1c91681fa45b42abf780e9bdd15bbed2c74ced92bfacd3d2a09e6783cc7e4cb3",
+          "identitySha256": "1c91681fa45b42abf780e9bdd15bbed2c74ced92bfacd3d2a09e6783cc7e4cb3"
         }
       ]
     },
@@ -149,17 +23,17 @@
       "name": "computer-use",
       "sourcePath": "skills/computer-use",
       "releaseRevision": 9,
-      "packageDigest": "e0c8d59efdfecf7d8678a1cbb0844be420359aef353f27704a8e0fb866ad5e23",
-      "gitTreeSha": "23bedcbd2a6dcc55ec093cf5315563ed1c559abf",
+      "packageDigest": "97583c8a6202c94013e42831602ed960fc1adce35f23b683918b2d3e5a4d1cd6",
+      "gitTreeSha": "7a56322a3818cbd5f93b53e2d5a80598efcdacd9",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 3645,
+          "size": 3700,
           "executable": false,
           "classification": "text",
-          "exactSha256": "e347aac4ac1dd52986104e98b3468836631e70a6b09a75f72543318a16fa81c7",
-          "textNormalizedSha256": "e347aac4ac1dd52986104e98b3468836631e70a6b09a75f72543318a16fa81c7",
-          "identitySha256": "e347aac4ac1dd52986104e98b3468836631e70a6b09a75f72543318a16fa81c7"
+          "exactSha256": "2529bc9268ab74c5f65ff3291011ce3c2b338b753e44b2acc92ededefeb037a2",
+          "textNormalizedSha256": "2529bc9268ab74c5f65ff3291011ce3c2b338b753e44b2acc92ededefeb037a2",
+          "identitySha256": "2529bc9268ab74c5f65ff3291011ce3c2b338b753e44b2acc92ededefeb037a2"
         }
       ]
     },
@@ -167,17 +41,143 @@
       "name": "linear-tickets",
       "sourcePath": "skills/linear-tickets",
       "releaseRevision": 11,
-      "packageDigest": "95fff671a3c9d34d091e595864c8e9a2444128ac2f5c775d59f51af93ea6a3ba",
-      "gitTreeSha": "c1d29c0c4d5211b04ebcc77f5fa4421803dd7e4e",
+      "packageDigest": "93866b655b8c57f40e32e8a8ac35cebc837b9d1a28c2b34995828b6c57793d17",
+      "gitTreeSha": "2f72fb6dc265fcf628c6b242273a7952e3be5e39",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 4130,
+          "size": 4192,
           "executable": false,
           "classification": "text",
-          "exactSha256": "c234071e5dc9df4c30203ddc078a77c65ba7b5a55bfd08c0185588c74720f9c1",
-          "textNormalizedSha256": "c234071e5dc9df4c30203ddc078a77c65ba7b5a55bfd08c0185588c74720f9c1",
-          "identitySha256": "c234071e5dc9df4c30203ddc078a77c65ba7b5a55bfd08c0185588c74720f9c1"
+          "exactSha256": "d4fcfb63165ed50b20196b0e91b1b648805ff8548f0e30b6cd3543f9b7759afd",
+          "textNormalizedSha256": "d4fcfb63165ed50b20196b0e91b1b648805ff8548f0e30b6cd3543f9b7759afd",
+          "identitySha256": "d4fcfb63165ed50b20196b0e91b1b648805ff8548f0e30b6cd3543f9b7759afd"
+        }
+      ]
+    },
+    {
+      "name": "luactl-cli",
+      "sourcePath": "skills/luactl-cli",
+      "releaseRevision": 37,
+      "packageDigest": "6d80bdba86f59238e17b97420e62b14d3097a1069bd5881ae0a4d276763fb890",
+      "gitTreeSha": "187e500531f91e79ad31efb3574def81a38c2c83",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3945,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "651f2ccd03e4463653ec749716bab2f04ccefcff78f1ca5ebf935ec891ac52ae",
+          "textNormalizedSha256": "651f2ccd03e4463653ec749716bab2f04ccefcff78f1ca5ebf935ec891ac52ae",
+          "identitySha256": "651f2ccd03e4463653ec749716bab2f04ccefcff78f1ca5ebf935ec891ac52ae"
+        }
+      ]
+    },
+    {
+      "name": "luactl-emulator",
+      "sourcePath": "skills/luactl-emulator",
+      "releaseRevision": 8,
+      "packageDigest": "c57ff3d40c7c9bbd493e4ddfa46c8d4b1f63242df78b79a677bbd106f0ffdcc0",
+      "gitTreeSha": "a2166f44068866db70fd29d3bad6c258d63dd7cf",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3762,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "0b020b0aed98a43ce3e98185c0cee4e81ac4f8ada182f8a947640f92c625e6e0",
+          "textNormalizedSha256": "0b020b0aed98a43ce3e98185c0cee4e81ac4f8ada182f8a947640f92c625e6e0",
+          "identitySha256": "0b020b0aed98a43ce3e98185c0cee4e81ac4f8ada182f8a947640f92c625e6e0"
+        }
+      ]
+    },
+    {
+      "name": "luactl-emulator-android",
+      "sourcePath": "skills/luactl-emulator-android",
+      "releaseRevision": 6,
+      "packageDigest": "93af9593afe661dcc059b2aed20e16ccffde74626f1b31a4e815975b03b7e295",
+      "gitTreeSha": "66610521c4070f7abc44624a58b5bd6b8639726c",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3573,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "0e3df08edc1030183d23a6d572f228f5596d54553cd685f92a43ac45b15a21ff",
+          "textNormalizedSha256": "0e3df08edc1030183d23a6d572f228f5596d54553cd685f92a43ac45b15a21ff",
+          "identitySha256": "0e3df08edc1030183d23a6d572f228f5596d54553cd685f92a43ac45b15a21ff"
+        }
+      ]
+    },
+    {
+      "name": "luactl-linear",
+      "sourcePath": "skills/luactl-linear",
+      "releaseRevision": 9,
+      "packageDigest": "34062d8f0d4544c398eb4136c0be80879db575f347871307787883ce30e985f1",
+      "gitTreeSha": "1252361494a9d0eb701cfdaf588687c0d07f0b73",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3944,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "6faacb98d66925cd67dd37b5273cd24dd1c55133231e95c457deee069c165aa8",
+          "textNormalizedSha256": "6faacb98d66925cd67dd37b5273cd24dd1c55133231e95c457deee069c165aa8",
+          "identitySha256": "6faacb98d66925cd67dd37b5273cd24dd1c55133231e95c457deee069c165aa8"
+        }
+      ]
+    },
+    {
+      "name": "luactl-obsidian",
+      "sourcePath": "skills/luactl-obsidian",
+      "releaseRevision": 1,
+      "packageDigest": "e399d62d6d4534d62ada1d9a28d04d0dd0709942dd4c561747e80e626b840b21",
+      "gitTreeSha": "799fecd2ca208145871da7fce67d503cef8add5e",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 3993,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "9a83bfae7ba3b8284f287a8ce2153e2312837435f5eee9f714c99c8b487e4677",
+          "textNormalizedSha256": "9a83bfae7ba3b8284f287a8ce2153e2312837435f5eee9f714c99c8b487e4677",
+          "identitySha256": "9a83bfae7ba3b8284f287a8ce2153e2312837435f5eee9f714c99c8b487e4677"
+        }
+      ]
+    },
+    {
+      "name": "luactl-per-workspace-env",
+      "sourcePath": "skills/luactl-per-workspace-env",
+      "releaseRevision": 6,
+      "packageDigest": "7ae740cd20a0add319067868e67f904e7f1c8bf6bfbd38d3ba5f7a4aa20dedd6",
+      "gitTreeSha": "40d284774631af7a2928b1df8dc5ed5dae12b048",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 4264,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "7da2d6ca3ebf17d28a7dc08ab245ea64b6ce12d666ba1b164a01a041f9a96ce5",
+          "textNormalizedSha256": "7da2d6ca3ebf17d28a7dc08ab245ea64b6ce12d666ba1b164a01a041f9a96ce5",
+          "identitySha256": "7da2d6ca3ebf17d28a7dc08ab245ea64b6ce12d666ba1b164a01a041f9a96ce5"
+        }
+      ]
+    },
+    {
+      "name": "luactl-seats",
+      "sourcePath": "skills/luactl-seats",
+      "releaseRevision": 1,
+      "packageDigest": "5598f327c1960c98f93af127683f1a5f43906a4a14588cd133e196a3b89b6a23",
+      "gitTreeSha": "057006efbdcab072a402ecebcc89d939a029ce85",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "size": 2561,
+          "executable": false,
+          "classification": "text",
+          "exactSha256": "3b509cffa6466f2b318c104a4e3fd0829027aefad5dc84f8d5eef439905ce196",
+          "textNormalizedSha256": "3b509cffa6466f2b318c104a4e3fd0829027aefad5dc84f8d5eef439905ce196",
+          "identitySha256": "3b509cffa6466f2b318c104a4e3fd0829027aefad5dc84f8d5eef439905ce196"
         }
       ]
     },
@@ -185,17 +185,17 @@
       "name": "orchestration",
       "sourcePath": "skills/orchestration",
       "releaseRevision": 29,
-      "packageDigest": "ef5806b8278c1525a9d1e9cc10e9780391d3be964ed5fa226aa42c37e74fe65f",
-      "gitTreeSha": "dcb26da4126a68456dd01a4492160e7a701b79db",
+      "packageDigest": "b29a5904b3d1e1198ebb596870675366cbf489a671625708c034b7a8bf20856a",
+      "gitTreeSha": "ade67ae888d3cc19cceb410acb81cf351178f39b",
       "files": [
         {
           "path": "SKILL.md",
-          "size": 4204,
+          "size": 4250,
           "executable": false,
           "classification": "text",
-          "exactSha256": "b5b7a518e4da40fad65eed6ee02e0e728f04a2d53933813e59c0993b0f0645ff",
-          "textNormalizedSha256": "b5b7a518e4da40fad65eed6ee02e0e728f04a2d53933813e59c0993b0f0645ff",
-          "identitySha256": "b5b7a518e4da40fad65eed6ee02e0e728f04a2d53933813e59c0993b0f0645ff"
+          "exactSha256": "2417c71c10b77ff52ca8f3786a711f759ee7a72095cdf26ae518677836b501f2",
+          "textNormalizedSha256": "2417c71c10b77ff52ca8f3786a711f759ee7a72095cdf26ae518677836b501f2",
+          "identitySha256": "2417c71c10b77ff52ca8f3786a711f759ee7a72095cdf26ae518677836b501f2"
         }
       ]
     }

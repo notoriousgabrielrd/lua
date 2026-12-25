@@ -363,7 +363,7 @@ function validationCliCommand() {
   if (process.env.ORCA_CLI_COMMAND) {
     return process.env.ORCA_CLI_COMMAND
   }
-  return process.platform === 'linux' ? 'argus' : 'orca'
+  return 'luactl'
 }
 
 async function probeTerminalEnvironment(terminalHandle, launchEnv) {

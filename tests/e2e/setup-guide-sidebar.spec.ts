@@ -120,7 +120,7 @@ async function installBlockedCompletedCapabilityFakes(
       await waitForSkillDiscoveryRelease()
       return {
         skills: [
-          makeSkill('argus-cli', 'e2e-argus-cli'),
+          makeSkill('luactl-cli', 'e2e-luactl-cli'),
           makeSkill('computer-use', 'e2e-computer-use'),
           makeSkill('orchestration', 'e2e-orchestration')
         ],

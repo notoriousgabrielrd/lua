@@ -40,14 +40,14 @@ function invoke<T>(channel: string, params?: unknown): Promise<T> {
 }
 
 beforeEach(() => {
-  base = mkdtempSync(path.join(tmpdir(), 'argus-obsidian-ipc-'))
+  base = mkdtempSync(path.join(tmpdir(), 'luactl-obsidian-ipc-'))
   state.userDataPath = path.join(base, 'userData')
   vaultPath = path.join(base, 'Vault')
   mkdirSync(state.userDataPath, { recursive: true })
   mkdirSync(path.join(vaultPath, 'Projects'), { recursive: true })
   writeFileSync(
-    path.join(vaultPath, 'Projects', 'Argus.md'),
-    '---\nstatus: open\n---\n# Argus\nbody\n',
+    path.join(vaultPath, 'Projects', 'Lua.md'),
+    '---\nstatus: open\n---\n# Lua\nbody\n',
     'utf-8'
   )
   state.handlers.clear()
@@ -109,21 +109,21 @@ describe('obsidian IPC handlers', () => {
     await expect(invoke('obsidian:vaultInfo', {})).resolves.toMatchObject({ notes: 1 })
     await expect(invoke('obsidian:listNotes', {})).resolves.toMatchObject({ total: 1 })
     await expect(invoke('obsidian:search', { query: 'body' })).resolves.toMatchObject({
-      hits: [expect.objectContaining({ path: 'Projects/Argus.md' })]
+      hits: [expect.objectContaining({ path: 'Projects/Lua.md' })]
     })
-    await expect(invoke('obsidian:readNote', { note: 'Argus' })).resolves.toMatchObject({
-      path: 'Projects/Argus.md'
+    await expect(invoke('obsidian:readNote', { note: 'Lua' })).resolves.toMatchObject({
+      path: 'Projects/Lua.md'
     })
     await expect(invoke('obsidian:tags', {})).resolves.toMatchObject({ tags: [] })
     await expect(invoke('obsidian:tree', {})).resolves.toMatchObject({ noteCount: 1 })
 
-    await invoke('obsidian:setProperty', { note: 'Argus', key: 'status', value: 'shipped' })
-    expect(readFileSync(path.join(vaultPath, 'Projects/Argus.md'), 'utf-8')).toContain(
+    await invoke('obsidian:setProperty', { note: 'Lua', key: 'status', value: 'shipped' })
+    expect(readFileSync(path.join(vaultPath, 'Projects/Lua.md'), 'utf-8')).toContain(
       'status: shipped'
     )
 
-    await invoke('obsidian:openNote', { note: 'Argus' })
-    expect(state.openedUrls).toEqual(['obsidian://open?vault=Vault&file=Projects%2FArgus'])
+    await invoke('obsidian:openNote', { note: 'Lua' })
+    expect(state.openedUrls).toEqual(['obsidian://open?vault=Vault&file=Projects%2FLua'])
   })
 
   it('reports a cancelled folder picker as no vault rather than failing', async () => {

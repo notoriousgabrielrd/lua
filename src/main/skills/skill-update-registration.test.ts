@@ -59,9 +59,9 @@ describe('global skill update registration', () => {
       JSON.stringify({
         version: 3,
         skills: {
-          'argus-cli': {
+          'luactl-cli': {
             skillFolderHash: 'hash',
-            skillPath: 'skills/argus-cli/SKILL.md',
+            skillPath: 'skills/luactl-cli/SKILL.md',
             source: 'stablyai/orca'
           }
         }
@@ -69,7 +69,7 @@ describe('global skill update registration', () => {
     )
 
     await expect(readGloballyUpdatableSkillNames({ homeDir: root, stateHome })).resolves.toEqual(
-      new Set(['argus-cli'])
+      new Set(['luactl-cli'])
     )
   })
 })

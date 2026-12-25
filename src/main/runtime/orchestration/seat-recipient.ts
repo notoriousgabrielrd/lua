@@ -2,7 +2,7 @@ import {
   InvalidSeatNameError,
   parseSeatSelector,
   SEAT_SELECTOR_PREFIX
-} from '../../../shared/argus/terminal-seat'
+} from '../../../shared/lua/terminal-seat'
 import type { RuntimeTerminalSeatResolve } from '../../../shared/runtime-types'
 import { OrchestrationError } from './orchestration-error'
 

@@ -153,7 +153,7 @@ export class MobileSocketWiring {
           if (!device) {
             return null
           }
-          // Why: outer relay authorization cannot choose the local Argus
+          // Why: outer relay authorization cannot choose the local Lua
           // identity; E2EE must resolve the same device before readiness.
           if (metadata.transport === 'relay' && metadata.relayDeviceId !== device.deviceId) {
             return null
