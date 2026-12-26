@@ -3,8 +3,9 @@
 
 The source is a **finished tile**: a black squircle carrying the white cat, with transparent
 corners. The tile ships as authored; the only thing derived is the **silhouette** — the
-menu-bar template and the in-app mark are monochrome by contract, and the mark separates
-from the tile by *brightness*: the cat is near-white and the ground near-black.
+menu-bar template and the small in-app mark are monochrome by contract, and the mark
+separates from the tile by *brightness*: the cat is near-white and the ground near-black.
+Hero placements get the tile itself, in colour (logo-color.png).
 
 Re-applicable: run after any upstream merge that clobbers resources/, or after swapping the
 source art. Requires Pillow; the .icns step shells out to iconutil (macOS only — skip with
@@ -81,6 +82,16 @@ def compose(badge: str | None = None) -> Image.Image:
     if badge:
         draw_badge(canvas, badge, (TILE - side) // 2, side)
     return canvas
+
+
+def full_bleed_tile(size: int) -> Image.Image:
+    """The tile in full colour, squared off so the UI rounds and borders it itself."""
+    tile = fit(source_tile(), size)
+    # Why sampled: the art's own corners are transparent, and its ground is not pure black.
+    ground = tile.getpixel((tile.width // 8, tile.height // 8))[:3]
+    canvas = Image.new("RGBA", (size, size), (*ground, 255))
+    canvas.alpha_composite(tile, ((size - tile.width) // 2, (size - tile.height) // 2))
+    return canvas.convert("RGB")
 
 
 def draw_badge(canvas: Image.Image, letter: str, origin: int, side: int) -> None:
@@ -203,6 +214,9 @@ def main() -> None:
     # Alternate dock icons keep upstream filenames so app-icon.ts needs no edit.
     shipped.save(res / "app-icons" / "orca-watercolor.png")
     shipped.save(res / "app-icons" / "orca-blue.png")
+
+    # Hero placements show the authored colours; logo.svg below stays the tintable silhouette.
+    full_bleed_tile(256).save(res / "logo-color.png", optimize=True)
 
     alpha = mark_alpha()
     # Why both: the second is the Icon Composer project's asset, so a run of

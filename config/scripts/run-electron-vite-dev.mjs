@@ -17,7 +17,7 @@ import net from 'node:net'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { prepareDevCliTerminalWrappers } from './dev-cli-terminal-wrapper.mjs'
-import { adoptLegacyDevUserDataDir } from './legacy-dev-user-data-adoption.mjs'
+import { resolveDevUserDataDir } from './legacy-dev-user-data-dir.mjs'
 
 // Why: Electron-based hosts (e.g. Claude Code, VS Code) set
 // ELECTRON_RUN_AS_NODE=1 in their terminal environment. If this leaks into
@@ -307,7 +307,7 @@ function getDevUserDataPath() {
   if (process.env.ORCA_DEV_USER_DATA_PATH) {
     return process.env.ORCA_DEV_USER_DATA_PATH
   }
-  return adoptLegacyDevUserDataDir(getDefaultDevUserDataPath())
+  return resolveDevUserDataDir(getDefaultDevUserDataPath())
 }
 
 function getDefaultDevUserDataPath() {

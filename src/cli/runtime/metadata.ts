@@ -7,7 +7,7 @@ import {
   type RuntimeMetadata
 } from '../../shared/runtime-bootstrap'
 import { RuntimeClientError } from './types'
-import { resolvePackagedUserDataDir } from '../../shared/packaged-user-data-dir'
+import { resolvePackagedUserDataDir } from '../../shared/user-data-dir'
 
 export function readMetadata(userDataPath: string): RuntimeMetadata {
   const metadataPath = getRuntimeMetadataPath(userDataPath)

@@ -13,7 +13,7 @@ import {
 } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
-import { resolvePackagedUserDataDir } from '../../shared/packaged-user-data-dir'
+import { resolvePackagedUserDataDir } from '../../shared/user-data-dir'
 import {
   clearCopiedResourceMarker,
   markCopiedResource,
