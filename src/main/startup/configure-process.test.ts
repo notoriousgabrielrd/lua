@@ -1,7 +1,7 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('electron', () => {
   const paths = new Map<string, string>([['appData', '/tmp/app-data']])
@@ -11,13 +11,15 @@ vi.mock('electron', () => {
       setPath: vi.fn((name: string, value: string) => {
         paths.set(name, value)
       }),
+      getName: vi.fn(() => 'lua'),
       quit: vi.fn(),
       exit: vi.fn(),
       isPackaged: false,
       disableHardwareAcceleration: vi.fn(),
       commandLine: {
         appendSwitch: vi.fn(),
-        getSwitchValue: vi.fn(() => '')
+        getSwitchValue: vi.fn(() => ''),
+        hasSwitch: vi.fn(() => false)
       }
     }
   }
@@ -277,6 +279,87 @@ describe('configureDevUserDataPath', () => {
     configureDevUserDataPath(false)
 
     expect(app.setPath).not.toHaveBeenCalled()
+  })
+
+  describe('profile created under the pre-rename name', () => {
+    let appData: string
+    let originalGetPath: ((name: string) => string) | undefined
+
+    beforeEach(async () => {
+      const { app } = await import('electron')
+      originalGetPath = vi.mocked(app.getPath).getMockImplementation() as typeof originalGetPath
+      appData = mkdtempSync(join(tmpdir(), 'orca-configure-legacy-profile-'))
+      // Why: real Electron creates userData as a side effect of reading its path.
+      vi.mocked(app.getPath).mockImplementation((name: string) => {
+        if (name === 'userData') {
+          mkdirSync(join(appData, 'lua'), { recursive: true })
+          return join(appData, 'lua')
+        }
+        return name === 'appData' ? appData : ''
+      })
+      vi.mocked(app.setPath).mockClear()
+    })
+
+    afterEach(async () => {
+      const { app } = await import('electron')
+      vi.mocked(app.getPath).mockImplementation(originalGetPath as never)
+      vi.mocked(app.commandLine.hasSwitch).mockReturnValue(false)
+      rmSync(appData, { recursive: true, force: true })
+    })
+
+    function seedProfile(dirName: string): string {
+      const profilePath = join(appData, dirName)
+      mkdirSync(profilePath)
+      writeFileSync(join(profilePath, 'orca-data.json'), '{"kept":true}')
+      return profilePath
+    }
+
+    it('keeps a packaged launch on it, where its stored paths still resolve', async () => {
+      const { app } = await import('electron')
+      const { configureDevUserDataPath } = await import('./configure-process')
+      const legacy = seedProfile('argus')
+
+      configureDevUserDataPath(false)
+
+      expect(app.setPath).toHaveBeenCalledWith('userData', legacy)
+      expect(readFileSync(join(legacy, 'orca-data.json'), 'utf8')).toBe('{"kept":true}')
+      expect(existsSync(join(appData, 'lua'))).toBe(false)
+    })
+
+    it('still wins after an earlier launch left an empty current-name profile beside it', async () => {
+      const { app } = await import('electron')
+      const { configureDevUserDataPath } = await import('./configure-process')
+      const legacy = seedProfile('argus')
+      mkdirSync(join(appData, 'lua'))
+
+      configureDevUserDataPath(false)
+
+      expect(app.setPath).toHaveBeenCalledWith('userData', legacy)
+    })
+
+    it('is ignored when the launch names its own profile directory', async () => {
+      const { app } = await import('electron')
+      const { configureDevUserDataPath } = await import('./configure-process')
+      seedProfile('argus')
+      vi.mocked(app.commandLine.hasSwitch).mockImplementation(
+        (name: string) => name === 'user-data-dir'
+      )
+
+      configureDevUserDataPath(false)
+
+      expect(app.setPath).not.toHaveBeenCalled()
+    })
+
+    it('keeps a dev run on its pre-rename dev profile', async () => {
+      const { app } = await import('electron')
+      const { configureDevUserDataPath } = await import('./configure-process')
+      const legacy = seedProfile('argus-dev')
+      delete process.env.ORCA_DEV_USER_DATA_PATH
+
+      configureDevUserDataPath(true)
+
+      expect(app.setPath).toHaveBeenCalledWith('userData', legacy)
+    })
   })
 })
 

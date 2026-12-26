@@ -5,10 +5,11 @@ import { join, resolve } from 'node:path'
 import { getVersionManagerBinPaths } from '../codex-cli/command'
 import { getMainE2EConfig } from '../e2e-config'
 import {
-  adoptLegacyUserDataDir,
+  DEV_USER_DATA_DIR_NAME,
+  findLegacyUserDataDir,
   LEGACY_DEV_USER_DATA_DIR_NAMES,
   LEGACY_PACKAGED_USER_DATA_DIR_NAMES
-} from './legacy-user-data-adoption'
+} from '../../shared/user-data-dir'
 
 const DEV_PARENT_SHUTDOWN_GRACE_MS = 3000
 const HTTP1_COMPATIBILITY_ENV_VAR = 'ORCA_DISABLE_HTTP2'
@@ -162,14 +163,17 @@ export function configureDevUserDataPath(isDev: boolean): void {
     return
   }
 
+  const appData = app.getPath('appData')
   if (!isDev) {
-    const adoption = adoptLegacyUserDataDir(
-      app.getPath('userData'),
-      LEGACY_PACKAGED_USER_DATA_DIR_NAMES
-    )
-    if (adoption.outcome === 'legacy-in-use' || adoption.outcome === 'rename-failed') {
-      // Why: an empty profile beside the real one looks like data loss; stay on the old directory until it can move.
-      app.setPath('userData', adoption.userDataPath)
+    // Why: an explicit profile is not the default one, so it has no pre-rename sibling.
+    if (app.commandLine.hasSwitch('user-data-dir')) {
+      return
+    }
+    // Why before any app.getPath('userData'): reading it creates the current-name directory,
+    // and the launch would start an empty profile beside the real one.
+    const legacyUserDataPath = findLegacyUserDataDir(appData, LEGACY_PACKAGED_USER_DATA_DIR_NAMES)
+    if (legacyUserDataPath) {
+      app.setPath('userData', legacyUserDataPath)
     }
     return
   }
@@ -180,11 +184,11 @@ export function configureDevUserDataPath(isDev: boolean): void {
     return
   }
   // Why: without a dev-only path, pnpm dev overwrites the packaged app's runtime pointer under userData and breaks the orca CLI.
-  const adoption = adoptLegacyUserDataDir(
-    join(app.getPath('appData'), 'lua-dev'),
-    LEGACY_DEV_USER_DATA_DIR_NAMES
+  app.setPath(
+    'userData',
+    findLegacyUserDataDir(appData, LEGACY_DEV_USER_DATA_DIR_NAMES) ??
+      join(appData, DEV_USER_DATA_DIR_NAME)
   )
-  app.setPath('userData', adoption.userDataPath)
 }
 
 function areSameE2EHomePath(left: string, right: string): boolean {
